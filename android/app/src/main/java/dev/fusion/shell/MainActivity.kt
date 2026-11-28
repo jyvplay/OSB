@@ -195,6 +195,8 @@ class MainActivity : ComponentActivity() {
     private var closingEditorWindow by mutableStateOf<Long?>(null)
     private var closingNotesWindow by mutableStateOf<Long?>(null)
     private var pendingBackupPassword: CharArray? = null
+    private var backupBusy by mutableStateOf(false)
+    private var backupLastExportEpochMs by mutableStateOf<Long?>(null)
     private var backupStatus by mutableStateOf("No export or restore run yet.")
     private var pdfUri by mutableStateOf<Uri?>(null)
     private var imageSummary by mutableStateOf("No image opened.")
@@ -259,17 +261,18 @@ class MainActivity : ComponentActivity() {
         val password = pendingBackupPassword
         pendingBackupPassword = null
         if (uri == null || password == null || !PilotPolicy.mayRun("backup", acknowledgedExperiments)) {
-            password?.fill('\u0000'); backupStatus = "Backup unavailable or cancelled; no password retained."; return@registerForActivityResult
+            password?.fill('\u0000'); backupBusy = false; backupStatus = "Backup unavailable or cancelled; no password retained."; return@registerForActivityResult
         }
-        lifecycleScope.launch {
+        lifecycleScope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             try { backupEngine.export(uri, password).fold(
                 onSuccess = {
-                    backupStatus = "Exported ${it.fileCount} note(s): ${it.plainBytes}B -> ${it.sealedBytes}B " +
-                        "sealed, sha256 ${it.sha256}..."
+                    backupLastExportEpochMs = System.currentTimeMillis()
+                    backupStatus = "Export + exact readback confirmed for ${it.fileCount} note(s): ${it.plainBytes}B -> ${it.sealedBytes}B " +
+                        "sealed bytes. Full SHA-256: ${it.sha256}. Provider durability is not guaranteed."
                 },
-                onFailure = { backupStatus = "Export failed: ${it.message}" }
+                onFailure = { backupStatus = "Export not confirmed. A partial destination document may remain. Inspect it before retrying; no saved notes were changed." }
             )
-            } finally { password.fill('\u0000') }
+            } finally { password.fill('\u0000'); backupBusy = false }
         }
     }
 
@@ -277,14 +280,47 @@ class MainActivity : ComponentActivity() {
         val password = pendingBackupPassword
         pendingBackupPassword = null
         if (uri == null || password == null || !PilotPolicy.mayRun("backup", acknowledgedExperiments)) {
-            password?.fill('\u0000'); backupStatus = "Backup unavailable or cancelled; no password retained."; return@registerForActivityResult
+            password?.fill('\u0000'); backupBusy = false; backupStatus = "Backup unavailable or cancelled; no password retained."; return@registerForActivityResult
         }
-        lifecycleScope.launch {
+        lifecycleScope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             try { backupEngine.restore(uri, password).fold(
                 onSuccess = { backupStatus = "Restored $it note file(s). Existing files were kept." },
-                onFailure = { backupStatus = "Restore failed (wrong password or not a Fusion backup): ${it.message}" }
+                onFailure = { error -> backupStatus = if (error is dev.fusion.notes.NoteFiles.ImportNotConfirmed)
+                    "Restore not confirmed: ${error.publishedNames.size} copies may be published. Inspect saved Notes before retrying. Existing notes were kept."
+                    else "Restore refused or failed. Check the password, archive limits and free storage. Inspect saved Notes before retrying; no automatic retry." }
             )
-            } finally { password.fill('\u0000') }
+            } finally { password.fill('\u0000'); backupBusy = false }
+        }
+    }
+
+    private val verifyBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val password = pendingBackupPassword
+        pendingBackupPassword = null
+        if (uri == null || password == null || !PilotPolicy.mayRun("backup-check", acknowledgedExperiments)) {
+            password?.fill('\u0000'); backupBusy = false
+            backupStatus = "Verification unavailable or cancelled. No saved notes changed."
+            return@registerForActivityResult
+        }
+        lifecycleScope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+            try {
+                backupEngine.verify(uri, password).fold(
+                    onSuccess = { backupStatus = "Read-only verification passed: ${it.fileCount} saved notes, ${it.noteBytes} UTF-8 bytes; envelope v${it.envelopeVersion}, archive v${it.archiveVersion}. SHA-256: ${it.sha256}. No notes restored; not a target-device restore certificate." },
+                    onFailure = { backupStatus = "Verification refused or failed. Check password and bounded archive format. No saved notes changed." }
+                )
+            } finally { password.fill('\u0000'); backupBusy = false }
+        }
+    }
+
+    private fun launchBackupPicker(password: CharArray, launch: () -> Unit) {
+        if (backupBusy) { password.fill('\u0000'); return }
+        pendingBackupPassword?.fill('\u0000')
+        pendingBackupPassword = password
+        backupBusy = true
+        backupStatus = "Waiting for document selection. Process death/rotation can discard this request; verify saved notes before retrying an interrupted restore."
+        try { launch() }
+        catch (_: Exception) {
+            pendingBackupPassword?.fill('\u0000'); pendingBackupPassword = null
+            backupBusy = false; backupStatus = "Document picker unavailable. No backup input/output opened."
         }
     }
 
@@ -317,6 +353,9 @@ class MainActivity : ComponentActivity() {
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState?.getBoolean("backup_unconfirmed", false) == true) {
+            backupStatus = "A backup operation or picker was interrupted. No password or URI was retained. Inspect provider output and saved Notes before retrying; some restore copies may exist."
+        }
         // [U] verify on API 34/36/37: system bars, cutouts and IME inset reflow on real UI.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
@@ -344,7 +383,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onDestroy() {settingsGraph.close();super.onDestroy()}
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("backup_unconfirmed", backupBusy)
+        // Only an uncertainty flag: NEVER backup passwords, note bytes or selected URIs.
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroy() {
+        pendingBackupPassword?.fill('\u0000'); pendingBackupPassword = null
+        settingsGraph.close(); super.onDestroy()
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -909,10 +957,21 @@ class MainActivity : ComponentActivity() {
                 },
                 onStop = { ScreenRecordService.stop(this) }
             )
+            "backup-check" -> BackupScreen(
+                status = backupStatus,
+                onExport = { it.fill('\u0000') },
+                onRestore = { it.fill('\u0000') },
+                onVerify = { pw -> launchBackupPicker(pw) { verifyBackup.launch(arrayOf("*/*")) } },
+                busy = backupBusy,
+                writesAllowed = false
+            )
             "backup" -> BackupScreen(
                 status = backupStatus,
-                onExport = { pw -> pendingBackupPassword = pw; exportBackup.launch("fusion-backup.fsb") },
-                onRestore = { pw -> pendingBackupPassword = pw; importBackup.launch(arrayOf("*/*")) }
+                onExport = { pw -> launchBackupPicker(pw) { exportBackup.launch("fusion-backup.fsb") } },
+                onRestore = { pw -> launchBackupPicker(pw) { importBackup.launch(arrayOf("*/*")) } },
+                onVerify = { pw -> launchBackupPicker(pw) { verifyBackup.launch(arrayOf("*/*")) } },
+                busy = backupBusy,
+                lastExportEpochMs = backupLastExportEpochMs
             )
             "continuity" -> ContinuityScreen(this, incomingShare)
             "a11y" -> AccessibilityScreen(this)

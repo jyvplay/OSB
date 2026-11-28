@@ -16,6 +16,7 @@ android {
 }
 dependencies {
     implementation(project(":core:security"))
+    implementation(project(":feature:notes"))
     implementation(platform(libs.androidx.compose.compose.bom))
     implementation(libs.androidx.compose.ui.ui)
     implementation(libs.androidx.compose.foundation.foundation)

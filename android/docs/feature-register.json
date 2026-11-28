@@ -1424,7 +1424,7 @@
     "tier": "A",
     "phase": "P2",
     "sources": "owner:v2.0 §7.9",
-    "route": "Real bounded/revision-checked Markdown, saved-note backlinks, trash/restore and separate strict local draft recovery with coalesced single-writer checkpoints. Native stale/corrupt/recreated-owner/writer-process-death/queue and cross-owner tests passed at2c2b5bc; see R12 exact limits. Attachments/OCR/import/export, version history, full Markdown and physical/AX acceptance remain incomplete.",
+    "route": "Real bounded/revision-checked Markdown, saved-note backlinks, trash/restore and separate strict local draft recovery with coalesced single-writer checkpoints. Native stale/corrupt/recreated-owner/writer-process-death/queue and cross-owner tests passed at2c2b5bc; see R12 exact limits. Attachments/OCR/import/export, version history, full Markdown and physical/AX acceptance remain incomplete. R177 adds lock-consistent saved-only export and prevalidated staged copy import used by backup; capacity/name collisions refuse or receive Notes-valid names. Atomic per note, not batch; drafts/trash unaffected.",
     "tests": [
       "plan:T-PR-02",
       "jvm:NotesChecks",
@@ -1434,7 +1434,8 @@
       "android:NotesProcessDeathDeviceTest",
       "jvm:R51Checks",
       "jvm:R52Checks",
-      "jvm:R53Checks"
+      "jvm:R53Checks",
+      "host:R177BackupChecks"
     ],
     "status": "partial_unverified",
     "gates": []
@@ -2447,11 +2448,12 @@
     "tier": "B",
     "phase": "P2",
     "sources": "owner:v2.0 §7.13",
-    "route": "New bounded noncompressed FBC1 content codec validated before returning entries; not encryption, legacy migration, restore publication or full backup. Legacy restore remains blocked by S7.",
+    "route": "New bounded noncompressed FBC1 content codec validated before returning entries; not encryption, legacy migration, restore publication or full backup. Legacy restore remains blocked by S7. R177 saved-note-only FSB2 encrypted ZIP export with close/readback; strict bounded full authentication/validation before valid-name copy restore; no timeline, incremental or remote target implementation. Legacy FSB1/v1 safe subset supported. Host crypto/filesystem/ZIP tests run; native provider tests authored, unrun. R177 policy boundary: full Backup remains BLOCKED by S7. The separate consent-required backup-check route exposes verification only, with no-op export/restore callbacks and writes disabled. Export/restore backend is host-tested but not user-enabled.",
     "tests": [
       "plan:T-BK-01",
       "jvm:SubsetChecks",
-      "android:SubsetDeviceTest"
+      "android:SubsetDeviceTest",
+      "host:R177BackupChecks"
     ],
     "status": "partial_unverified",
     "gates": [
@@ -2492,10 +2494,11 @@
     "tier": "A",
     "phase": "P3",
     "sources": "owner:v2.0 §7.13",
-    "route": "Pure-JVM BackupHealthDrillScheduler new-device migration readiness checklist wired into BackupScreen.kt; interactive step-by-step wizard remains partial.",
+    "route": "Pure-JVM BackupHealthDrillScheduler new-device migration readiness checklist wired into BackupScreen.kt; interactive step-by-step wizard remains partial. R177 migration checklist now derives export observation from actual success and leaves unobserved settings/recovery/target restore steps incomplete. No interactive wizard completion claim.",
     "tests": [
       "plan:T-BK-04",
-      "jvm:R49Checks"
+      "jvm:R49Checks",
+      "host:R177BackupChecks"
     ],
     "status": "partial_unverified",
     "gates": []
@@ -2506,10 +2509,11 @@
     "tier": "A",
     "phase": "P2",
     "sources": "owner:v2.0 §7.13",
-    "route": "Pure-JVM BackupHealthDrillScheduler 30-day restore-drill SLA & archive-health evaluator wired into BackupScreen.kt; automated background WorkManager drill and S7 remain pending.",
+    "route": "Pure-JVM BackupHealthDrillScheduler 30-day restore-drill SLA & archive-health evaluator wired into BackupScreen.kt; automated background WorkManager drill and S7 remain pending. R177 adds actual full read-only decrypt/validate action, and removes the manual Boolean that falsely marked an unexecuted drill verified. This is not a target-device restore drill or WorkManager schedule; those remain pending. R177 policy boundary: full Backup remains BLOCKED by S7. The separate consent-required backup-check route exposes verification only, with no-op export/restore callbacks and writes disabled. Export/restore backend is host-tested but not user-enabled.",
     "tests": [
       "plan:T-BK-05",
-      "jvm:R49Checks"
+      "jvm:R49Checks",
+      "host:R177BackupChecks"
     ],
     "status": "partial_unverified",
     "gates": [

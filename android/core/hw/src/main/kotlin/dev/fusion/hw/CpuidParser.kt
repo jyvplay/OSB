@@ -45,7 +45,7 @@ class CpuidParser private constructor(
 
     fun brandString(): String? {
         val parts = mutableListOf<String>()
-        for (leaf in listOf(0x80000002, 0x80000003, 0x80000004)) {
+        for (leaf in listOf(0x80000002.toInt(), 0x80000003.toInt(), 0x80000004.toInt())) {
             val sub = leaves[leaf] ?: return if (parts.isNotEmpty()) parts.joinToString("") else null
             val regs = sub[0] ?: return if (parts.isNotEmpty()) parts.joinToString("") else null
             parts.add(asciiString(intToBytes(regs.eax) + intToBytes(regs.ebx) + intToBytes(regs.ecx) + intToBytes(regs.edx)))
@@ -57,10 +57,10 @@ class CpuidParser private constructor(
         val sub = leaves[leaf] ?: return false
         val regs = sub[subLeaf] ?: return false
         val word = when (bit) {
-            0..31 -> regs.eax
-            32..63 -> regs.ebx
-            64..95 -> regs.ecx
-            96..127 -> regs.edx
+            in 0..31 -> regs.eax
+            in 32..63 -> regs.ebx
+            in 64..95 -> regs.ecx
+            in 96..127 -> regs.edx
             else -> return false
         }
         return (word shr (bit % 32)) and 1 == 1
@@ -76,7 +76,7 @@ class CpuidParser private constructor(
         val sb = StringBuilder()
         for (b in bytes) {
             val c = (b.toInt() and 0xFF).toChar()
-            if (c in 0x20..0x7E) sb.append(c) else break
+            if (c.code in 0x20..0x7E) sb.append(c) else break
         }
         return sb.toString()
     }

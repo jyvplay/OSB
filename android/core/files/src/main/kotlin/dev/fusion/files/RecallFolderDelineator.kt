@@ -298,7 +298,7 @@ object RecallFolderDelineator {
         }
         sb.append("  ]\n}\n")
         val tmp = manifestPath.parent.resolve(".manifest.recall.tmp")
-        Files.writeString(tmp, sb.toString(), Charsets.UTF_8)
+        Files.write(tmp, sb.toString().toByteArray(Charsets.UTF_8))
         Files.move(tmp, manifestPath, StandardCopyOption.REPLACE_EXISTING)
     }
 }

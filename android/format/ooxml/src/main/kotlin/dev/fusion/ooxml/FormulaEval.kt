@@ -3504,7 +3504,7 @@ object FormulaEval {
         if (args.size !in 5..7) return CellValue.Err(CellErr.Err.VALUE)
         val nums = args.mapIndexed { i, a ->
             if (a == Expr.OmittedArg) {
-                if (i == 5) 2.0 else if (i == 6) false else 0.0
+                if (i == 5) 2.0 else 0.0
             } else {
                 val v = evalScalarAsNum(evalExpr(a, env)); if (v is CellValue.Err) return v
                 (v as CellValue.Num).value
@@ -3545,7 +3545,7 @@ object FormulaEval {
             if (book <= salvage) break
         }
 
-        CellValue.Num(normalizeNegZero(totalDep))
+        return CellValue.Num(normalizeNegZero(totalDep))
     }
 
     private fun evalR51Financial(name: String, args: List<Expr>, env: Map<String, CellValue>): CellValue {
@@ -3871,7 +3871,7 @@ object FormulaEval {
         }
         val nums = scalarNums.filterNotNull()
 
-        when (name) {
+        return when (name) {
             "FORECAST.ETS.SEASONALITY" -> {
                 if (args.size !in 2..4) return CellValue.Err(CellErr.Err.VALUE)
                 val yVec = exprTo1DVector(args[0], env) ?: return CellValue.Err(CellErr.Err.VALUE)
@@ -3905,7 +3905,7 @@ object FormulaEval {
                 val (level, trend, seasonal) = holtWinters(ys, ts, seasonality, dataCompletion, aggregation)
                 val periodsAhead = target - ts.last()
                 if (periodsAhead < 1) return CellValue.Num(normalizeNegZero(level))
-                val sIdx = ((periodsAhead - 1) % seasonality)
+                val sIdx = ((periodsAhead - 1) % seasonality).toInt()
                 val forecast = level + trend * periodsAhead + seasonal[sIdx]
                 return if (!forecast.isFinite()) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(forecast))
             }
@@ -4030,7 +4030,7 @@ object FormulaEval {
             trend = beta * (level - prevLevel) + (1.0 - beta) * prevTrend
             s[sIdx] = gamma * (ys[i] - level) + (1.0 - gamma) * s[sIdx]
         }
-        return Triple(level, trend, s)
+        return Triple(level, trend, s.toList())
     }
 
     /** Simple linear forecast fallback. */
@@ -4884,9 +4884,9 @@ object FormulaEval {
                 val ncv = evalScalarAsNum(evalExpr(args[2], env)); if (ncv is CellValue.Err) return ncv
                 (ncv as CellValue.Num).value != 0.0
             } else false
-            val scaled = math.round(math.abs(num) * math.pow(10.0, decimals.toDouble()))
-            val intPart = (scaled / math.pow(10.0, decimals.toDouble())).toLong()
-            val fracPart = (scaled - intPart * math.pow(10.0, decimals.toDouble())).toLong()
+            val scaled = round(abs(num) * 10.0.pow(decimals))
+            val intPart = (scaled / 10.0.pow(decimals)).toLong()
+            val fracPart = (scaled - intPart * 10.0.pow(decimals)).toLong()
             val intStr = if (noCommas) intPart.toString() else formatWithCommas(intPart)
             val fracStr = "%0${decimals}d".format(fracPart)
             val signed = if (num < 0.0) "-$intStr.$fracStr" else "$intStr.$fracStr"
@@ -6309,12 +6309,12 @@ object FormulaEval {
         var total = 0.0
         // finite sum k = 0 .. n-1: -(1/pi) * (n-k-1)!/k! * (x/2)^(2k-n)
         for (k in 0 until n) {
-            total -= (fact[n - k - 1] / fact[k]) * pow(half, 2.0 * k - n) / pi
+            total -= (fact[n - k - 1] / fact[k]) * Math.pow(half, 2.0 * k - n) / pi
         }
         // (2/pi) ln(x/2) J_n(x)
         total += (2.0 / pi) * ln(half) * besselSeries(x, n, modified = false)
         // infinite sum -(1/pi) sum_k (-1)^k [H_k + H_{n+k} - 2 gamma] / (k! (n+k)!) * (x/2)^(2k+n)
-        var p = pow(half, n.toDouble()) // (x/2)^n
+        var p = Math.pow(half, n.toDouble()) // (x/2)^n
         var kfact = 1.0
         var nkfact = fact[n]
         var sign = 1.0
@@ -6395,8 +6395,10 @@ object FormulaEval {
         for (y in ys) vy += (y - my) * (y - my)
         vx /= (nx - 1); vy /= (ny - 1)
         if (vx == 0.0 || vy == 0.0) return Double.NaN
-        val (largerDf, smallerDf, largerVar, smallerVar) =
+        val (degrees, variances) =
             if (vx >= vy) Pair(Pair(nx - 1, ny - 1), Pair(vx, vy)) else Pair(Pair(ny - 1, nx - 1), Pair(vy, vx))
+        val (largerDf, smallerDf) = degrees
+        val (largerVar, smallerVar) = variances
         val f = largerVar / smallerVar
         // F.DIST.RT(f, d1, d2) = 1 − incompleteBeta(d1/2, d2/2, d1*f/(d1*f + d2))
         val u = (largerDf * f) / (largerDf * f + smallerDf)
@@ -6444,7 +6446,7 @@ object FormulaEval {
             val sdDiff = sqrt(ss / (nx - 1))
             if (sdDiff == 0.0) return Double.NaN
             t = md / (sdDiff / sqrt(nx.toDouble()))
-            df = nx - 1
+            df = (nx - 1).toDouble()
         } else {
             val mx = xs.average(); val my = ys.average()
             var vx = 0.0; var vy = 0.0
@@ -6456,7 +6458,7 @@ object FormulaEval {
                 val sp2 = ((nx - 1) * vx + (ny - 1) * vy) / (nx + ny - 2)
                 if (sp2 == 0.0) return Double.NaN
                 t = (mx - my) / sqrt(sp2 * (1.0 / nx + 1.0 / ny))
-                df = nx + ny - 2
+                df = (nx + ny - 2).toDouble()
             } else {
                 // Unequal variance (Welch)
                 if (vx == 0.0 || vy == 0.0) return Double.NaN
@@ -6616,7 +6618,7 @@ object FormulaEval {
         var total = 0.0
         for (i in values.indices) {
             val days = ChronoUnit.DAYS.between(d0, dates[i]).toDouble()
-            total += values[i] / pow(1.0 + rate, days / 365.0)
+            total += values[i] / Math.pow(1.0 + rate, days / 365.0)
         }
         return total
     }
@@ -6640,7 +6642,7 @@ object FormulaEval {
             var deriv = 0.0
             for (i in values.indices) {
                 val days = ChronoUnit.DAYS.between(d0, dates[i]).toDouble()
-                deriv -= values[i] * days / (365.0 * pow(1.0 + rate, days / 365.0 + 1.0))
+                deriv -= values[i] * days / (365.0 * Math.pow(1.0 + rate, days / 365.0 + 1.0))
             }
             if (deriv == 0.0) break
             val newRate = rate - npv / deriv
@@ -7051,7 +7053,7 @@ object FormulaEval {
                     val xv = evalScalarAsNum(evalExpr(args[0], env)); if (xv is CellValue.Err) return xv
                     val x = (xv as CellValue.Num).value
                     val cv = evalScalarAsNum(evalExpr(args[1], env)); if (cv is CellValue.Err) return cv
-                    val cumulative = cv.value != 0.0
+                    val cumulative = (cv as CellValue.Num).value != 0.0
                     CellValue.Num(normalizeNegZero(normSDist(x, cumulative)))
                 } else if (name == "NORM.S.INV") {
                     if (args.size != 1) return CellValue.Err(CellErr.Err.VALUE)
@@ -7066,24 +7068,24 @@ object FormulaEval {
                     val nv = evalScalarAsNum(evalExpr(args[1], env)); if (nv is CellValue.Err) return nv
                     val pv = evalScalarAsNum(evalExpr(args[2], env)); if (pv is CellValue.Err) return pv
                     val cv = evalScalarAsNum(evalExpr(args[3], env)); if (cv is CellValue.Err) return cv
-                    val cumulative = cv.value != 0.0
-                    CellValue.Num(normalizeNegZero(binomDist(kv.value, nv.value, pv.value, cumulative)))
+                    val cumulative = (cv as CellValue.Num).value != 0.0
+                    CellValue.Num(normalizeNegZero(binomDist((kv as CellValue.Num).value, (nv as CellValue.Num).value, (pv as CellValue.Num).value, cumulative)))
                 } else if (name == "POISSON.DIST") {
                     if (args.size != 3) return CellValue.Err(CellErr.Err.VALUE)
                     errIfAny(3)?.let { return it }
                     val xv = evalScalarAsNum(evalExpr(args[0], env)); if (xv is CellValue.Err) return xv
                     val mv = evalScalarAsNum(evalExpr(args[1], env)); if (mv is CellValue.Err) return mv
                     val cv = evalScalarAsNum(evalExpr(args[2], env)); if (cv is CellValue.Err) return cv
-                    val cumulative = cv.value != 0.0
-                    CellValue.Num(normalizeNegZero(poissonDist(xv.value, mv.value, cumulative)))
+                    val cumulative = (cv as CellValue.Num).value != 0.0
+                    CellValue.Num(normalizeNegZero(poissonDist((xv as CellValue.Num).value, (mv as CellValue.Num).value, cumulative)))
                 } else if (name == "EXPON.DIST") {
                     if (args.size != 3) return CellValue.Err(CellErr.Err.VALUE)
                     errIfAny(3)?.let { return it }
                     val xv = evalScalarAsNum(evalExpr(args[0], env)); if (xv is CellValue.Err) return xv
                     val lv = evalScalarAsNum(evalExpr(args[1], env)); if (lv is CellValue.Err) return lv
                     val cv = evalScalarAsNum(evalExpr(args[2], env)); if (cv is CellValue.Err) return cv
-                    val cumulative = cv.value != 0.0
-                    CellValue.Num(normalizeNegZero(exponDist(xv.value, lv.value, cumulative)))
+                    val cumulative = (cv as CellValue.Num).value != 0.0
+                    CellValue.Num(normalizeNegZero(exponDist((xv as CellValue.Num).value, (lv as CellValue.Num).value, cumulative)))
                 } else {
                     // CONFIDENCE.NORM
                     if (args.size != 3) return CellValue.Err(CellErr.Err.VALUE)
@@ -7091,7 +7093,7 @@ object FormulaEval {
                     val av = evalScalarAsNum(evalExpr(args[0], env)); if (av is CellValue.Err) return av
                     val sv = evalScalarAsNum(evalExpr(args[1], env)); if (sv is CellValue.Err) return sv
                     val nv = evalScalarAsNum(evalExpr(args[2], env)); if (nv is CellValue.Err) return nv
-                    CellValue.Num(normalizeNegZero(confidenceNorm(av.value, sv.value, nv.value)))
+                    CellValue.Num(normalizeNegZero(confidenceNorm((av as CellValue.Num).value, (sv as CellValue.Num).value, (nv as CellValue.Num).value)))
                 }
             }
             // R125: `XNPV` / `XIRR` / `ACCRINT` / `ACCRINTM` — financial functions for irregular cash flows.
@@ -7213,9 +7215,7 @@ object FormulaEval {
                 if (!v.isFinite() || v <= 0.0) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(v))
             }
             "AMORDEGRC", "AMORLINC", "DB", "ISPMT", "PRICE", "PRICEMAT", "YIELD", "YIELDMAT",
-            "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD" -> evalR131FinancialFunction(name, args, env)
-            /** R131 financial functions: AMORDEGRC, AMORLINC, DB, ISPMT, PRICE, PRICEMAT, YIELD, YIELDMAT, ODDFPRICE, ODDFYIELD, ODDLPRICE, ODDLYIELD. */
-            private fun evalR131FinancialFunction(name: String, args: List<Expr>, env: Map<String, CellValue>): CellValue {
+            "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD" -> {
                 errIfAny(args.size)?.let { return it }
                 when (name) {
                     "ISPMT" -> {
@@ -7237,9 +7237,9 @@ object FormulaEval {
                         val month = if (args.size == 5) (numArg(4) ?: return CellValue.Err(CellErr.Err.VALUE)) else 12.0
                         if (cost < 0 || salvage < 0 || life <= 0 || period < 1 || month < 1 || month > 12) return CellValue.Err(CellErr.Err.NUM)
                         if (period > life) return CellValue.Num(0.0)
-                        val rate = 1.0 - kotlin.math.pow(salvage / cost, 1.0 / life)
+                        val rate = 1.0 - Math.pow(salvage / cost, 1.0 / life)
                         val first = cost * rate * month / 12.0
-                        if (period == 1) {
+                        if (period == 1.0) {
                             if (!first.isFinite()) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(first))
                         } else {
                             var accumulated = first
@@ -7260,7 +7260,7 @@ object FormulaEval {
                         val rate = numArg(5) ?: return CellValue.Err(CellErr.Err.VALUE)
                         val basis = if (args.size == 7) (numArg(6) ?: return CellValue.Err(CellErr.Err.VALUE)).toInt() else 0
                         if (cost <= 0 || rate <= 0 || period < 0 || basis !in 0..4) return CellValue.Err(CellErr.Err.NUM)
-                        if (period == 0) {
+                        if (period == 0.0) {
                             // Depreciation from purchase date to end of first period
                             val yearDays = if (basis == 1 || basis == 3) 365.0 else 360.0
                             val days = (firstPeriod - datePurchased).toDouble()
@@ -7288,7 +7288,7 @@ object FormulaEval {
                             lifeYears > 6 -> 2.5
                             else -> 1.0
                         }
-                        if (period == 0) {
+                        if (period == 0.0) {
                             val yearDays = if (basis == 1 || basis == 3) 365.0 else 360.0
                             val days = (firstPeriod - datePurchased).toDouble()
                             val v = cost * rate * coef * days / yearDays
@@ -7320,12 +7320,12 @@ object FormulaEval {
                         val a = dSr / (yearDays / freq)
                         val b = dSe / (yearDays / freq)
                         val e = b - a
-                        val p1 = redemption / kotlin.math.pow(1.0 + yld / freq, n + b)
+                        val p1 = redemption / Math.pow(1.0 + yld / freq, n + b)
                         var p2 = 0.0
                         for (k in 1..n) {
-                            p2 += rate / freq * redemption / kotlin.math.pow(1.0 + yld / freq, k + b)
+                            p2 += rate / freq * redemption / Math.pow(1.0 + yld / freq, k + b)
                         }
-                        var p3 = rate / freq * redemption / kotlin.math.pow(1.0 + yld / freq, 1 + b)
+                        var p3 = rate / freq * redemption / Math.pow(1.0 + yld / freq, 1 + b)
                         val v = p1 + p2 - p3 * a
                         if (!v.isFinite() || v <= 0.0) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(v))
                     }
@@ -7341,6 +7341,7 @@ object FormulaEval {
                         val yearDays = if (basis == 1 || basis == 3) 365.0 else 360.0
                         val dsm = (maturity - settle).toDouble()
                         val dsi = (maturity - issue).toDouble()
+                        val redemption = 100.0 // Price/yield per 100 face value; no redemption argument.
                         val v = redemption / (1.0 + yld * dsm / yearDays) + rate * redemption * dsi / yearDays / (1.0 + yld * dsm / yearDays)
                         if (!v.isFinite() || v <= 0.0) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(v))
                     }
@@ -7363,24 +7364,24 @@ object FormulaEval {
                             val n = (dsm * freq / yearDays).toInt()
                             val dSr = dsm - n * yearDays / freq
                             val b = dSr / (yearDays / freq)
-                            val p1 = redemption / kotlin.math.pow(1.0 + y / freq, n + b)
+                            val p1 = redemption / Math.pow(1.0 + y / freq, n + b)
                             var p2 = 0.0
                             for (k in 1..n) {
-                                p2 += rate / freq * redemption / kotlin.math.pow(1.0 + y / freq, k + b)
+                                p2 += rate / freq * redemption / Math.pow(1.0 + y / freq, k + b)
                             }
-                            val p3 = rate / freq * redemption / kotlin.math.pow(1.0 + y / freq, 1 + b)
+                            val p3 = rate / freq * redemption / Math.pow(1.0 + y / freq, 1 + b)
                             val price = p1 + p2 - p3 * b
                             val diff = price - pr
                             if (abs(diff) < 1e-10) break
                             // Approximate derivative
                             val dy = 1e-6
                             val y2 = y + dy
-                            val p1b = redemption / kotlin.math.pow(1.0 + y2 / freq, n + b)
+                            val p1b = redemption / Math.pow(1.0 + y2 / freq, n + b)
                             var p2b = 0.0
                             for (k in 1..n) {
-                                p2b += rate / freq * redemption / kotlin.math.pow(1.0 + y2 / freq, k + b)
+                                p2b += rate / freq * redemption / Math.pow(1.0 + y2 / freq, k + b)
                             }
-                            val p3b = rate / freq * redemption / kotlin.math.pow(1.0 + y2 / freq, 1 + b)
+                            val p3b = rate / freq * redemption / Math.pow(1.0 + y2 / freq, 1 + b)
                             val price2 = p1b + p2b - p3b * b
                             val deriv = (price2 - price) / dy
                             if (deriv == 0.0) break
@@ -7401,6 +7402,7 @@ object FormulaEval {
                         val yearDays = if (basis == 1 || basis == 3) 365.0 else 360.0
                         val dsm = (maturity - settle).toDouble()
                         val dsi = (maturity - issue).toDouble()
+                        val redemption = 100.0 // Price/yield per 100 face value; no redemption argument.
                         val numerator = redemption + rate * redemption * dsi / yearDays - pr
                         val denominator = pr * dsm / yearDays
                         if (denominator == 0.0) return CellValue.Err(CellErr.Err.NUM)
@@ -7430,12 +7432,12 @@ object FormulaEval {
                         val a = dSr / (yearDays / freq)
                         val b = a
                         if (name == "ODDFPRICE" || name == "ODDLPRICE") {
-                            val p1 = redemption / kotlin.math.pow(1.0 + yld / freq, n + b)
+                            val p1 = redemption / Math.pow(1.0 + yld / freq, n + b)
                             var p2 = 0.0
                             for (k in 1..n) {
-                                p2 += rate / freq * redemption / kotlin.math.pow(1.0 + yld / freq, k + b)
+                                p2 += rate / freq * redemption / Math.pow(1.0 + yld / freq, k + b)
                             }
-                            val p3 = rate / freq * redemption / kotlin.math.pow(1.0 + yld / freq, 1 + b)
+                            val p3 = rate / freq * redemption / Math.pow(1.0 + yld / freq, 1 + b)
                             val v = p1 + p2 - p3 * a
                             if (!v.isFinite() || v <= 0.0) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(v))
                         } else {
@@ -7444,23 +7446,23 @@ object FormulaEval {
                             if (pr <= 0.0) return CellValue.Err(CellErr.Err.NUM)
                             var y = rate
                             for (iter in 1..50) {
-                                val p1 = redemption / kotlin.math.pow(1.0 + y / freq, n + b)
+                                val p1 = redemption / Math.pow(1.0 + y / freq, n + b)
                                 var p2 = 0.0
                                 for (k in 1..n) {
-                                    p2 += rate / freq * redemption / kotlin.math.pow(1.0 + y / freq, k + b)
+                                    p2 += rate / freq * redemption / Math.pow(1.0 + y / freq, k + b)
                                 }
-                                val p3 = rate / freq * redemption / kotlin.math.pow(1.0 + y / freq, 1 + b)
+                                val p3 = rate / freq * redemption / Math.pow(1.0 + y / freq, 1 + b)
                                 val price = p1 + p2 - p3 * b
                                 val diff = price - pr
                                 if (abs(diff) < 1e-10) break
                                 val dy = 1e-6
                                 val y2 = y + dy
-                                val p1b = redemption / kotlin.math.pow(1.0 + y2 / freq, n + b)
+                                val p1b = redemption / Math.pow(1.0 + y2 / freq, n + b)
                                 var p2b = 0.0
                                 for (k in 1..n) {
-                                    p2b += rate / freq * redemption / kotlin.math.pow(1.0 + y2 / freq, k + b)
+                                    p2b += rate / freq * redemption / Math.pow(1.0 + y2 / freq, k + b)
                                 }
-                                val p3b = rate / freq * redemption / kotlin.math.pow(1.0 + y2 / freq, 1 + b)
+                                val p3b = rate / freq * redemption / Math.pow(1.0 + y2 / freq, 1 + b)
                                 val price2 = p1b + p2b - p3b * b
                                 val deriv = (price2 - price) / dy
                                 if (deriv == 0.0) break

@@ -40,7 +40,7 @@ class AtomicWriteJournal private constructor(
         require(HEX64.matches(contentHash)) { "contentHash must be 64 hex chars" }
         require(OP.contains(operation)) { "unknown operation: $operation" }
         require(entries.size < MAX_ENTRIES) { "journal full: $MAX_ENTRIES entries" }
-        require(!entries.containsKey(path)) { "entry already exists for path: $path" }
+        require(entries.values.none { it.path == path }) { "entry already exists for path: $path" }
         val id = java.util.UUID.randomUUID().toString()
         entries[id] = JournalEntry(path, operation, contentHash)
         return id
@@ -72,5 +72,5 @@ class AtomicWriteJournal private constructor(
     fun pendingCount(): Int = entries.values.count { !it.committed && !it.rolledBack }
     fun committedCount(): Int = entries.values.count { it.committed }
     fun rolledBackCount(): Int = entries.values.count { it.rolledBack }
-    fun clearResolved() = entries.removeIf { it.value.committed || it.value.rolledBack }
+    fun clearResolved() = entries.entries.removeAll { it.value.committed || it.value.rolledBack }
 }

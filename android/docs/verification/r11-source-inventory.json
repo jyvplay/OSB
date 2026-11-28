@@ -177,7 +177,8 @@
       ":core:designsystem"
     ],
     ":feature:backup": [
-      ":core:security"
+      ":core:security",
+      ":feature:notes"
     ],
     ":feature:continuity": [],
     ":feature:accessibility": [],
@@ -296,7 +297,7 @@
       "path": "app/src/main/java/dev/fusion/shell/MainActivity.kt",
       "module": ":app",
       "package": "dev.fusion.shell",
-      "sha256": "0594aecbafeaabc2bfc97ed673ed8488147d706b56435f8d69613cd4295099b4"
+      "sha256": "080523047b8c8cfca4c73ac972fd7fb36f6f60a95e1aede1c4763ad12a44bb2c"
     },
     {
       "path": "app/src/main/java/dev/fusion/shell/OfficeExportViewModel.kt",
@@ -1298,7 +1299,7 @@
       "path": "core/files/src/main/kotlin/dev/fusion/files/RecallFolderDelineator.kt",
       "module": ":core:files",
       "package": "dev.fusion.files",
-      "sha256": "478b0015345f2f5336ecd69e9e236724c16233f2a653ccba05607ce990be6b60"
+      "sha256": "4aa2b6650b58b2f251c3cd4b56986c45d736766e8ba494a99c87f3d7868f8ed4"
     },
     {
       "path": "core/files/src/main/kotlin/dev/fusion/files/RecallPlaylistSidecarWriter.kt",
@@ -1532,7 +1533,7 @@
       "path": "core/model/src/main/kotlin/dev/fusion/model/PilotPolicy.kt",
       "module": ":core:model",
       "package": "dev.fusion.model",
-      "sha256": "5b3e54d4f8fee0edd983fc136b96f8de30c930adb412093e1076ae2f88945e8b"
+      "sha256": "1b5d1702a15acd6f0cf051a3c1a9cd0d1cb76cd244a5eeda9c5b848a38697753"
     },
     {
       "path": "core/model/src/main/kotlin/dev/fusion/model/Rfc8785JsonCanonicalizer.kt",
@@ -1892,7 +1893,7 @@
       "path": "core/security/src/main/java/dev/fusion/security/PasswordCrypto.kt",
       "module": ":core:security",
       "package": "dev.fusion.security",
-      "sha256": "3dc5bb0d72e76da2d4b8f851fd36237e5d0094a4a78ebb0baf71442dce3ab044"
+      "sha256": "b3a442a6bef780f7f1d227fa9ab89283ef4ae0e4618d62d45e550e75239a9713"
     },
     {
       "path": "core/security/src/main/java/dev/fusion/security/PowerDvfsTimingMitigator.kt",
@@ -2246,7 +2247,7 @@
       "path": "core/perf/src/main/kotlin/dev/fusion/perf/FrameBudgetMonitor.kt",
       "module": ":core:perf",
       "package": "dev.fusion.perf",
-      "sha256": "258e69c426217ea2bd1497cf3958d60ac7826b0aa500c3ffc4ac82a77f6e8a05"
+      "sha256": "a62d57076142f0a12b9ae0bf8d4ed10a3f6ac7560f422425ff8c7dd2257dcb24"
     },
     {
       "path": "core/perf/src/main/kotlin/dev/fusion/perf/Histo.kt",
@@ -2420,7 +2421,7 @@
       "path": "core/hw/src/main/kotlin/dev/fusion/hw/CpuidParser.kt",
       "module": ":core:hw",
       "package": "dev.fusion.hw",
-      "sha256": "3230e0320b34a4fda5bba2b293a154ee91d1a25fd27beca27bee1b8317f8e0b2"
+      "sha256": "487667067c4d2e6d62cc052e3ea7e1dfa9ec46664b683e2a374fd12359f5c7d6"
     },
     {
       "path": "core/hw/src/main/kotlin/dev/fusion/hw/DisplayInch.kt",
@@ -2714,7 +2715,7 @@
       "path": "core/storage/src/main/kotlin/dev/fusion/storage/AtomicWriteJournal.kt",
       "module": ":core:storage",
       "package": "dev.fusion.storage",
-      "sha256": "be0c1a9dcf70302502490473cbb63363e25aaff5bf6e91d204d9441779452111"
+      "sha256": "6e42cb67aeb20f52fa4b102527c2c8292577aea058a4555a20478398a6857805"
     },
     {
       "path": "core/storage/src/main/kotlin/dev/fusion/storage/BTreePageLayout.kt",
@@ -3800,7 +3801,7 @@
       "path": "feature/browser/src/main/kotlin/dev/fusion/browser/model/CookieSameSiteValidator.kt",
       "module": ":feature:browser",
       "package": "dev.fusion.browser.model",
-      "sha256": "d961cef7f999d9a6d0abb628eb6c335b9f228b6cf2073045b2b7b08df9824879"
+      "sha256": "955262afad4883eaf7254063b009e45b8c013aa757e19b4b3ec4b115475d2044"
     },
     {
       "path": "feature/browser/src/main/kotlin/dev/fusion/browser/model/CspHeader.kt",
@@ -4376,7 +4377,7 @@
       "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteFiles.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "9799b5edf82ee2291369596bea2f751fe914c4454ae854a96f317fa2bf68af68"
+      "sha256": "3cc8d1a3f6d73364e38f7040be4d161358b57f1b2b4480e8eb033efb188d8fcb"
     },
     {
       "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteLinks.kt",
@@ -5624,7 +5625,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupEngine.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "a9abed4bb1c83d2b94b191c1476d5c2ec9bf4f51c003c80d607c1ee8b0e88a32"
+      "sha256": "1ca172cc5c58236ee85a6b5febda8c078d8173249b39e2055db73128d9480765"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupHealthDrillScheduler.kt",
@@ -5636,7 +5637,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "de483057a7d9d7f9dfc18201623c6b31e9e0f2a0dcb4ac2b7f19fabf78cd38aa"
+      "sha256": "0b2c42d1d765692f0bdc796a59bb86e85dafa26c878dbab362719f27cd7294d8"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/ReedSolomonGf256.kt",
@@ -5703,6 +5704,18 @@
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
       "sha256": "a28a4ed521394ea6ec61605c6289c993b831307cc6b495017e4908ecb2b3e351"
+    },
+    {
+      "path": "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupArchive.kt",
+      "module": ":feature:backup",
+      "package": "dev.fusion.backup",
+      "sha256": "42874339dcdaaa80e1f71b771ca8d1387e6c80b5007321486e5670d3e7deb115"
+    },
+    {
+      "path": "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt",
+      "module": ":feature:backup",
+      "package": "dev.fusion.backup",
+      "sha256": "40934e45d8bda2b205bb30dc7335c84e509cb14986ee17d4b74fb6d2c1d1712f"
     },
     {
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/RabinChunker.kt",
@@ -5948,7 +5961,7 @@
       "path": "feature/accessibility/src/main/kotlin/dev/fusion/a11y/FocusTraversalAuditor.kt",
       "module": ":feature:accessibility",
       "package": "dev.fusion.a11y",
-      "sha256": "895ff823c3e89fcc8c7b7f03c8a29dc88acec7f2ae07bd9eac522136fcd09f78"
+      "sha256": "afb29c64206497e093049923bd1b00908347d404673e4d18b53cf77a81c089c1"
     },
     {
       "path": "feature/accessibility/src/main/kotlin/dev/fusion/a11y/HslColor.kt",
@@ -6680,7 +6693,7 @@
       "path": "format/native/src/main/kotlin/dev/fusion/native/FixedWidthParser.kt",
       "module": ":format:native",
       "package": "dev.fusion.native",
-      "sha256": "7a6122548c5472bfd91c0424c37a58ddaae1f46efd2e4b1cb714a7a30f9d658f"
+      "sha256": "5ddd2ec10a61ed2c988c9e12d01b6a83a4b369de87f7e88e83c13231b992e13f"
     },
     {
       "path": "format/native/src/main/kotlin/dev/fusion/native/FormatsRegistryCatalog.kt",
@@ -6788,7 +6801,7 @@
       "path": "format/archive/src/main/kotlin/dev/fusion/archive/ArchiveIntegrityVerifier.kt",
       "module": ":format:archive",
       "package": "dev.fusion.archive",
-      "sha256": "fda3f768c2afb02ebfdd825dbbe1518a2688d6af322b685f335b230f15eb42ff"
+      "sha256": "bd68366566decc3244bb13dd0858ebe408e943d84d7e061e5fd1507f573c19ff"
     },
     {
       "path": "format/archive/src/main/kotlin/dev/fusion/archive/ArchiveZipCrc32Table.kt",
@@ -7058,7 +7071,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "8c31ecc3cfa36ab8d881afb8f086ce3c0c288bc5bfc7396b92a910e7685c08e3"
+      "sha256": "b28e94cee0189edf31588f5b6c717770d55e4103ffabffb1d4a8ef7b1f7c0f30"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",

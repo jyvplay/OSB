@@ -32,7 +32,7 @@ class FocusTraversalAuditor private constructor(
             val valid: Boolean,
             val outOfOrderJumps: List<Pair<String, String>>,
             val chainLength: Int,
-            violations: List<String>
+            val violations: List<String>
         )
 
         fun empty(): FocusTraversalAuditor = FocusTraversalAuditor(LinkedHashMap())
@@ -54,6 +54,7 @@ class FocusTraversalAuditor private constructor(
         val outOfOrder = mutableListOf<Pair<String, String>>()
         var lastLogicalIndex = -1
         var chainLen = 0
+        var lastId = ""
 
         for (i in traversal.indices) {
             val id = traversal[i]
@@ -70,8 +71,8 @@ class FocusTraversalAuditor private constructor(
                         violations.add("out-of-order jump: $lastId -> $id")
                     }
                     lastLogicalIndex = info.logicalIndex
+                    lastId = id
                 }
-                lastId = id
             }
         }
 
@@ -83,5 +84,4 @@ class FocusTraversalAuditor private constructor(
     fun focusableCount(): Int = elements.values.count { it.focusable }
     fun clear() = elements.clear()
 
-    private var lastId: String = ""
 }
