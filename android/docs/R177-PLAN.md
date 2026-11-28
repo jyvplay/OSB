@@ -233,3 +233,14 @@ API35 stubs with64warnings visible. This supersedes neither the10complete-pure-J
 module graph nor full Android/Compose/Java-root Gradle acceptance. Patch-specific
 real API checks cover six additional owners and29assertions; hardware/AX/browser
 runtime remains outside those supplied-input checks.
+
+## External verification changed the known boundary
+
+The first PR push did assemble both real SDK37 APKs. CI then exposed malformed
+JUnit test sources and a crypto error-message compatibility regression. A real
+API34 Activity launch exposed missing overlay-hide permission; one independent
+Downloads-provider case passed. Repair the unsupported call without permission
+expansion, retain secure-window policy, and add pre-dispatch obscured-touch
+rejection. This replaces the earlier unknown runtime boundary with an observed
+failure plus a locally API-compiled repair, not a successful device claim. Full
+Backup stays blocked by S7, with only read-only verification admitted.

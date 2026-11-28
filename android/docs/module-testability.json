@@ -196,7 +196,7 @@
     "tools/check_r115_office_cases.py": "aeeb71d701cb71f726849d34aea51bffc944056a02527ced4541080da03d090a",
     "tools/test_r115_office_cases.py": "5bdcd0399b30200721e3958774f0fb437fa22ac695d36a03af82b74e1e5525d1",
     "tools/kotlin_code_only.py": "eaef56c99f3e0c4beb0cbf46934e5411d83b04b27052e81ec670cddcfc0407fe",
-    "app/src/main/java/dev/fusion/shell/DiagnosticExportActivity.kt": "3f9b3f081c13f45ebca3cff68f58c3b752373dfc7b51b9b1f2795b5033df9500",
+    "app/src/main/java/dev/fusion/shell/DiagnosticExportActivity.kt": "91956a7ada5b45e30139129f7b7fcd4a88260be2b5dc742a25d1b1e5fc2ade8d",
     "tools/run_r176_checks.py": "af95c40b7648471f0076d6406a7d503381da64623c4b3cbb17bbae6b84b90ae2",
     "tools/test_r176_system.py": "a1f0289d19816acd72d21effce48d355d9f5ce5b499a493bf9e713852074f53d",
     "tools/test_r176_build_surface.py": "c651ff19bf7a883ef2bdbc50291c8fef5731ef2275bff386c11897b2209b818d",
@@ -204,10 +204,10 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176Checks.kt": "a32daf4d2d1a03a535ca60a93029d30d4b910ce3b601ba87b184dff1f15198c6",
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -660,10 +660,10 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176Checks.kt": "a32daf4d2d1a03a535ca60a93029d30d4b910ce3b601ba87b184dff1f15198c6",
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -914,10 +914,10 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
     "core/model/src/main/kotlin/dev/fusion/model/PilotPolicy.kt": "1b5d1702a15acd6f0cf051a3c1a9cd0d1cb76cd244a5eeda9c5b848a38697753",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -1410,12 +1410,12 @@
     "tools/r176_build_surface.json": "0104f8d4de0b7d5ec3db648e6f1a40a159b3fddb99ea2ea770668cadc9c93641",
     "testing/src/r176/kotlin/dev/fusion/testing/R176Checks.kt": "a32daf4d2d1a03a535ca60a93029d30d4b910ce3b601ba87b184dff1f15198c6",
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
-    "core/security/src/main/java/dev/fusion/security/PasswordCrypto.kt": "b3a442a6bef780f7f1d227fa9ab89283ef4ae0e4618d62d45e550e75239a9713",
+    "core/security/src/main/java/dev/fusion/security/PasswordCrypto.kt": "ccfa1b43a4ad5240a98330174638a0969ee0ee933cf33f3dfe8e51f90cf6e71e",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -1538,10 +1538,10 @@
     "tools/test_r53_tools.py": "f550da16840247b43926163580bbc0d670127f7981e1235f8fc4b194d3db293c",
     "core/perf/src/main/kotlin/dev/fusion/perf/FrameBudgetMonitor.kt": "a62d57076142f0a12b9ae0bf8d4ed10a3f6ac7560f422425ff8c7dd2257dcb24",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -1690,10 +1690,10 @@
     "tools/r146_vectors.json": "68ad34fe1beecaafc131003b60da904ba35b74ee1efcba8e298cf85fc91663a9",
     "core/hw/src/main/kotlin/dev/fusion/hw/CpuidParser.kt": "487667067c4d2e6d62cc052e3ea7e1dfa9ec46664b683e2a374fd12359f5c7d6",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -1944,10 +1944,10 @@
     "tools/test_r53_tools.py": "f550da16840247b43926163580bbc0d670127f7981e1235f8fc4b194d3db293c",
     "core/storage/src/main/kotlin/dev/fusion/storage/AtomicWriteJournal.kt": "6e42cb67aeb20f52fa4b102527c2c8292577aea058a4555a20478398a6857805",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -2950,10 +2950,10 @@
     "tools/r146_vectors.json": "68ad34fe1beecaafc131003b60da904ba35b74ee1efcba8e298cf85fc91663a9",
     "feature/browser/src/main/kotlin/dev/fusion/browser/model/CookieSameSiteValidator.kt": "955262afad4883eaf7254063b009e45b8c013aa757e19b4b3ec4b115475d2044",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -3452,10 +3452,10 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176Checks.kt": "a32daf4d2d1a03a535ca60a93029d30d4b910ce3b601ba87b184dff1f15198c6",
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -4510,10 +4510,10 @@
     "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupArchive.kt": "42874339dcdaaa80e1f71b771ca8d1387e6c80b5007321486e5670d3e7deb115",
     "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt": "40934e45d8bda2b205bb30dc7335c84e509cb14986ee17d4b74fb6d2c1d1712f",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -4780,10 +4780,10 @@
     "tools/r146_vectors.json": "68ad34fe1beecaafc131003b60da904ba35b74ee1efcba8e298cf85fc91663a9",
     "feature/accessibility/src/main/kotlin/dev/fusion/a11y/FocusTraversalAuditor.kt": "afb29c64206497e093049923bd1b00908347d404673e4d18b53cf77a81c089c1",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -5530,10 +5530,10 @@
     "tools/test_r53_tools.py": "f550da16840247b43926163580bbc0d670127f7981e1235f8fc4b194d3db293c",
     "format/native/src/main/kotlin/dev/fusion/native/FixedWidthParser.kt": "5ddd2ec10a61ed2c988c9e12d01b6a83a4b369de87f7e88e83c13231b992e13f",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -5700,10 +5700,10 @@
     "tools/r146_vectors.json": "68ad34fe1beecaafc131003b60da904ba35b74ee1efcba8e298cf85fc91663a9",
     "format/archive/src/main/kotlin/dev/fusion/archive/ArchiveIntegrityVerifier.kt": "bd68366566decc3244bb13dd0858ebe408e943d84d7e061e5fd1507f573c19ff",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {
@@ -6625,7 +6625,7 @@
     "tools/check_r125_financial.py": "5819d77e6ac001ddb4f01a9a05ae6ba05ac2158b7064d68aecbb1580d80894b6",
     "tools/gen_r125_financial_corpus.py": "1ac6f3ca999ee5fac8d8f14547504dafd8142cbe0de0180e7583570099055b43",
     "tools/r125_census_deepen.py": "e79ce7d988ad56c52a659c044cfdf6d7df8ae03adf7467e66c36dd0b3dd62a65",
-    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R125FinancialTest.kt": "3dba9675714c99be3c2a07b7ad28de005b18338042d223fb0edb596dbbcab96d",
+    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R125FinancialTest.kt": "680d793a209f9f38c68864940306f9d351af7811b38c638efbe42160a4461fa3",
     "format/ooxml/src/test/resources/r125/stat_financial_corpus.tsv": "6f7078f39a12e8f3fbda5a8da2119fe13fe4f0965de46b6b155b07cd6120e1c6",
     "tools/check_r126_confidence.py": "1d5339a7fa0fbe71faa68d374476191a7e5b70dcc443fed9520dc9098d85a06d",
     "tools/gen_r126_confidence_corpus.py": "cf3a3ab7d1943e3fe2d14219c68a1c3ccb8bb8ed40705785ddcb18d114b586af",
@@ -6635,7 +6635,7 @@
     "tools/check_r127_textref.py": "63a2847142eb89566c17b7d96faf1c4b0f8d577645ee7f40365b814d999720e1",
     "tools/gen_r127_textref_corpus.py": "eecd8055f15a7793225eb2b8198348a822d5f9769838792c2be46911076143f4",
     "tools/r127_census_deepen.py": "6f0cc99c3a1ad1c2505db8ade546d294cc08c4f93341e037545e0e617c13b6b2",
-    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R127TextRefTest.kt": "6425bbffefae46eb4b025905485dfa86c71b1f2500f5756bb92ede27f5394197",
+    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R127TextRefTest.kt": "6145b3321f7ca2887da940008af7d1cacb60aa251d6fa6d94a1365470aebdfc4",
     "format/ooxml/src/test/resources/r127/textref_corpus.tsv": "a7bad71e3a4bc9da5c7b0d392b4b5a318327bf59dfa1c0cf0ce395c3e9292a88",
     "tools/check_r128_textnum.py": "4512b2089a4d8a846326323202d62cee201063db388857f27add1dde95653d2a",
     "tools/gen_r128_textnum_corpus.py": "5520f6723ef6673a4fb5df7b64799d3dc8193500b6378db94901a13a3cbbdac8",
@@ -6703,10 +6703,10 @@
     "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R140PrecisionRoundingTest.kt": "5e5eb40373f695455ade12e0d133176060d86e1c69846048d3911c0c06c8e5b7",
     "format/ooxml/src/test/resources/r140/precision_rounding_corpus.tsv": "e16690a570ad136207898c94adf2a974207c62a1d919184fca4d0836e35bda41",
     "tools/run_r177_checks.py": "6693a6871e35bc678756652be6c69f0c090683fb3e546342fd1e4d9325de8a90",
-    "tools/test_r177_system.py": "fa89d4f4d49bfc41817b8a2fbb887fc7cfbea1654915f7b56f79bf9668b1b71f",
+    "tools/test_r177_system.py": "93bd13bdf53e9f7e1faece81ea230670c5df12a9ce67624a8bacdb24e0f94fc8",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "3d058d6e5525abf9cc9f85c9934c277f1877869c4344bae3ed4a7b93730f86a6",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "259108c4461194dcd6ea4f50552d99bc974dabedc120aa8a1af47d75b7aa60c5"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70"
    }
   },
   {

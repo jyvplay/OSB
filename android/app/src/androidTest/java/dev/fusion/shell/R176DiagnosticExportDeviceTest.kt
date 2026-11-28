@@ -34,6 +34,25 @@ class R176DiagnosticExportDeviceTest {
     private inline fun <reified T : View> field(activity: DiagnosticExportActivity, tag: String): T =
         activity.findViewById<View>(android.R.id.content).findViewWithTag<T>(tag)
 
+    /** Injects real MotionEvent flags at the Activity boundary; not an actual overlay-window test. */
+    @Test fun obscuredTouchFlagsAreRejectedBeforeViewDispatch() {
+        scenario().use { scenario -> scenario.onActivity { activity ->
+            for (flags in listOf(android.view.MotionEvent.FLAG_WINDOW_IS_OBSCURED,
+                android.view.MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED,
+                android.view.MotionEvent.FLAG_WINDOW_IS_OBSCURED or android.view.MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED)) {
+                val properties = android.view.MotionEvent.PointerProperties().apply {
+                    id = 0; toolType = android.view.MotionEvent.TOOL_TYPE_FINGER
+                }
+                val coords = android.view.MotionEvent.PointerCoords().apply { x = 10f; y = 10f; pressure = 1f; size = 1f }
+                val event = android.view.MotionEvent.obtain(0L, 0L, android.view.MotionEvent.ACTION_DOWN,
+                    1, arrayOf(properties), arrayOf(coords), 0, 0, 1f, 1f, 0, 0,
+                    android.view.InputDevice.SOURCE_TOUCHSCREEN, flags)
+                try { assertFalse(activity.dispatchTouchEvent(event)) } finally { event.recycle() }
+            }
+            assertFalse(field<CheckBox>(activity, "diagnostic-sdk").isChecked)
+        } }
+    }
+
     @Test fun defaultFieldsAreNotCollectedAndEmptyReviewStillRequiresApproval() {
         scenario().use { scenario ->
             scenario.onActivity { activity ->

@@ -1,0 +1,11 @@
+test_expanded_repair_apis_with_patch_specific_attacks (test_r177_system.R177Execution.test_expanded_repair_apis_with_patch_specific_attacks) ... ok
+test_python_openssl_and_jca_bidirectional_crypto (test_r177_system.R177Execution.test_python_openssl_and_jca_bidirectional_crypto) ... ok
+test_real_saved_note_export_verify_restore_and_adversaries (test_r177_system.R177Execution.test_real_saved_note_export_verify_restore_and_adversaries) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 15.135s
+
+OK
+R177_REPAIR_APIS_OK assertions=30 hardware_browser_AX_runtime=false
+R177_CRYPTO_INTEROP_OK Python/OpenSSL -> JCA FSB1+FSB2; JCA -> Python/OpenSSL FSB2
+R177_BACKUP_WORKFLOW_OK assertions=80 actual_files=true actual_locks=true android=false

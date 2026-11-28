@@ -106,13 +106,13 @@ class R127TextRefTest {
         assertTrue(abs(number("=COLUMN(A1)") - 1.0) <= TOL)
         assertTrue(abs(number("=COLUMN(Z1)") - 26.0) <= TOL)
         assertTrue(abs(number("=COLUMN(AA1)") - 27.0) <= TOL)
-        assertTrue(abs(number("=COLUMN($C$5)") - 3.0) <= TOL)
+        assertTrue(abs(number("=COLUMN(\$C\$5)") - 3.0) <= TOL)
     }
 
     @Test fun rowReturnsIndex() {
         assertTrue(abs(number("=ROW(A1)") - 1.0) <= TOL)
         assertTrue(abs(number("=ROW(A10)") - 10.0) <= TOL)
-        assertTrue(abs(number("=ROW($C$5)") - 5.0) <= TOL)
+        assertTrue(abs(number("=ROW(\$C\$5)") - 5.0) <= TOL)
     }
 
     @Test fun columnsCountsColumns() {

@@ -225,6 +225,11 @@ class R177BoundarySources(unittest.TestCase):
         activity = (ROOT / 'app/src/main/java/dev/fusion/shell/MainActivity.kt').read_text()
         self.assertIn('backupEngine.verify(uri, password)', activity)
         self.assertIn('onVerify =', activity)
+        diagnostic = (ROOT / 'app/src/main/java/dev/fusion/shell/DiagnosticExportActivity.kt').read_text()
+        self.assertNotIn('window.setHideOverlayWindows(true)', diagnostic)
+        dispatch = diagnostic.split('override fun dispatchTouchEvent')[1].split('override fun onRetain')[0]
+        self.assertIn('FLAG_WINDOW_IS_PARTIALLY_OBSCURED', dispatch)
+        self.assertLess(dispatch.index('return false'), dispatch.index('super.dispatchTouchEvent'))
         read_only = activity.split('"backup-check" -> BackupScreen(')[1].split('"backup" -> BackupScreen(')[0]
         self.assertIn('writesAllowed = false', read_only)
         self.assertIn("onExport = { it.fill('\\u0000') }", read_only)

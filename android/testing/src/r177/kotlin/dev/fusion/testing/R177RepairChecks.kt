@@ -17,6 +17,11 @@ object R177RepairChecks {
         var count = 0
         fun yes(value: Boolean) { check(value); count++ }
         fun refuses(action: () -> Unit) { try { action() } catch (_: IllegalArgumentException) { count++; return }; error("Expected refusal") }
+        val malformed = try {
+            dev.fusion.security.PasswordCrypto.decrypt("pw".toCharArray(), "not a backup".toByteArray())
+            error("Expected BadContainer")
+        } catch (e: dev.fusion.security.PasswordCrypto.BadContainer) { e }
+        yes(malformed.message?.contains("Fusion backup") == true)
         val cpu = CpuidParser.empty()
         cpu.record(0, 0, 1, 0x756e6547, 0x6c65746e, 0x49656e69)
         yes(cpu.vendorString() == "GenuineIntel")

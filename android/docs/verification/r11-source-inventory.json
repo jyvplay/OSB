@@ -267,7 +267,7 @@
       "path": "app/src/main/java/dev/fusion/shell/DiagnosticExportActivity.kt",
       "module": ":app",
       "package": "dev.fusion.shell",
-      "sha256": "3f9b3f081c13f45ebca3cff68f58c3b752373dfc7b51b9b1f2795b5033df9500"
+      "sha256": "91956a7ada5b45e30139129f7b7fcd4a88260be2b5dc742a25d1b1e5fc2ade8d"
     },
     {
       "path": "app/src/main/java/dev/fusion/shell/ExternalDesktopScreen.kt",
@@ -1893,7 +1893,7 @@
       "path": "core/security/src/main/java/dev/fusion/security/PasswordCrypto.kt",
       "module": ":core:security",
       "package": "dev.fusion.security",
-      "sha256": "b3a442a6bef780f7f1d227fa9ab89283ef4ae0e4618d62d45e550e75239a9713"
+      "sha256": "ccfa1b43a4ad5240a98330174638a0969ee0ee933cf33f3dfe8e51f90cf6e71e"
     },
     {
       "path": "core/security/src/main/java/dev/fusion/security/PowerDvfsTimingMitigator.kt",

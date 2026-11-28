@@ -59,9 +59,9 @@ object PasswordCrypto {
     }
     fun decrypt(password: CharArray, container: ByteArray): ByteArray {
         checkPassword(password)
-        if (container.size !in OVERHEAD_BYTES..MAX_PLAINTEXT_BYTES + OVERHEAD_BYTES) throw BadContainer("Backup size outside bounds")
+        if (container.size !in OVERHEAD_BYTES..MAX_PLAINTEXT_BYTES + OVERHEAD_BYTES) throw BadContainer("Fusion backup size outside bounds")
         val magic = String(container, 0, 4, Charsets.US_ASCII)
-        if (magic != "FSB1" && magic != "FSB2") throw BadContainer("Unknown backup envelope")
+        if (magic != "FSB1" && magic != "FSB2") throw BadContainer("Unknown Fusion backup envelope")
         val header = container.copyOfRange(0, HEADER)
         val salt = header.copyOfRange(4, 20)
         val iv = header.copyOfRange(20, HEADER)
