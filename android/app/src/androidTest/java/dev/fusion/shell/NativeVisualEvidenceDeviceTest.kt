@@ -11,7 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.*
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Button
+import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -24,7 +29,22 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class NativeVisualEvidenceDeviceTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun actualCaptureDoesNotMoveLazySemanticsLayoutOntoInstrumentationThread() {
+        compose.setContent {
+            var text by remember { mutableStateOf("before capture") }
+            Column {
+                OutlinedTextField(text, { text = it }, Modifier.testTag("editable"))
+                Button(onClick = {}, modifier = Modifier.size(120.dp, 48.dp).testTag("capture-target")) { Text("Target") }
+            }
+        }
+        NativeVisualEvidence.capture(compose, compose.activity, "r24c-thread-regression", listOf("capture-target"))
+        repeat(20) { index ->
+            compose.onNodeWithTag("editable").performTextReplacement("after capture $index")
+            compose.onNodeWithTag("editable").assertTextContains("after capture $index")
+        }
+    }
 
     @Test fun dialogCaptureFilenameAllowlistRejectsTraversalAndUnknownPrefixes() {
         listOf("r24c-structured", "r58-text-grid", "r58-service-review", "r59-typed-grid", "r60-writer-numbered", "r60-sheet-transpose", "r61-sheet-protection", "r62-writer-strike", "r62-sheet-range", "r63-sheet-formula", "r63-writer-restart", "r64-sheet-copy", "r64-sheet-csv", "r64-writer-table").forEach {

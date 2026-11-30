@@ -1320,7 +1320,8 @@ object FormulaEval {
             }
             "WEIBULL.DIST", "HYPGEOM.DIST", "NEGBINOM.DIST", "LOGNORM.DIST", "LOGNORM.INV",
             "GAMMA", "GAMMA.DIST", "CHISQ.DIST", "CHISQ.DIST.RT",
-            "BESSELJ", "BESSELI", "ERF.PRECISE", "ERFC.PRECISE",
+            "BESSELJ", "BESSELI", "BESSELK", "BESSELY", "ERF.PRECISE", "ERFC.PRECISE",
+            "PHI", "CHISQ.TEST", "F.TEST", "Z.TEST", "T.TEST", "SKEW.P",
             "TBILLEQ", "TBILLPRICE", "TBILLYIELD", "DISC", "INTRATE", "RECEIVED", "PRICEDISC", "YIELDDISC",
             "PERMUTATIONA", "SEC", "CSC", "COT", "SECH", "CSCH", "COTH", "ACOT", "ACOTH",
             "OCT2BIN", "OCT2HEX", "HEX2OCT", "BIN2OCT",
@@ -6205,153 +6206,125 @@ object FormulaEval {
         return sum
     }
 
-    // R121: `BESSELK` / `BESSELY`. The convergent series is accurate to 1e-12 up to x = 10 (the
-    // corpus range); the DLMF asymptotic takes over beyond it so both stay positive and finite for
-    // arbitrarily large x. Mirrors tools/r121_bessel_proto.py, verified there in pure `math`.
+    // R178 clean-room evaluation of DLMF 10.32.9, 10.9.2 and 10.17.3/4.
+    // Only orders 0/1 are integrated; stable forward recurrence supplies higher integer orders.
+    // No factorial arrays, unbounded order loops, or summation of a divergent asymptotic tail.
     private const val BESSEL_GAMMA = 0.577215664901532860606512090082402431
-    private const val BESSEL_XOVER = 10.0
 
-    private fun bessh(m: Int): Double {
-        var s = 0.0
-        for (i in 1..m) s += 1.0 / i
-        return s
-    }
-
-    // K_0(x) = -(ln(x/2)+gamma) I_0(x) + sum_{k>=1} H_k (x/2)^(2k) / (k!)^2
-    private fun bessk0(x: Double): Double {
-        val i0 = besselSeries(x, 0, modified = true)
-        var total = -(ln(x / 2.0) + BESSEL_GAMMA) * i0
-        val x2o4 = (x / 2.0) * (x / 2.0)
-        var h = 1.0
-        var kfact = 1.0
-        var k2fact = 1.0
-        var p = x2o4
-        total += h * p / k2fact // k = 1
-        for (k in 2..400) {
-            h += 1.0 / k
-            kfact *= k
-            k2fact = kfact * kfact
-            p *= x2o4
-            val term = h * p / k2fact
-            total += term
-            if (abs(term) <= abs(total) * 1e-17) break
-        }
-        return total
-    }
-
-    // K_1(x) = -K_0'(x) = (1/x) I_0 + (ln(x/2)+gamma) I_1 - sum_k H_k*k*(x/2)^(2k-1)/(k!)^2
-    private fun bessk1(x: Double): Double {
-        val i0 = besselSeries(x, 0, modified = true)
-        val i1 = besselSeries(x, 1, modified = true)
-        val x2o4 = (x / 2.0) * (x / 2.0)
-        var sp = 0.0
-        var p = x / 2.0 // (x/2)^(2k-1), k = 1
-        var kfact = 1.0
-        var k2fact = 1.0
-        var h = 1.0
-        for (k in 1..400) {
-            if (k > 1) {
-                h += 1.0 / k
-                kfact *= k
-                k2fact = kfact * kfact
-                p *= x2o4
-            }
-            val term = h * k * p / k2fact
-            sp += term
-            if (abs(term) <= abs(sp) * 1e-17) break
-        }
-        return (1.0 / x) * i0 + (ln(x / 2.0) + BESSEL_GAMMA) * i1 - sp
-    }
-
-    // K_n(x): series then forward recurrence K_{i+1} = K_{i-1} + (2i/x) K_i (stable for K).
-    private fun besskSeries(x: Double, n: Int): Double {
-        return when {
-            n == 0 -> bessk0(x)
-            n == 1 -> bessk1(x)
-            else -> {
-                var km2 = bessk0(x)
-                var km1 = bessk1(x)
-                for (i in 1 until n) {
-                    val next = km2 + (2.0 * i / x) * km1
-                    km2 = km1
-                    km1 = next
-                }
-                km1
-            }
-        }
-    }
-
-    // K_n(x), DLMF 10.40 asymptotic; term_k = term_{k-1} * (4n^2-(2k-1)^2) / (8 k x).
-    private fun besskAsymp(x: Double, n: Int): Double {
-        val pref = sqrt(PI / (2.0 * x)) * exp(-x)
-        var total = 1.0 // the k = 0 term
-        var term = 1.0
-        var best = abs(term)
-        for (k in 1..600) {
-            term *= (4.0 * n * n - (2.0 * k - 1.0) * (2.0 * k - 1.0)) / (8.0 * k * x)
-            total += term
-            if (abs(term) > best && k > 3) break
-            best = abs(term)
-        }
-        return pref * total
-    }
-
-    // K_n(x), x > 0, n >= 0.
-    private fun bessk(x: Double, n: Int): Double =
-        if (x <= BESSEL_XOVER) besskSeries(x, n) else besskAsymp(x, n)
-
-    // Y_n(x), DLMF 10.8.1 series, x > 0, n >= 0.
-    private fun bessySeries(x: Double, n: Int): Double {
-        val half = x / 2.0
-        val pi = PI
-        val fact = DoubleArray(n + 1) { 1.0 }
-        for (i in 1..n) fact[i] = fact[i - 1] * i.toDouble()
+    /** Composite Gauss-Legendre integration, 16 points/panel. Fixed work, no recursion. */
+    private fun besselIntegral(end: Double, panels: Int, f: (Double) -> Double): Double {
+        val nodes = doubleArrayOf(.09501250983763744, .2816035507792589, .4580167776572274,
+            .6178762444026438, .755404408355003, .8656312023878318, .9445750230732326, .9894009349916499)
+        val weights = doubleArrayOf(.1894506104550685, .1826034150449236, .1691565193950025,
+            .1495959888165767, .1246289712555339, .09515851168249278, .06225352393864789, .027152459411754095)
+        val half = end / (2.0 * panels)
         var total = 0.0
-        // finite sum k = 0 .. n-1: -(1/pi) * (n-k-1)!/k! * (x/2)^(2k-n)
-        for (k in 0 until n) {
-            total -= (fact[n - k - 1] / fact[k]) * Math.pow(half, 2.0 * k - n) / pi
-        }
-        // (2/pi) ln(x/2) J_n(x)
-        total += (2.0 / pi) * ln(half) * besselSeries(x, n, modified = false)
-        // infinite sum -(1/pi) sum_k (-1)^k [H_k + H_{n+k} - 2 gamma] / (k! (n+k)!) * (x/2)^(2k+n)
-        var p = Math.pow(half, n.toDouble()) // (x/2)^n
-        var kfact = 1.0
-        var nkfact = fact[n]
-        var sign = 1.0
-        for (k in 0..400) {
-            if (k > 0) {
-                p *= half * half
-                kfact *= k
-                nkfact *= (n + k).toDouble()
-                sign = -sign
-            }
-            val coeff = sign * p / (kfact * nkfact)
-            val bracket = bessh(k) + bessh(n + k) - 2.0 * BESSEL_GAMMA
-            total -= coeff * bracket / pi
-            if (abs(coeff * bracket) <= abs(total) * 1e-16) break
+        for (panel in 0 until panels) {
+            val mid = (2 * panel + 1) * half
+            for (j in nodes.indices) total += half * weights[j] * (f(mid - half * nodes[j]) + f(mid + half * nodes[j]))
         }
         return total
     }
 
-    // Y_n(x), DLMF 10.17 asymptotic; same coefficients as K.
-    private fun bessyAsymp(x: Double, n: Int): Double {
-        val w = x - n * PI / 2.0 - PI / 4.0
-        val pref = sqrt(2.0 / (PI * x))
-        var se = 1.0 // the k = 0 term
-        var so = 0.0
-        var term = 1.0
-        for (k in 1..600) {
-            term *= (4.0 * n * n - (2.0 * k - 1.0) * (2.0 * k - 1.0)) / (8.0 * k * x)
-            val s = if ((k / 2) % 2 == 0) 1.0 else -1.0
-            if (k % 2 == 0) se += s * term else so += s * term
-            if (abs(term) < 1e-18 && k > 4) break
+    private fun besskBase(x: Double, n: Int): Double {
+        if (x <= 1.0) {
+            val q = x * x / 4.0
+            var term = 1.0
+            var h = 0.0
+            var series = 0.0
+            var derivative = 0.0
+            for (k in 1..100) {
+                term *= q / (k.toDouble() * k)
+                h += 1.0 / k
+                series += h * term
+                derivative += h * term * (2.0 * k / x)
+                if (term < 1e-18) break
+            }
+            val log = ln(x) - ln(2.0) + BESSEL_GAMMA
+            return if (n == 0) -log * besselSeries(x, 0, true) + series
+                else besselSeries(x, 0, true) / x + log * besselSeries(x, 1, true) - derivative
         }
-        return pref * (sin(w) * se - cos(w) * so)
+        // u=sqrt(x)*t prevents a vanishingly narrow peak at large x. Tail exponent >=60.
+        val root = sqrt(x)
+        val end = root * kotlin.math.acosh(1.0 + 60.0 / x)
+        return 1.0 / root * besselIntegral(end, 24) { u ->
+            val t = u / root
+            val sh = kotlin.math.sinh(t / 2.0)
+            exp(-2.0 * x * sh * sh) * if (n == 0) 1.0 else kotlin.math.cosh(t)
+        }
     }
 
-    // Y_n(x), x > 0, n >= 0.
-    private fun bessy(x: Double, n: Int): Double =
-        if (x <= BESSEL_XOVER) bessySeries(x, n) else bessyAsymp(x, n)
+    private fun bessk(x: Double, n: Int): Double {
+        // At x>10000 even n=1000 is below binary64 underflow. Below that, retain
+        // exp(x)-scaled bases so high-order recurrence can recover a representable result.
+        if (x > 10000.0) return 0.0
+        var logScale = if (x > 1.0) -x else 0.0
+        var a = besskBase(x, 0)
+        if (n == 0) return a * exp(logScale)
+        var b = besskBase(x, 1)
+        for (i in 1 until n) {
+            val next = a + (2.0 * i / x) * b
+            a = b; b = next
+            if (!b.isFinite()) break
+            if (x > 1.0 && b > 1e150) {
+                a /= 1e150; b /= 1e150; logScale += ln(1e150)
+            }
+        }
+        return if (x <= 1.0) b else exp(ln(b) + logScale)
+    }
+
+    private fun bessyBase(x: Double, n: Int): Double {
+        if (x <= 8.0) {
+            val half = x / 2.0
+            var term = if (n == 0) 1.0 else half
+            var hk = 0.0
+            var hnk = n.toDouble()
+            var sum = term * (hk + hnk - 2.0 * BESSEL_GAMMA)
+            for (k in 1..100) {
+                term *= -half * half / (k.toDouble() * (k + n))
+                hk += 1.0 / k; hnk += 1.0 / (k + n)
+                val add = term * (hk + hnk - 2.0 * BESSEL_GAMMA)
+                sum += add
+                if (abs(add) < 1e-18 && k > 12) break
+            }
+            return 2.0 / PI * (ln(x) - ln(2.0)) * besselSeries(x, n, false) - sum / PI -
+                if (n == 1) 2.0 / (PI * x) else 0.0
+        }
+        if (x < 32.0) {
+            val oscillatory = besselIntegral(PI, 24) { t -> sin(x * sin(t) - n * t) }
+            val tail = besselIntegral(kotlin.math.asinh(60.0 / x), 24) { t ->
+                exp(-x * kotlin.math.sinh(t)) * (exp(n * t) + (if (n == 0) 1.0 else -1.0) * exp(-n * t))
+            }
+            return (oscillatory - tail) / PI
+        }
+        var even = 1.0
+        var odd = 0.0
+        var term = 1.0
+        for (k in 1..100) {
+            val next = term * (4.0 * n * n - (2.0 * k - 1.0).pow(2)) / (8.0 * k * x)
+            if (abs(next) > abs(term)) break // stop BEFORE adding the divergent tail
+            term = next
+            val signed = if ((k / 2) % 2 == 0) term else -term
+            if (k % 2 == 0) even += signed else odd += signed
+            if (abs(term) < 1e-18) break
+        }
+        // Avoid subtracting pi/4 from a large argument; rotate sin(x),cos(x) instead.
+        val s = (sin(x) - cos(x)) / sqrt(2.0)
+        val c = (sin(x) + cos(x)) / sqrt(2.0)
+        return sqrt(2.0 / (PI * x)) * if (n == 0) s * even + c * odd else -c * even + s * odd
+    }
+
+    private fun bessy(x: Double, n: Int): Double {
+        var a = bessyBase(x, 0)
+        if (n == 0) return a
+        var b = bessyBase(x, 1)
+        for (i in 1 until n) {
+            val next = (2.0 * i / x) * b - a
+            a = b; b = next
+            if (!b.isFinite()) break
+        }
+        return b
+    }
 
     // R122: `PHI` — standard normal probability density: exp(-x^2/2) / sqrt(2*pi).
     private fun phi(x: Double): Double = exp(-(x * x) / 2.0) / sqrt(2.0 * PI)
@@ -6918,8 +6891,9 @@ object FormulaEval {
                 if (args.size != 2) return CellValue.Err(CellErr.Err.VALUE)
                 errIfAny(2)?.let { return it }
                 val x = numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE)
-                val n = (numArg(1) ?: return CellValue.Err(CellErr.Err.VALUE)).toInt()
-                if (x <= 0.0 || n < 0) return CellValue.Err(CellErr.Err.NUM)
+                val order = numArg(1) ?: return CellValue.Err(CellErr.Err.VALUE)
+                val n = order.toInt()
+                if (!x.isFinite() || x < 1e-300 || x > 1e12 || !order.isFinite() || order < 0.0 || order >= 1001.0) return CellValue.Err(CellErr.Err.NUM)
                 val res = if (name == "BESSELK") bessk(x, n) else bessy(x, n)
                 if (!res.isFinite()) return CellValue.Err(CellErr.Err.NUM)
                 CellValue.Num(normalizeNegZero(res))

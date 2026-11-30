@@ -28,13 +28,14 @@ object NativeVisualEvidence {
     /** Fixed scene pins/dialog actions need no scroll ancestor; overflow controls do. Never swallow a failed scroll. */
     fun revealAndClick(compose: ComposeContentTestRule, tag: String) {
         val node = compose.onNodeWithTag(tag)
-        if (hasAnyAncestor(hasScrollAction()).matches(node.fetchSemanticsNode())) node.performScrollTo()
+        if (node.fetchSemanticsNode().let { snapshot -> compose.runOnIdle { hasAnyAncestor(hasScrollAction()).matches(snapshot) } }) node.performScrollTo()
         node.assertIsDisplayed().performClick()
     }
     fun assertUnclippedLabel(compose: ComposeContentTestRule, tag: String) {
         val node = compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed()
         val full = node.getUnclippedBoundsInRoot()
-        val visible = node.fetchSemanticsNode().boundsInRoot
+        val snapshot = node.fetchSemanticsNode()
+        val visible = compose.runOnIdle { snapshot.boundsInRoot }
         assertTrue("$tag must retain its full text-line height", visible.height / compose.density.density + .01f >= (full.bottom - full.top).value)
         val layouts = mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
@@ -45,9 +46,10 @@ object NativeVisualEvidence {
     fun assertFullTextVisible(compose: ComposeContentTestRule, tag: String) {
         val node = compose.onNodeWithTag(tag, useUnmergedTree = true)
         // A scroll ancestor may hold the node at an offset that clips it; reveal it (as revealAndClick does), then judge fit.
-        if (hasAnyAncestor(hasScrollAction()).matches(node.fetchSemanticsNode())) node.performScrollTo()
+        if (node.fetchSemanticsNode().let { snapshot -> compose.runOnIdle { hasAnyAncestor(hasScrollAction()).matches(snapshot) } }) node.performScrollTo()
         node.assertIsDisplayed()
-        val visible = node.fetchSemanticsNode().boundsInRoot
+        val snapshot = node.fetchSemanticsNode()
+        val visible = compose.runOnIdle { snapshot.boundsInRoot }
         val layouts = mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
         assertEquals(1, layouts.size)
@@ -122,7 +124,8 @@ object NativeVisualEvidence {
     fun assertMinimumTarget(compose: ComposeContentTestRule, tag: String): JSONObject {
         val node = compose.onNodeWithTag(tag).assertIsDisplayed()
         val bounds = node.getUnclippedBoundsInRoot()
-        val visible = node.fetchSemanticsNode().boundsInRoot
+        val snapshot = node.fetchSemanticsNode()
+        val visible = compose.runOnIdle { snapshot.boundsInRoot }
         val widthDp = (bounds.right - bounds.left).value
         val heightDp = (bounds.bottom - bounds.top).value
         val density = compose.density.density
@@ -188,7 +191,8 @@ object NativeVisualEvidence {
             val bounds = node.getUnclippedBoundsInRoot()
             assertTrue("$tag width ${bounds.right - bounds.left}", (bounds.right - bounds.left).value >= 47.99f)
             assertTrue("$tag height ${bounds.bottom - bounds.top}", (bounds.bottom - bounds.top).value >= 47.99f)
-            val visible = node.fetchSemanticsNode().boundsInRoot
+            val snapshot = node.fetchSemanticsNode()
+            val visible = compose.runOnIdle { snapshot.boundsInRoot }
             assertTrue("$tag clipped visible width", visible.width / density >= 47.99f)
             assertTrue("$tag clipped visible height", visible.height / density >= 47.99f)
             required.put(JSONObject().put("tag", tag).put("width_dp", (bounds.right - bounds.left).value).put("height_dp", (bounds.bottom - bounds.top).value)
@@ -208,12 +212,16 @@ object NativeVisualEvidence {
         } finally { scaled.recycle(); raw.recycle() }
         geometry.getOrThrow()
         val all = JSONArray()
-        compose.onAllNodes(hasClickAction(), useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
+        val clickNodes = compose.onAllNodes(hasClickAction(), useUnmergedTree = true).fetchSemanticsNodes()
+        // SemanticsNode is a live lazy wrapper, NOT a detached immutable snapshot. Bounds/config
+        // may force layout. Never evaluate those properties on the instrumentation thread.
+        compose.runOnIdle { clickNodes.forEach { node ->
             val rect = node.boundsInRoot
             if (rect.width > 0 && rect.height > 0) all.put(JSONObject()
                 .put("tag", node.config.getOrNull(SemanticsProperties.TestTag) ?: "untagged")
                 .put("visible_bounds_px", JSONArray(listOf(rect.left, rect.top, rect.right, rect.bottom)))
                 .put("note", "Clipped semantics bounds; a partial scroll item is not its full hitbox"))
+        }
         }
         val report = JSONObject().put("schema", 1).put("origin", "android-instrumentation")
             .put("api", android.os.Build.VERSION.SDK_INT).put("density", density)

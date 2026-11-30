@@ -1,217 +1,116 @@
 #!/usr/bin/env python3
-"""Deterministic oracle corpus for R121 `BESSELK` / `BESSELY`.
+# SPDX-License-Identifier: Apache-2.0
+"""R178 high-precision reference generator, not a binary64 product mirror.
 
-Renders the committed test fixture `format/ooxml/src/test/resources/r121/bessel_corpus.tsv`.
-Every expected value is recomputed here from the documented definitions (convergent series for
-x <= 10, DLMF asymptotic beyond), independently of the Kotlin product under test -- this fixture
-is an oracle, not a transcript of the implementation.
-
-Pure `math` only (no numpy/scipy available in this sandbox; same constraint as the R120 controls).
+Decimal(100-digit) DLMF series for base orders through x=32, least-term
+asymptotic above, then recurrence. Product instead uses fixed quadrature for
+K(x>1) and Y(8<x<32). Independent mpmath 1.3.0 checks are recorded in R178.
+This source gate checks reproducibility, NOT execution or independent accuracy.
 """
-from __future__ import annotations
-
+from decimal import Decimal as D, localcontext
 import math
 
-GAMMA = 0.577215664901532860606512090082402431
-XOVER = 10.0
+GAMMA = D('0.5772156649015328606065120900824024310421593359399235988057672348848677267776646709369470632917467495')
+PI = D('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068')
+NUM = '#NUM!'
+VALUE = '#VALUE!'
 
 
-def harmonic(m: int) -> float:
-    return sum(1.0 / i for i in range(1, m + 1)) if m > 0 else 0.0
-
-
-def besseli_series(x: float, n: int) -> float:
-    half = x / 2.0
-    term = 1.0
-    for k in range(1, n + 1):
-        term *= half / k
+def _series(x, n, modified):
+    half = x / 2
+    term = D(1) if n == 0 else half
     total = term
-    half_sq = half * half
-    for m in range(1, 400):
-        term *= half_sq / (m * (m + n))
+    harmonic = D(0)
+    hn = D(n)
+    correction = term * (harmonic if modified else harmonic + hn - 2 * GAMMA)
+    derivative = D(0)
+    for k in range(1, 1000):
+        term *= half * half / (D(k) * (k + n)) * (1 if modified else -1)
+        harmonic += D(1) / k
+        hn += D(1) / (k + n)
         total += term
-        if abs(term) <= abs(total) * 1e-17:
+        correction += term * (harmonic if modified else harmonic + hn - 2 * GAMMA)
+        if modified:
+            derivative += harmonic * term * (2 * D(k) / x)
+        if abs(term) < D('1e-95') and k > 100:
             break
-    return total
+    return total, correction, derivative
 
 
-def besselj_series(x: float, n: int) -> float:
-    half = x / 2.0
-    term = 1.0
-    for k in range(1, n + 1):
-        term *= half / k
-    total = term
-    half_sq = half * half
-    for m in range(1, 400):
-        term *= -half_sq / (m * (m + n))
+def _base(x, n, modified):
+    if x <= 32:
+        value, correction, derivative = _series(x, n, modified)
+        log = (x / 2).ln()
+        if modified:
+            if n == 0:
+                return -(log + GAMMA) * value + correction
+            i0 = _series(x, 0, True)
+            return i0[0] / x + (log + GAMMA) * value - i0[2]
+        return (2 * log * value - correction - (2 / x if n else 0)) / PI
+    term = D(1)
+    even, odd, total = D(1), D(0), D(1)
+    for k in range(1, 1000):
+        nxt = term * (4 * n * n - (2 * k - 1)**2) / (8 * k * x)
+        if abs(nxt) > abs(term):
+            break
+        term = nxt
         total += term
-        if abs(term) <= abs(total) * 1e-17:
-            break
-    return total
-
-
-def bessk0(x: float) -> float:
-    i0 = besseli_series(x, 0)
-    total = -(math.log(x / 2.0) + GAMMA) * i0
-    x2o4 = (x / 2.0) ** 2
-    h = 1.0
-    kfact = 1.0
-    k2fact = 1.0
-    p = x2o4
-    total += h * p / k2fact  # k = 1
-    for k in range(2, 400):
-        h += 1.0 / k
-        kfact *= k
-        k2fact = kfact * kfact
-        p *= x2o4
-        term = h * p / k2fact
-        total += term
-        if abs(term) <= abs(total) * 1e-17:
-            break
-    return total
-
-
-def bessk1(x: float) -> float:
-    i0 = besseli_series(x, 0)
-    i1 = besseli_series(x, 1)
-    x2o4 = (x / 2.0) ** 2
-    sp = 0.0
-    p = x / 2.0  # (x/2)^(2k-1), k = 1
-    kfact = 1.0
-    k2fact = 1.0
-    h = 1.0
-    for k in range(1, 400):
-        if k > 1:
-            h += 1.0 / k
-            kfact *= k
-            k2fact = kfact * kfact
-            p *= x2o4
-        term = h * k * p / k2fact
-        sp += term
-        if abs(term) <= abs(sp) * 1e-17:
-            break
-    return (1.0 / x) * i0 + (math.log(x / 2.0) + GAMMA) * i1 - sp
-
-
-def bessk_series(x: float, n: int) -> float:
-    if n == 0:
-        return bessk0(x)
-    if n == 1:
-        return bessk1(x)
-    km2 = bessk0(x)
-    km1 = bessk1(x)
-    for i in range(1, n):
-        km2, km1 = km1, km2 + (2.0 * i / x) * km1
-    return km1
-
-
-def bessk_asymp(x: float, n: int) -> float:
-    pref = math.sqrt(math.pi / (2.0 * x)) * math.exp(-x)
-    total = 1.0  # the k = 0 term
-    term = 1.0
-    best = abs(term)
-    for k in range(1, 600):
-        term *= (4.0 * n * n - (2.0 * k - 1.0) ** 2) / (8.0 * k * x)
-        total += term
-        if abs(term) > best and k > 3:
-            break
-        best = abs(term)
-    return pref * total
-
-
-def bessk(x: float, n: int) -> float:
-    if x <= 0.0:
-        raise ValueError("domain")
-    if n < 0:
-        raise ValueError("order")
-    return bessk_series(x, n) if x <= XOVER else bessk_asymp(x, n)
-
-
-def bessy_series(x: float, n: int) -> float:
-    half = x / 2.0
-    pi = math.pi
-    fact = [1.0] * (n + 1)
-    for i in range(1, n + 1):
-        fact[i] = fact[i - 1] * i
-    total = 0.0
-    for k in range(0, n):
-        total -= (fact[n - k - 1] / fact[k]) * (half ** (2 * k - n)) / pi
-    total += (2.0 / pi) * math.log(half) * besselj_series(x, n)
-    p = half ** n
-    kfact = 1.0
-    nkfact = fact[n]
-    sign = 1.0
-    for k in range(0, 400):
-        if k > 0:
-            p *= half * half
-            kfact *= k
-            nkfact *= (n + k)
-            sign = -sign
-        coeff = sign * p / (kfact * nkfact)
-        bracket = harmonic(k) + harmonic(n + k) - 2.0 * GAMMA
-        total -= coeff * bracket / pi
-        if abs(coeff * bracket) <= abs(total) * 1e-16:
-            break
-    return total
-
-
-def bessy_asymp(x: float, n: int) -> float:
-    w = x - n * math.pi / 2.0 - math.pi / 4.0
-    pref = math.sqrt(2.0 / (math.pi * x))
-    se = 1.0  # the k = 0 term
-    so = 0.0
-    term = 1.0
-    for k in range(1, 600):
-        term *= (4.0 * n * n - (2.0 * k - 1.0) ** 2) / (8.0 * k * x)
-        s = 1.0 if (k // 2) % 2 == 0 else -1.0
-        if k % 2 == 0:
-            se += s * term
+        signed = term if (k // 2) % 2 == 0 else -term
+        if k % 2:
+            odd += signed
         else:
-            so += s * term
-        if abs(term) < 1e-18 and k > 4:
+            even += signed
+        if abs(term) < D('1e-95'):
             break
-    return pref * (math.sin(w) * se - math.cos(w) * so)
+    if modified:
+        return (PI / (2 * x)).sqrt() * (-x).exp() * total
+    xf = float(x)
+    s = (math.sin(xf) - math.cos(xf)) / math.sqrt(2)
+    c = (math.sin(xf) + math.cos(xf)) / math.sqrt(2)
+    return (2 / (PI * x)).sqrt() * (D(s) * even + D(c) * odd if n == 0 else -D(c) * even + D(s) * odd)
 
 
-def bessy(x: float, n: int) -> float:
-    if x <= 0.0:
-        raise ValueError("domain")
-    if n < 0:
-        raise ValueError("order")
-    return bessy_series(x, n) if x <= XOVER else bessy_asymp(x, n)
+def _evaluate(x, n, modified):
+    if not math.isfinite(x) or not 1e-300 <= x <= 1e12 or not 0 <= n <= 1000:
+        raise ValueError('bounded binary64 domain')
+    with localcontext() as ctx:
+        ctx.prec = 100
+        x = D(str(x))
+        a = _base(x, 0, modified)
+        if n == 0:
+            return float(a)
+        b = _base(x, 1, modified)
+        for i in range(1, n):
+            a, b = b, 2 * i / x * b + (a if modified else -a)
+        result = float(b)
+        if not math.isfinite(result):
+            raise ValueError('binary64 overflow')
+        return result
 
 
-# Refusal expectations.
-NUM = "#NUM!"
-VALUE = "#VALUE!"
+def bessk(x, n):
+    return _evaluate(x, n, True)
 
 
-def render() -> str:
-    lines = ["function\targs\texpected"]
-    xs = [0.1, 0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0]
-    ns = [0, 1, 2, 3, 5]
-    for name, fn in (("BESSELK", bessk), ("BESSELY", bessy)):
+def bessy(x, n):
+    return _evaluate(x, n, False)
+
+
+def render():
+    lines = ['function\targs\texpected']
+    xs = [0.1, 0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 8.0, 8.001, 10.0, 11.0, 20.0, 31.999, 32.0, 32.001, 50.0, 100.0, 500.0]
+    for name, fn in (('BESSELK', bessk), ('BESSELY', bessy)):
         for x in xs:
-            for n in ns:
+            for n in [0, 1, 2, 3, 5, 20]:
                 try:
                     value = fn(x, n)
                 except ValueError:
                     value = NUM
-                lines.append(
-                    f"{name}\t{x},{n}\t{value if isinstance(value, str) else repr(value)}"
-                )
-        # refusals (all-numeric args so the fixture stays well-formed)
-        for args, expected in (
-            ("0,0", NUM),
-            ("-1,0", NUM),
-            ("1,-1", NUM),
-            ("0,-1", NUM),
-            ("1", VALUE),
-            ("1,0,0", VALUE),
-        ):
-            lines.append(f"{name}\t{args}\t{expected}")
-    return "\n".join(lines) + "\n"
+                lines.append(f'{name}\t{x},{n}\t{value if isinstance(value, str) else repr(value)}')
+        for args, expected in [('0,0', NUM), ('-1,0', NUM), ('1,-1', NUM), ('0,-1', NUM), ('1', VALUE), ('1,0,0', VALUE), ('1,1001', NUM), ('1e13,0', NUM), ('1,-0.5', NUM)]:
+            lines.append(f'{name}\t{args}\t{expected}')
+    return '\n'.join(lines) + '\n'
 
 
-if __name__ == "__main__":
-    print(render(), end="")
+if __name__ == '__main__':
+    print(render(), end='')
