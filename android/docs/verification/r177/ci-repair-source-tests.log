@@ -1,0 +1,26 @@
+test_current_pairings_and_denominator (test_module_testability.TestabilityCensusChecks.test_current_pairings_and_denominator) ... ok
+test_duplicate_module_rejected (test_module_testability.TestabilityCensusChecks.test_duplicate_module_rejected) ... ok
+test_generated_report (test_module_testability.TestabilityCensusChecks.test_generated_report) ... ok
+test_label_without_behavioral_check_rejected (test_module_testability.TestabilityCensusChecks.test_label_without_behavioral_check_rejected) ... ok
+test_other_modules_source_cannot_earn_credit (test_module_testability.TestabilityCensusChecks.test_other_modules_source_cannot_earn_credit) ... ok
+test_source_presence_does_not_upgrade_full_acceptance (test_module_testability.TestabilityCensusChecks.test_source_presence_does_not_upgrade_full_acceptance) ... ok
+test_stale_source_rejected (test_module_testability.TestabilityCensusChecks.test_stale_source_rejected) ... ok
+test_backend_denial_replaces_dangerous_legacy_bodies (test_native_source_audit.NativeSourceAuditChecks.test_backend_denial_replaces_dangerous_legacy_bodies) ... ok
+test_complete_scope_register_and_foundations_accounted_for (test_native_source_audit.NativeSourceAuditChecks.test_complete_scope_register_and_foundations_accounted_for) ... ok
+test_current_source_report_is_reproducible (test_native_source_audit.NativeSourceAuditChecks.test_current_source_report_is_reproducible) ... ok
+test_database_upgrade_and_write_failures_are_not_hidden (test_native_source_audit.NativeSourceAuditChecks.test_database_upgrade_and_write_failures_are_not_hidden) ... ok
+test_external_documentfile_public_signature_is_exported (test_native_source_audit.NativeSourceAuditChecks.test_external_documentfile_public_signature_is_exported) ... ok
+test_implementation_is_not_blindly_exported (test_native_source_audit.NativeSourceAuditChecks.test_implementation_is_not_blindly_exported) ... ok
+test_keystore_read_paths_do_not_regenerate_keys (test_native_source_audit.NativeSourceAuditChecks.test_keystore_read_paths_do_not_regenerate_keys) ... ok
+test_native_actions_and_capture_evidence_remain_real (test_native_source_audit.NativeSourceAuditChecks.test_native_actions_and_capture_evidence_remain_real) ... ok
+test_native_encryption_obligation_is_in_real_lab (test_native_source_audit.NativeSourceAuditChecks.test_native_encryption_obligation_is_in_real_lab) ... ok
+test_notes_adapter_and_ui_do_not_use_unchecked_filename_io (test_native_source_audit.NativeSourceAuditChecks.test_notes_adapter_and_ui_do_not_use_unchecked_filename_io) ... ok
+test_pro_sms_keeps_telephony_hardware_optional (test_native_source_audit.NativeSourceAuditChecks.test_pro_sms_keeps_telephony_hardware_optional) ... ok
+test_removed_real_notes_dependency_is_detected (test_native_source_audit.NativeSourceAuditChecks.test_removed_real_notes_dependency_is_detected) ... ok
+test_stale_picker_results_cannot_bypass_module_gates (test_native_source_audit.NativeSourceAuditChecks.test_stale_picker_results_cannot_bypass_module_gates) ... ok
+test_no_manual_verification_toggle_or_unbounded_backup_reads (test_r177_system.R177BoundarySources.test_no_manual_verification_toggle_or_unbounded_backup_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.457s
+
+OK

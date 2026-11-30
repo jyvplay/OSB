@@ -32,7 +32,7 @@ object FixedWidthParser {
     data class Schema(
         val columns: List<Column>
     ) {
-        val totalWidth: Int get = columns.sumOf { it.width }
+        val totalWidth: Int get() = columns.sumOf { it.width }
     }
 
     data class Row(

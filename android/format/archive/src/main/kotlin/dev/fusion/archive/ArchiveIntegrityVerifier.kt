@@ -42,14 +42,17 @@ object ArchiveIntegrityVerifier {
      * Verify the integrity of every entry in a ZIP archive by computing
      * CRC-32 over the uncompressed bytes and comparing with the stored value.
      */
-    fun verify(zip: File): ArchiveReport {
+    private class ExpansionLimit : IllegalArgumentException("Archive expansion limit exceeded")
+
+    fun verify(zip: File, maxExpandedBytes: Long = MAX_TOTAL_BYTES): ArchiveReport {
+        require(maxExpandedBytes in 0..MAX_TOTAL_BYTES) { "Expansion budget outside bounds" }
         require(zip.exists()) { "archive does not exist: ${zip.absolutePath}" }
         require(zip.isFile) { "not a file: ${zip.absolutePath}" }
 
         ZipFile(zip).use { archive ->
             val entries = archive.entries()
-            require(entries.size <= MAX_ENTRIES) {
-                "too many entries: ${entries.size} > $MAX_ENTRIES"
+            require(archive.size() <= MAX_ENTRIES) {
+                "too many entries: ${archive.size()} > $MAX_ENTRIES"
             }
 
             val reports = mutableListOf<EntryReport>()
@@ -69,19 +72,20 @@ object ArchiveIntegrityVerifier {
                 try {
                     archive.getInputStream(entry).use { input ->
                         val buffer = ByteArray(8192)
-                        var read: Int
-                        while (read > -1) {
-                            read = input.read(buffer)
+                        while (true) {
+                            val remaining = maxExpandedBytes - totalBytes - size
+                            val read = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining + 1).toInt())
+                            if (read == -1) break
+                            require(read > 0) { "Archive stream made no progress" }
                             if (read > 0) {
+                                if (read.toLong() > remaining) throw ExpansionLimit()
                                 crc.update(buffer, 0, read)
                                 size += read.toLong()
-                                require(totalBytes + size <= MAX_TOTAL_BYTES) {
-                                    "archive expands to more than 2 GiB"
-                                }
                             }
                         }
                     }
                 } catch (e: Exception) {
+                    if (e is ExpansionLimit) throw e // Terminal budget, not a recoverable per-entry CRC error.
                     entryValid = false
                     allValid = false
                     error = e.message ?: "read error"
@@ -106,7 +110,7 @@ object ArchiveIntegrityVerifier {
             }
 
             return ArchiveReport(
-                valid = allValid && totalBytes <= MAX_TOTAL_BYTES,
+                valid = allValid && totalBytes <= maxExpandedBytes,
                 entries = reports.toList(),
                 totalEntries = reports.size,
                 totalBytes = totalBytes

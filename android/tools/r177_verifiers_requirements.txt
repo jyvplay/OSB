@@ -1,0 +1,6 @@
+# Host-only external verifiers; NEVER Android runtime dependencies.
+# cryptography: Apache-2.0 OR BSD-3-Clause; formualizer: MIT.
+cryptography==46.0.3
+formualizer==0.13.0
+cffi==2.1.1
+pycparser==3.12

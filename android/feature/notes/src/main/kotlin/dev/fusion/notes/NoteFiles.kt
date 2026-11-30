@@ -139,6 +139,96 @@ class NoteFiles(directory: Path) {
             }
         }
     }
+    /** Consistent saved-note snapshot under the same lock as editor saves. No drafts/trash/locks.
+     * The aggregate bound is checked before retaining each decoded note.
+     */
+    fun exportSaved(maxTotalBytes: Int = 8 * 1024 * 1024): Map<String, String> = locked {
+        require(maxTotalBytes in 0..8 * 1024 * 1024)
+        val result = sortedMapOf<String, String>()
+        var total = 0
+        for (name in namesUnlocked()) {
+            val bytes = bytesUnlocked(path(name))
+            require(bytes.size <= maxTotalBytes - total) { "Saved notes exceed backup size limit" }
+            total += bytes.size
+            result[name] = decode(bytes)
+        }
+        java.util.Collections.unmodifiableMap(result)
+    }
+
+    data class ImportReceipt(val importedNames: List<String>)
+    class ImportNotConfirmed(val publishedNames: List<String>, val uncertainName: String?, cause: Exception) :
+        java.io.IOException("Restore not confirmed: ${publishedNames.size} note(s) published; inspect saved notes before retrying. No existing note was intentionally overwritten.", cause)
+
+    /** Validate and stage the entire batch before publication; refuse all known capacity/name/input
+     * failures before touching saved notes. Publication is atomic PER NOTE, not for the batch.
+     * I/O failure or process death may leave a prefix published; never roll back by deleting notes.
+     * All cooperating owners share the lock. Arbitrary same-UID writers are outside this contract.
+     */
+    fun importCopies(notes: Map<String, String>): ImportReceipt {
+        require(notes.size <= MAX_NOTES) { "Too many notes" }
+        var total = 0
+        val encoded = notes.toSortedMap().mapValues { (name, text) ->
+            validateName(name)
+            encode(text).also { bytes ->
+                require(bytes.size <= 8 * 1024 * 1024 - total) { "Restore exceeds 8 MiB" }
+                total += bytes.size
+            }
+        }
+        return locked {
+            val used = namesUnlocked().toMutableSet()
+            require(used.size + encoded.size <= MAX_NOTES) { "Restore would exceed 256 saved notes; nothing published" }
+            // Reserve every incoming original name before allocating collision names, so a
+            // renamed a never steals an unrelated incoming a_restored_1.
+            val reserved = used.toMutableSet().apply { addAll(encoded.keys) }
+            val planned = linkedMapOf<String, ByteArray>()
+            for ((name, bytes) in encoded) {
+                val target = if (name !in used) name else {
+                    var n = 1
+                    var candidate: String
+                    do {
+                        val suffix = "_restored_${n++}"
+                        var base = name
+                        while (base.length + suffix.length > 64 || (base + suffix).toByteArray(Charsets.UTF_8).size > 128) base = base.dropLast(1)
+                        candidate = base + suffix
+                    } while (candidate in reserved)
+                    candidate
+                }
+                validateName(target)
+                require(!Files.exists(path(target), NOFOLLOW_LINKS)) { "Restore destination exists" }
+                reserved.add(target)
+                planned[target] = bytes
+            }
+            val staged = linkedMapOf<String, Path>()
+            val published = arrayListOf<String>()
+            var uncertain: String? = null
+            try {
+                for ((name, bytes) in planned) {
+                    val temporary = Files.createTempFile(root, ".note-import-", ".tmp")
+                    staged[name] = temporary
+                    FileChannel.open(temporary, WRITE, NOFOLLOW_LINKS).use { channel ->
+                        val buffer = ByteBuffer.wrap(bytes)
+                        while (buffer.hasRemaining()) check(channel.write(buffer) > 0) { "No write progress" }
+                        channel.force(true)
+                    }
+                }
+                for ((name, temporary) in staged) {
+                    uncertain = name
+                    require(!Files.exists(path(name), NOFOLLOW_LINKS)) { "Restore destination appeared" }
+                    Files.move(temporary, path(name), ATOMIC_MOVE)
+                    published.add(name)
+                    check(bytesUnlocked(path(name)).contentEquals(planned.getValue(name))) { "Restore readback mismatch" }
+                    uncertain = null
+                }
+                FileChannel.open(root, READ).use { it.force(true) }
+                ImportReceipt(java.util.Collections.unmodifiableList(published.toList()))
+            } catch (e: Exception) {
+                throw ImportNotConfirmed(published.toList(), uncertain, e)
+            } finally {
+                for (temporary in staged.values) Files.deleteIfExists(temporary)
+            }
+        }
+    }
+
     private fun trashDirectory(create: Boolean): Path? {
         val directory=root.resolve(".trash-v1")
         if(!Files.exists(directory,NOFOLLOW_LINKS)) {

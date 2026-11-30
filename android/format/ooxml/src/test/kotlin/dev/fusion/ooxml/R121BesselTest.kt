@@ -5,22 +5,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * R121: `BESSELK` / `BESSELY` — Bessel functions of the second kind of orders 0, 1, 2, ... for x > 0.
- * Before this round both names returned `#NAME?` from a formula.
- *
- * Two independent things are asserted. First, the corpus in `/r121/bessel_corpus.tsv`, whose expected
- * column is produced here from the documented definitions (convergent DLMF series below x = 10, DLMF
- * asymptotic beyond) and independently recomputed in `tools/check_r121_bessel.py` from the same source
- * generator — agreement to [TOL] relative measures the Kotlin dispatch against the generator rather than
- * against itself. Second, the behaviour the definitions do not pin down by themselves: the x > 0,
- * n >= 0 domain, the refusals (`#NUM!`/`#VALUE!`), and the independent recurrence and Wronskian identities
- * each function family satisfies.
- *
- * The corpus is bound to the product source by `tools/check_r121_bessel.py`, which fails if a registered
- * name loses its rows, if a row is duplicated or tampered with, or if the committed file drifts from
- * `tools/gen_r121_bessel_corpus.py`.
- */
+/** R178: formula-reachable Bessel functions, high-precision Decimal corpus, independent
+ * mpmath differential evidence and structural recurrence/domain tests. Source checks alone
+ * do NOT prove that a helper is reachable from the public formula dispatcher. */
 class R121BesselTest {
 
     private data class Row(val function: String, val args: String, val expected: String)
@@ -81,27 +68,40 @@ class R121BesselTest {
 
     @Test fun k0AndK1MatchReferencePoints() {
         // DLMF references: K_0(1) = 0.4210244382407083, K_1(1) = 0.6019072301972345, K_0(2) = 0.1138938727495336,
-        // K_0(10) = 1.778006069145861e-05.
+        // K_0(10) = 1.778006231616765e-05.
         assertTrue(abs(number("=BESSELK(1, 0)") - 0.4210244382407083) <= TOL)
         assertTrue(abs(number("=BESSELK(1, 1)") - 0.6019072301972345) <= TOL)
         assertTrue(abs(number("=BESSELK(2, 0)") - 0.1138938727495336) <= TOL)
-        assertTrue(abs(number("=BESSELK(10, 0)") - 1.778006069145861e-05) <= TOL)
+        assertTrue(abs(number("=BESSELK(10, 0)") - 1.778006231616765e-05) <= TOL)
     }
 
     @Test fun y0AndY1MatchReferencePoints() {
-        // DLMF references: Y_0(1) = 0.0882569642156770, Y_1(1) = -0.7812128213002887, Y_0(2) = 0.5103756676150117.
+        // DLMF references: Y_0(1) = 0.0882569642156770, Y_1(1) = -0.7812128213002887, Y_0(2) = 0.5103756726497451.
         assertTrue(abs(number("=BESSELY(1, 0)") - 0.0882569642156770) <= TOL)
         assertTrue(abs(number("=BESSELY(1, 1)") - (-0.7812128213002887)) <= TOL)
-        assertTrue(abs(number("=BESSELY(2, 0)") - 0.5103756726497453) <= TOL)
+        assertTrue(abs(number("=BESSELY(2, 0)") - 0.5103756726497451) <= TOL)
     }
 
-    @Test fun kSeriesAndAsymptoteAgreeAtTheCrossover() {
-        // In the overlap region both representations are transitioning, so only 1e-3 agreement is expected;
-        // away from it each is accurate to 1e-12 (covered by the corpus).
-        val series = number("=BESSELK(10, 0)")
-        val asymp = number("=BESSELK(11, 0)")
-        assertTrue(series > 0.0 && asymp > 0.0)
-        assertTrue(abs(series - asymp) <= 1e-3 * series)
+    @Test fun distinctArgumentsMatchTheirOwnIndependentReferences() {
+        // mpmath 1.3.0, 70 digits; K0 is decreasing, NOT equal at x=10 and x=11.
+        assertEquals(1.778006231616765e-5, number("=BESSELK(10,0)"), 1e-17)
+        assertEquals(6.243020547653677e-6, number("=BESSELK(11,0)"), 1e-17)
+    }
+
+    @Test fun scaledRecurrenceRecoversRepresentableHighOrdersAfterBaseUnderflow() {
+        // Independent mpmath(70): unscaled K0(1000) is 0 in binary64, K1000(1000) is not.
+        val got = number("=BESSELK(1000,1000)")
+        val want = 1.298180251466701e-233
+        assertTrue(got > 0 && abs(got / want - 1.0) < 2e-12)
+        assertTrue(number("=BESSELK(600,1000)").isFinite())
+    }
+
+    @Test fun resourceAndTinyDomainBoundariesRefuseWithoutAllocatingOrderSizedArrays() {
+        for (name in listOf("BESSELK", "BESSELY")) {
+            for (args in listOf("1,1001", "1,2147483647", "1,-0.5", "1e13,0", "1e-301,0"))
+                assertEquals("$name($args)", "#NUM!", shown("=$name($args)"))
+            assertTrue(number("=$name(1,0.9)").isFinite()) // documented truncation of nonnegative orders
+        }
     }
 
     @Test fun kStaysPositiveAndFiniteForLargeX() {
@@ -198,7 +198,7 @@ class R121BesselTest {
         val b1 = sheet.values["B1"] as FormulaEval.CellValue.Num
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         assertTrue(abs(b1.value - 0.1398658818165224) <= TOL)
-        assertTrue(abs(b2.value - 0.5103756726497453) <= TOL)
+        assertTrue(abs(b2.value - 0.5103756726497451) <= TOL)
     }
 
     companion object {

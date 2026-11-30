@@ -36,6 +36,18 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/run_r176_checks.py 2>&1 | tee r176-focused.log
+      - name: Install host-only independent crypto and formula verifiers
+        run: python3 -m pip install --target ../.cache/r177/python -r tools/r177_verifiers_requirements.txt
+      - name: Download hash-checked compile-only API35 stubs (not runtime acceptance)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' repos/Sable/android-platforms/git/blobs/2d6652edf0fb6046a23638f3a2f2c6246c745b08 > ../.cache/r177/android-35.jar
+          echo '4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b  ../.cache/r177/android-35.jar' | sha256sum -c -
+      - name: R177 actual backup workflow and complete JVM source closure
+        run: |
+          set -o pipefail
+          python3 tools/run_r177_checks.py --require-external --android-jar ../.cache/r177/android-35.jar 2>&1 | tee r177-focused.log
       - name: Validate preserved source and privacy contracts
         run: python3 tools/check_project.py --keep
       - name: Preserve host evidence (not Android acceptance)
@@ -46,4 +58,5 @@ jobs:
           path: |
             android/r146-*.log
             android/r176-*.log
+            android/r177-*.log
           if-no-files-found: warn

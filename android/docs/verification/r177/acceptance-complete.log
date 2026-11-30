@@ -1,0 +1,218 @@
+test_no_manual_verification_toggle_or_unbounded_backup_reads (test_r177_system.R177BoundarySources.test_no_manual_verification_toggle_or_unbounded_backup_reads) ... ok
+test_complete_pure_jvm_module_source_union (test_r177_system.R177Execution.test_complete_pure_jvm_module_source_union) ... ok
+test_expanded_repair_apis_with_patch_specific_attacks (test_r177_system.R177Execution.test_expanded_repair_apis_with_patch_specific_attacks) ... ok
+test_independently_authored_zip_corpus (test_r177_system.R177Execution.test_independently_authored_zip_corpus) ... ok
+test_modal_isolated_oracle_shortcut_detected_on_actual_baseline (test_r177_system.R177Execution.test_modal_isolated_oracle_shortcut_detected_on_actual_baseline) ... ok
+test_python_openssl_and_jca_bidirectional_crypto (test_r177_system.R177Execution.test_python_openssl_and_jca_bidirectional_crypto) ... ok
+test_real_saved_note_export_verify_restore_and_adversaries (test_r177_system.R177Execution.test_real_saved_note_export_verify_restore_and_adversaries) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 134.264s
+
+OK
+R73 formula probe executed 371 actual formulas; host-only
+R73 essentials: 371 formulas matched the independent oracle; host-only
+R73 formualizer differential: 236 compared, 16 declared differences, 135 unsupported/not-representable; 0 unexpected. Not Excel/LibreOffice evidence.
+R177_JVM_CLOSURE_OK modules=10 production_sources=315 warnings=3
+R177_REPAIR_APIS_OK assertions=29 hardware_browser_AX_runtime=false
+R177_ZIP_CORPUS_OK cases=97 valid=55 refused=42
+R177_CRYPTO_INTEROP_OK Python/OpenSSL -> JCA FSB1+FSB2; JCA -> Python/OpenSSL FSB2
+R177_BACKUP_WORKFLOW_OK assertions=80 actual_files=true actual_locks=true android=false
+R177_ANDROID_ADAPTER_API35_COMPILE_OK not_APK_or_device=true
+cast/castv2/src/main/kotlin/dev/fusion/castv2/CastV2Client.kt:145:62: warning: unchecked cast of 'Any?' to 'Map<String, Any?>'.
+                val first = obj.arr("status")?.firstOrNull() as? Map<String, Any?>
+                                                             ^^^^^^^^^^^^^^^^^^^^^
+cast/castv2/src/main/kotlin/dev/fusion/castv2/CastV2Client.kt:160:18: warning: unchecked cast of 'Any?' to 'Map<String, Any?>'.
+            (app as? Map<String, Any?>)?.let {
+                 ^^^^^^^^^^^^^^^^^^^^^
+cast/castv2/src/main/kotlin/dev/fusion/castv2/CastV2Client.kt:171:43: warning: unchecked cast of 'Any?' to 'Map<String, Any?>'.
+        (obj.arr("status")?.firstOrNull() as? Map<String, Any?>)?.num("mediaSessionId")?.toLong()
+                                          ^^^^^^^^^^^^^^^^^^^^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:84:29: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            val task = byId[id]!!
+                            ^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:95:27: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            earliestStart[id] = maxStart
+                          ^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:96:28: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            earliestFinish[id] = fin
+                           ^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:97:35: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            predecessorOnCritical[id] = bestPred
+                                  ^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:98:39: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            ordered.add(ScheduledTask(id, maxStart, fin))
+                                      ^^
+feature/automation/src/main/kotlin/dev/fusion/automation/DagTopo.kt:100:36: warning: Java type mismatch: inferred type is 'String?', but 'String' was expected.
+            for (nxt in dependents[id].orEmpty()) {
+                                   ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:132:33: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val priorFormulaTexts = state.formulaTexts
+                                ^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:133:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        state.formulaTexts = formulaTexts
+        ^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:158:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            state.formulaTexts = priorFormulaTexts
+            ^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:252:24: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val prevRich = rt.richScopes
+                       ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:253:25: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val prevDepth = rt.lambdaDepth
+                        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:254:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.richScopes = emptyMap()
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:255:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.lambdaDepth = 0
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:259:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = prevRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:260:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.lambdaDepth = prevDepth
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:368:28: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            when (val rb = runtimeState.get().richScopes[vKey]) {
+                           ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:377:28: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            when (val rb = runtimeState.get().richScopes[vKey]) {
+                           ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:514:30: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                    val rb = runtimeState.get().richScopes[vKey]
+                             ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:523:30: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                    val rb = runtimeState.get().richScopes[vKey]
+                             ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:780:37: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                                if (runtimeState.get().richScopes[vKey] is RichBinding.Grid) null
+                                    ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1345:38: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val lexicalClosure = runtimeState.get().richScopes[normalizeVarName(rawName)]
+                                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1383:22: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val rb = runtimeState.get().richScopes[vKey]
+                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1394:22: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val rb = runtimeState.get().richScopes[vKey]
+                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1424:24: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val prevRich = rt.richScopes
+                       ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1431:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                rt.richScopes = scopedRich
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1455:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = scopedRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1458:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = prevRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1472:22: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val rb = runtimeState.get().richScopes[vKey]
+                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1478:22: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val rb = runtimeState.get().richScopes[vKey]
+                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1534:38: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val lexicalClosure = runtimeState.get().richScopes[normalizeVarName(call.name)]
+                                     ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1590:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            if (rt.lambdaDepth >= MAX_LAMBDA_CALL_DEPTH) return null
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1591:28: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val prevRich = rt.richScopes
+                           ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1594:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.lambdaDepth++
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1599:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                rt.lambdaDepth--
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1600:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                rt.richScopes = prevRich
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1610:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            if (rt.lambdaDepth >= MAX_LAMBDA_CALL_DEPTH) return null
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1611:28: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val prevRich = rt.richScopes
+                           ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1614:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.lambdaDepth++
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1619:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                rt.lambdaDepth--
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1620:17: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                rt.richScopes = prevRich
+                ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1642:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = callerRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1672:58: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val closure = tryBuildLambdaClosure(callee, env, rt.richScopes)
+                                                         ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1693:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        if (rt.lambdaDepth >= MAX_LAMBDA_CALL_DEPTH) {
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1696:24: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val prevRich = rt.richScopes
+                       ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1700:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.richScopes = callRich
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1701:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.lambdaDepth++
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1705:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.lambdaDepth--
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1706:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = prevRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1716:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        if (rt.lambdaDepth >= MAX_LAMBDA_CALL_DEPTH) return listOf(listOf(CellValue.Err(CellErr.Err.NUM)))
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1717:24: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val prevRich = rt.richScopes
+                       ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1738:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.richScopes = callRich
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1739:9: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        rt.lambdaDepth++
+        ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1743:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.lambdaDepth--
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1744:13: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            rt.richScopes = prevRich
+            ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1753:31: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        return CellValue.Bool(runtimeState.get().richScopes[pname] === RichBinding.Omitted)
+                              ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1766:58: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+        val closure = tryBuildLambdaClosure(fnExpr, env, runtimeState.get().richScopes)
+                                                         ^^^^^^^^^^^^^^^^^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1815:71: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val closure = tryBuildLambdaClosure(args.last(), env, rt.richScopes)
+                                                                      ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1835:67: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val closure = tryBuildLambdaClosure(args[1], env, rt.richScopes)
+                                                                  ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1849:67: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val closure = tryBuildLambdaClosure(args[1], env, rt.richScopes)
+                                                                  ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:1870:67: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+                val closure = tryBuildLambdaClosure(args[2], env, rt.richScopes)
+                                                                  ^^
+format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt:4852:24: warning: only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'FormulaEval.EvalRuntimeState?'.
+            val text = runtimeState.get().formulaTexts[canonicalCellRef(target)]
+                       ^^^^^^^^^^^^^^^^^^
+R177_BACKUP_WORKFLOW_OK assertions=80 actual_files=true actual_locks=true android=false
+R177_HOST_FRAME_OK observations=actual android_ui=false
+R177_EXTENDED_API35_COMPILE_OK production_sources=1017 excluded_compose=6 warnings=64 not_APK=true
+R177_ARTIFACT_DIRECTORY /home/user/OSB/.cache/r177/visual/run-436845256a614433805827f9b7e26fe1
+R177_HOST_OK; Android UI/provider/AX acceptance remains unverified

@@ -21,7 +21,7 @@ class CookieSameSiteValidator private constructor(
         const val MAX_NAME_LEN = 256
         const val MAX_VALUE_LEN = 4096
         const val MAX_DOMAIN_LEN = 256
-        private val NAME_RE = Regex("[^\x00-\x20\\\",;\\\\]+")
+        private val NAME_RE = Regex("""[^\x00-\x20\x7f",;\\]+""")
         private val SAMESITE = setOf("Strict", "Lax", "None")
 
         data class CookieInfo(

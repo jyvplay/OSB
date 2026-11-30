@@ -1,0 +1,29 @@
+{
+  "scope": "Exact file fingerprints, not test/acceptance claims. APK evidence refers to 1f6c4fa7; final dialog scrolling/IME delta is source-reviewed and affected-gate checked only at recording time.",
+  "production_and_harness": {
+    "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt": "1e2f760a425d939fd9521e6f39ccc0a9ca850ee493aff49b0dcd3ceafa24154a",
+    "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt": "cf3c40db79dfacf670a2486885cd38faa72ef0f23301a561753a876d36c09ad4",
+    "feature/backup/src/main/java/dev/fusion/backup/BackupEngine.kt": "2b3ef91d18e8c5a00dcfc9b035198a02f497dcea6810eab6ee62284fba0843a1",
+    "feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt": "7106f23206c2948d61524792bc897f4a2dd597758b2b7d86e932b52d2dcb0675",
+    "app/src/main/java/dev/fusion/shell/MainActivity.kt": "3acca11c159d1db274ccee7c0ec263cf4ec7d3573dd1561d72b1e948de5e807b",
+    "app/src/androidTest/java/dev/fusion/shell/NativeVisualEvidence.kt": "cc903ec64feb997c0d6ee8f4131154ab595c3cfb0c43e84327e49a4d04866a0d",
+    "app/src/androidTest/java/dev/fusion/shell/R178EvidenceThreadDeviceTest.kt": "bd937875d42d182a25e73149d0577563b20d49822a5a55fd553336aa13825b4c",
+    "app/src/androidTest/java/dev/fusion/shell/R178BackupInspectionDeviceTest.kt": "ec6ef9a3f7a4887c1365cb7bb32a2a050bb3506ba43fa2da94020f6ffacd0d71",
+    "testing/src/r178/kotlin/dev/fusion/testing/R178FormulaProbe.kt": "0ce00fb8dead4a3b3da68fcf404c0137f32aca69161b76720c0108048ad02b85"
+  },
+  "evidence": {
+    "bessel.json": "4a7556d372a44dce9971516a658e248ed65ae0a8845f4c0bf6342d4ef42003a5",
+    "candidate-1f6c4fa7-ci-annotations.json": "633de2ae4667c7f14aa54a716a0d0cabd527f8f7ddbdd17241fa71df56dbbb8f",
+    "final-affected.log": "d61dcbc4d299a573955746d426032efac2f3cd4f0c6697ee869f383d879e7096",
+    "focused-source.log": "a21162944f6363bde946bc0673e514af09335392278b4fdc7d629e0598ad02b5",
+    "host-before-guard-repairs.txt": "ecfd66c331a4ed5981c848430d2305135977eaa292cafad0d7d854422000390e",
+    "host-final.log": "c7f0d827c10a6f12e2ea3c51dff935cfdb045cb5ba8cb6a590c63b06894d8754",
+    "inspection-jvm.log": "0b9d0a259d4048be8021ce102a59f4cc0efb73abbf664f8b1f0ff90814f45869",
+    "legacy-frontier.json": "971263d3b65147a23d1009cb16d0e0d3b808f4673e10c51bdab417a2a1da6db0",
+    "previous-device-annotations.json": "493481f7393d3d70ca45ff4d1aa1c46130228f65d90882d8451b212aee9fa851",
+    "previous-source-annotations.json": "26ba69abfcbaa80b09c965523bf841e9012745e59bedb5baf35f3259fb69a3a5",
+    "source-contracts.log": "bcb5a6ffbf0d0690e96cdf90f38f29624c279b7c17cef4ad15eb13aa80601c50",
+    "source-final-ui.log": "bcb5a6ffbf0d0690e96cdf90f38f29624c279b7c17cef4ad15eb13aa80601c50",
+    "source-repair.log": "41243e999aefe06fce1dd1cddf70bf921ac37c0ba39adfa7c6ba5d9c8f152de3"
+  }
+}

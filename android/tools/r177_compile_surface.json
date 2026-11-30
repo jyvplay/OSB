@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "roots": [
+    "**/src/main/kotlin/**/*.kt"
+  ],
+  "excluded": {
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/CrispHintedViewModeToolbar.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile.",
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/FusionContextMenuPopup.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile.",
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/FusionContextMenuSubmenuHost.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile.",
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/FusionViewModeIconBar.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile.",
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/StackedUndoFanOverlayBar.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile.",
+    "core/designsystem/src/main/kotlin/dev/fusion/designsystem/StackedUndoNotificationHost.kt": "AndroidX Compose source; verified only by full Gradle/Android gates, not this API-only compile."
+  },
+  "additional": [
+    "core/security/src/main/java/dev/fusion/security/PasswordCrypto.kt",
+    "cast/dlna/src/main/java/dev/fusion/cast/dlna/UpnpParsing.kt"
+  ],
+  "scope": "Explicit API35 source type-check subset, not full Android build. Warnings remain visible."
+}

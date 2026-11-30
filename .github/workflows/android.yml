@@ -62,6 +62,7 @@ jobs:
           python3 tools/record_sdk_platform.py --report installed-sdk37.json
           python3 tools/native_lab.py doctor
       - name: Assemble both flavors
+        id: assemble
         run: bash tools/run_gradle_ci.sh assemble :app:assembleProDebug :app:assemblePlayDebug
       - name: Record actual APK byte sizes and hashes
         run: |
@@ -99,7 +100,8 @@ jobs:
           PYTHONPATH=tools python3 -m unittest discover -s tools -p 'test_r*.py' -v
       - name: Lint both manifests and Android sources
         run: bash tools/run_gradle_ci.sh lint :app:lintProDebug :app:lintPlayDebug
-      - name: Upload debug APKs
+      - name: Upload assembled debug APKs (not acceptance; failed tests remain failed)
+        if: always() && steps.assemble.conclusion == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: fusion-native-debug

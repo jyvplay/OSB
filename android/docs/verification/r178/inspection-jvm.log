@@ -1,0 +1,7 @@
+test_real_saved_note_export_verify_restore_and_adversaries (test_r177_system.R177Execution.test_real_saved_note_export_verify_restore_and_adversaries) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 14.481s
+
+OK
+R177_BACKUP_WORKFLOW_OK assertions=104 actual_files=true actual_locks=true android=false

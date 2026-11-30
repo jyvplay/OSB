@@ -46,42 +46,24 @@ class FrameBudgetMonitor private constructor(
         }
     }
 
+    private var totalMs = 0.0
+    private var overCount = 0
+    private var streak = 0
+
     fun frame(elapsedMs: Double): Status {
-        require(elapsedMs >= 0.0 && elapsedMs <= MAX_ELAPSED_MS) {
-            "elapsedMs out of bounds: $elapsedMs"
-        }
+        require(elapsedMs >= 0.0 && elapsedMs <= MAX_ELAPSED_MS) { "elapsedMs out of bounds" }
         require(frames.size < MAX_FRAMES) { "too many frames: $MAX_FRAMES" }
-        val overBudget = elapsedMs > budgetMs
-        val streak = if (overBudget) {
-            val prev = frames.lastOrNull()?.let { it }
-            val base = if (prev != null && overBudget) {
-                // count consecutive over-budget from the end
-                var s = 1
-                for (i in frames.size - 2 downTo 0) {
-                    if (frames[i].overBudget) s++ else break
-                }
-                s
-            } else 1
-            streak.coerceAtMost(MAX_OVER_BUDGET_STREAK)
-        } else 0
-        frames.add(FrameRecord(frames.size, elapsedMs, overBudget))
-        val overCount = frames.count { it.overBudget }
-        val avg = frames.averageOf { it.elapsedMs }
-        return Status(avg, overCount, streak, streak >= MAX_OVER_BUDGET_STREAK)
+        val over = elapsedMs > budgetMs
+        frames.add(FrameRecord(frames.size, elapsedMs, over))
+        totalMs += elapsedMs
+        if (over) overCount++
+        streak = if (over) (streak + 1).coerceAtMost(MAX_OVER_BUDGET_STREAK) else 0
+        return status()
     }
 
-    fun status(): Status {
-        val overCount = frames.count { it.overBudget }
-        var streak = 0
-        for (i in frames.size - 1 downTo 0) {
-            if (frames[i].overBudget) streak++ else break
-        }
-        val avg = if (frames.isEmpty()) 0.0 else frames.averageOf { it.elapsedMs }
-        return Status(avg, overCount, streak, streak >= MAX_OVER_BUDGET_STREAK)
-    }
+    fun status(): Status = Status(if (frames.isEmpty()) 0.0 else totalMs / frames.size,
+        overCount, streak, streak >= MAX_OVER_BUDGET_STREAK)
 
     fun frameCount(): Int = frames.size
-    fun reset() = frames.clear()
-
-    private fun Int.coerceAtMost(max: Int) = if (this > max) max else this
+    fun reset() { frames.clear(); totalMs = 0.0; overCount = 0; streak = 0 }
 }

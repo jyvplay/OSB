@@ -20,7 +20,7 @@ Rules:
                       outside the eight, every argument token parses as a float,
                       every expected value is finite or a literal error.
   R121-4 coherent     the corpus satisfies the documented definitions of the
-                      functions, recomputed in the gate from the series/asymptote.
+                      functions, recomputed at 100-digit Decimal precision (not proof of runtime accuracy).
   R121-5 reproducible the committed corpus is byte-identical to what the
                       generator renders.
   R121-6 tested       the Kotlin test declares a tolerance no looser than 1e-12
@@ -101,6 +101,10 @@ def token_parses(token: str) -> bool:
 
 def registered(source: str, spill: str) -> list[str]:
     found: list[str] = []
+    public_dispatch = source[source.index('private fun evalCall('):source.index('private fun exprToRange')]
+    for name in NAMES:
+        if f'"{name}"' not in public_dispatch:
+            found.append(f'R121-1: {name} is missing from the public formula dispatcher')
     # BESSELK and BESSELY share one dispatch branch.
     if source.count('"BESSELK", "BESSELY" ->') != 1:
         found.append('R121-1: the BESSELK/BESSELY dispatch branch is not present exactly once')

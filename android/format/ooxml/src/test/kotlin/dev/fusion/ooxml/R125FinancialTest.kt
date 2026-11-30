@@ -158,7 +158,7 @@ class R125FinancialTest {
         val b1 = sheet.values["B1"] as FormulaEval.CellValue.Num
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         // XNPV(0.1, {-1000, 200}, {2024-01-01, 2024-03-01})
-        assertTrue(abs(b1.value - (-1000.0 + 200.0 / math.pow(1.1, 59.0 / 365.0))) <= 1e-9)
+        assertTrue(abs(b1.value - (-1000.0 + 200.0 / Math.pow(1.1, 59.0 / 365.0))) <= 1e-9)
         assertTrue(abs(b2.value - 493.1506849315069) <= TOL)
     }
 

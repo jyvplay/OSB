@@ -10,6 +10,7 @@ import android.os.Looper
 import android.provider.DocumentsContract
 import android.text.InputFilter
 import android.text.InputType
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -55,7 +56,10 @@ class DiagnosticExportActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(null) // Never restore the view hierarchy or operator note.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        window.setHideOverlayWindows(true)
+        // Shell deliberately does not request HIDE_OVERLAY_WINDOWS. Calling
+        // setHideOverlayWindows here throws SecurityException on real API34.
+        // Keep FLAG_SECURE and reject OS-marked obscured touches at dispatch.
+
         retained = lastNonConfigurationInstance as? Retained ?: Retained()
         if (savedInstanceState?.getBoolean("picker_pending") == true && retained.pending == null) {
             transientNotice = "Review was lost when the process ended. The returned destination will not be opened."
@@ -63,6 +67,12 @@ class DiagnosticExportActivity : Activity() {
         callback = { if (!isDestroyed && !isFinishing) { transientNotice = ""; render() } }
         retained.refresh = callback
         render()
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        val obscured = MotionEvent.FLAG_WINDOW_IS_OBSCURED or MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED
+        if (event.flags and obscured != 0) return false
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onRetainNonConfigurationInstance(): Any = retained
