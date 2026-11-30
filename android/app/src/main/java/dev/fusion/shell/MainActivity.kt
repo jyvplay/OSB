@@ -198,6 +198,13 @@ class MainActivity : ComponentActivity() {
     private var backupBusy by mutableStateOf(false)
     private var backupLastExportEpochMs by mutableStateOf<Long?>(null)
     private var backupStatus by mutableStateOf("No export or restore run yet.")
+    // Transient selected-archive plaintext: never ViewModel/SavedState/Bundle or preferences.
+    private var backupInspection by mutableStateOf<dev.fusion.backup.BackupInspection?>(null)
+    private var backupInspectionGeneration = 0L
+    private fun forgetBackupInspection() {
+        backupInspectionGeneration++
+        backupInspection = null
+    }
     private var pdfUri by mutableStateOf<Uri?>(null)
     private var imageSummary by mutableStateOf("No image opened.")
     private var docSummary by mutableStateOf("No document opened.")
@@ -301,10 +308,17 @@ class MainActivity : ComponentActivity() {
             backupStatus = "Verification unavailable or cancelled. No saved notes changed."
             return@registerForActivityResult
         }
+        val generation = backupInspectionGeneration
         lifecycleScope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
             try {
-                backupEngine.verify(uri, password).fold(
-                    onSuccess = { backupStatus = "Read-only verification passed: ${it.fileCount} saved notes, ${it.noteBytes} UTF-8 bytes; envelope v${it.envelopeVersion}, archive v${it.archiveVersion}. SHA-256: ${it.sha256}. No notes restored; not a target-device restore certificate." },
+                backupEngine.inspect(uri, password).fold(
+                    onSuccess = { inspected ->
+                        val it = inspected.verification
+                        if (generation == backupInspectionGeneration && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+                            backupInspection = inspected
+                            backupStatus = "Read-only verification passed: ${it.fileCount} saved notes, ${it.noteBytes} UTF-8 bytes; envelope v${it.envelopeVersion}, archive v${it.archiveVersion}. SHA-256: ${it.sha256}. Review selected-archive contents explicitly below. No notes restored; not a target-device restore certificate."
+                        } else backupStatus = "Verification finished after its review session closed. Contents discarded; select and verify again to inspect. No saved notes changed."
+                    },
                     onFailure = { backupStatus = "Verification refused or failed. Check password and bounded archive format. No saved notes changed." }
                 )
             } finally { password.fill('\u0000'); backupBusy = false }
@@ -313,6 +327,7 @@ class MainActivity : ComponentActivity() {
 
     private fun launchBackupPicker(password: CharArray, launch: () -> Unit) {
         if (backupBusy) { password.fill('\u0000'); return }
+        forgetBackupInspection() // failed/cancelled/wrong-password attempts cannot borrow old plaintext
         pendingBackupPassword?.fill('\u0000')
         pendingBackupPassword = password
         backupBusy = true
@@ -390,6 +405,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        forgetBackupInspection()
         pendingBackupPassword?.fill('\u0000'); pendingBackupPassword = null
         settingsGraph.close(); super.onDestroy()
     }
@@ -425,6 +441,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        forgetBackupInspection() // also invalidates in-flight verification publication
         super.onStop()
         lifecycleScope.launch { editorModel.flush() }
         lifecycleScope.launch { calculatorModel.flush() }
@@ -959,6 +976,8 @@ class MainActivity : ComponentActivity() {
             )
             "backup-check" -> BackupScreen(
                 status = backupStatus,
+                inspection = backupInspection,
+                onForgetInspection = ::forgetBackupInspection,
                 onExport = { it.fill('\u0000') },
                 onRestore = { it.fill('\u0000') },
                 onVerify = { pw -> launchBackupPicker(pw) { verifyBackup.launch(arrayOf("*/*")) } },
@@ -967,6 +986,8 @@ class MainActivity : ComponentActivity() {
             )
             "backup" -> BackupScreen(
                 status = backupStatus,
+                inspection = backupInspection,
+                onForgetInspection = ::forgetBackupInspection,
                 onExport = { pw -> launchBackupPicker(pw) { exportBackup.launch("fusion-backup.fsb") } },
                 onRestore = { pw -> launchBackupPicker(pw) { importBackup.launch(arrayOf("*/*")) } },
                 onVerify = { pw -> launchBackupPicker(pw) { verifyBackup.launch(arrayOf("*/*")) } },

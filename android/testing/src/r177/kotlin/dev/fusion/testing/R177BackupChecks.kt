@@ -97,6 +97,38 @@ object R177BackupChecks {
         yes(verified.fileCount == 2 && verified.archiveVersion == 2 && verified.envelopeVersion == 2)
         yes(verified.sha256 == report.sha256 && source.exportSaved() == before)
         yes(Files.list(root.resolve("scratch")).use { it.count() } == 0L)
+        // R178: real authenticated selected-archive reader, never a restore or current-notes read.
+        val inspected = service.inspect(password) { Files.newInputStream(exported) }
+        yes(inspected.verification == verified)
+        yes(inspected.entries().map { it.name } == listOf("alpha", "beta"))
+        yes(inspected.entries("ALP").single().name == "alpha")
+        yes(inspected.entries("not present").isEmpty())
+        yes(inspected.entries().single { it.name == "alpha" }.utf8Bytes == before.getValue("alpha").toByteArray().size)
+        yes(inspected.entries().single { it.name == "alpha" }.sha256 == NotesBackupArchive.sha256(before.getValue("alpha").toByteArray()))
+        val copy = inspected.entries() as MutableList
+        copy.clear()
+        yes(inspected.entries().size == 2) // public list mutation cannot corrupt verified inventory
+        yes(inspected.preview("alpha").display == before.getValue("alpha"))
+        yes(!inspected.preview("alpha").truncated)
+        yes(inspected.preview("beta").display.startsWith("\\u0000"))
+        yes(inspected.preview("alpha", 1).truncated && inspected.preview("alpha", 1).display == "#")
+        refuses { inspected.entries("x".repeat(129)) }
+        refuses { inspected.preview("missing") }
+        refuses { inspected.preview("alpha", 0) }
+        refuses { inspected.preview("alpha", 16385) }
+        refuses { service.inspect("wrong password".toCharArray()) { Files.newInputStream(exported) } }
+        yes(source.exportSaved() == before)
+        yes(Files.list(root.resolve("scratch")).use { it.count() } == 0L)
+        val maliciousText = "safe\u202ehidden\u2066\u0001<https://example.invalid>\n" + "😀".repeat(3000)
+        val attackSealed = dev.fusion.security.PasswordCrypto.encrypt(password, NotesBackupArchive.encode(mapOf("unicode" to maliciousText, "empty" to "")))
+        val attacked = service.inspect(password) { attackSealed.inputStream() }
+        yes(attacked.entries().single { it.name == "empty" }.utf8Bytes == 0)
+        yes(attacked.entries().single { it.name == "empty" }.lines == 0)
+        val preview = attacked.preview("unicode")
+        yes(preview.truncated && preview.originalUtf16Units == maliciousText.length)
+        yes("\u202e" !in preview.display && "\\u202e" in preview.display && "\\u2066" in preview.display && "\\u0001" in preview.display)
+        yes(!preview.display.last().isHighSurrogate())
+        yes(source.exportSaved() == before)
         val destination = NoteFiles(root.resolve("destination"))
         destination.save("alpha", "existing data", null)
         val restored = NotesBackupService(destination, root.resolve("scratch"))

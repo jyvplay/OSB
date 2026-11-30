@@ -1,0 +1,29 @@
+test_differential_schedule_covers_underflow_recovery_and_crossovers (test_r178_integrity.R178SourceControls.test_differential_schedule_covers_underflow_recovery_and_crossovers) ... ok
+test_new_device_cases_do_not_expand_fixed_office_selection (test_r178_integrity.R178SourceControls.test_new_device_cases_do_not_expand_fixed_office_selection) ... ok
+test_public_entry_guard_rejects_private_branch_only (test_r178_integrity.R178SourceControls.test_public_entry_guard_rejects_private_branch_only) ... ok
+test_transient_reader_does_not_expand_restore_policy (test_r178_integrity.R178SourceControls.test_transient_reader_does_not_expand_restore_policy) ... ok
+test_dropping_the_single_method_filter_is_reported (test_r115_office_cases.RepositoryControls.test_dropping_the_single_method_filter_is_reported) ... ok
+test_this_repository_selects_exactly_its_expected_cases (test_r115_office_cases.RepositoryControls.test_this_repository_selects_exactly_its_expected_cases) ... ok
+test_two_parsers_agree_on_every_capture_name (test_r115_office_cases.RepositoryControls.test_two_parsers_agree_on_every_capture_name) ... ok
+test_block_comment_is_removed (test_r115_office_cases.ScannerControls.test_block_comment_is_removed) ... ok
+test_char_literal_with_quote_is_skipped (test_r115_office_cases.ScannerControls.test_char_literal_with_quote_is_skipped) ... ok
+test_line_count_is_preserved (test_r115_office_cases.ScannerControls.test_line_count_is_preserved) ... ok
+test_quoted_markers_survive_as_code (test_r115_office_cases.ScannerControls.test_quoted_markers_survive_as_code) ... ok
+test_strip_comments_keeps_literals_and_drops_prose (test_r115_office_cases.ScannerControls.test_strip_comments_keeps_literals_and_drops_prose) ... ok
+test_annotation_with_arguments_is_still_a_case (test_r115_office_cases.SyntheticControls.test_annotation_with_arguments_is_still_a_case) ... ok
+test_changed_workflow_filter_fires_rules_1_and_3 (test_r115_office_cases.SyntheticControls.test_changed_workflow_filter_fires_rules_1_and_3) ... ok
+test_clean_tree_is_silent (test_r115_office_cases.SyntheticControls.test_clean_tree_is_silent) ... ok
+test_commented_out_capture_call_claims_no_name (test_r115_office_cases.SyntheticControls.test_commented_out_capture_call_claims_no_name) ... ok
+test_commented_out_selection_selects_nothing (test_r115_office_cases.SyntheticControls.test_commented_out_selection_selects_nothing) ... ok
+test_duplicate_method_fires_rule_2 (test_r115_office_cases.SyntheticControls.test_duplicate_method_fires_rule_2) ... ok
+test_extra_selected_case_fires_rule_3 (test_r115_office_cases.SyntheticControls.test_extra_selected_case_fires_rule_3) ... ok
+test_missing_class_file_fires_rule_4 (test_r115_office_cases.SyntheticControls.test_missing_class_file_fires_rule_4) ... ok
+test_missing_expected_case_fires_rule_1 (test_r115_office_cases.SyntheticControls.test_missing_expected_case_fires_rule_1) ... ok
+test_named_capture_argument_and_parens_in_a_string (test_r115_office_cases.SyntheticControls.test_named_capture_argument_and_parens_in_a_string) ... ok
+test_reused_capture_name_fires_rule_5 (test_r115_office_cases.SyntheticControls.test_reused_capture_name_fires_rule_5) ... ok
+test_string_containing_comment_markers_keeps_the_test (test_r115_office_cases.SyntheticControls.test_string_containing_comment_markers_keeps_the_test) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.350s
+
+OK

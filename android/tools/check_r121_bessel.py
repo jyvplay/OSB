@@ -101,7 +101,7 @@ def token_parses(token: str) -> bool:
 
 def registered(source: str, spill: str) -> list[str]:
     found: list[str] = []
-    public_dispatch = source[source.index('private fun evalFunction'):source.index('private fun exprToRange')] if 'private fun evalFunction' in source else source[:source.index('private fun exprToRange')]
+    public_dispatch = source[source.index('private fun evalCall('):source.index('private fun exprToRange')]
     for name in NAMES:
         if f'"{name}"' not in public_dispatch:
             found.append(f'R121-1: {name} is missing from the public formula dispatcher')

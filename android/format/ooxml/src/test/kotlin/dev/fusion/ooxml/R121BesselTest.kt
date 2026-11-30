@@ -88,6 +88,14 @@ class R121BesselTest {
         assertEquals(6.243020547653677e-6, number("=BESSELK(11,0)"), 1e-17)
     }
 
+    @Test fun scaledRecurrenceRecoversRepresentableHighOrdersAfterBaseUnderflow() {
+        // Independent mpmath(70): unscaled K0(1000) is 0 in binary64, K1000(1000) is not.
+        val got = number("=BESSELK(1000,1000)")
+        val want = 1.298180251466701e-233
+        assertTrue(got > 0 && abs(got / want - 1.0) < 2e-12)
+        assertTrue(number("=BESSELK(600,1000)").isFinite())
+    }
+
     @Test fun resourceAndTinyDomainBoundariesRefuseWithoutAllocatingOrderSizedArrays() {
         for (name in listOf("BESSELK", "BESSELY")) {
             for (args in listOf("1,1001", "1,2147483647", "1,-0.5", "1e13,0", "1e-301,0"))

@@ -297,7 +297,7 @@
       "path": "app/src/main/java/dev/fusion/shell/MainActivity.kt",
       "module": ":app",
       "package": "dev.fusion.shell",
-      "sha256": "080523047b8c8cfca4c73ac972fd7fb36f6f60a95e1aede1c4763ad12a44bb2c"
+      "sha256": "3acca11c159d1db274ccee7c0ec263cf4ec7d3573dd1561d72b1e948de5e807b"
     },
     {
       "path": "app/src/main/java/dev/fusion/shell/OfficeExportViewModel.kt",
@@ -1533,7 +1533,7 @@
       "path": "core/model/src/main/kotlin/dev/fusion/model/PilotPolicy.kt",
       "module": ":core:model",
       "package": "dev.fusion.model",
-      "sha256": "1b5d1702a15acd6f0cf051a3c1a9cd0d1cb76cd244a5eeda9c5b848a38697753"
+      "sha256": "f019d6dbceeb0256724b97cc1b332a9768925979e598fb1aa461c6ae0d1eaecf"
     },
     {
       "path": "core/model/src/main/kotlin/dev/fusion/model/Rfc8785JsonCanonicalizer.kt",
@@ -5625,7 +5625,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupEngine.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "1ca172cc5c58236ee85a6b5febda8c078d8173249b39e2055db73128d9480765"
+      "sha256": "2b3ef91d18e8c5a00dcfc9b035198a02f497dcea6810eab6ee62284fba0843a1"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupHealthDrillScheduler.kt",
@@ -5637,7 +5637,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "0b2c42d1d765692f0bdc796a59bb86e85dafa26c878dbab362719f27cd7294d8"
+      "sha256": "40639ba1b0c404dec1fe200345b5d861a9306347963b0a5f8408709e9e988fa8"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/ReedSolomonGf256.kt",
@@ -5715,7 +5715,7 @@
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "40934e45d8bda2b205bb30dc7335c84e509cb14986ee17d4b74fb6d2c1d1712f"
+      "sha256": "cf3c40db79dfacf670a2486885cd38faa72ef0f23301a561753a876d36c09ad4"
     },
     {
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/RabinChunker.kt",
@@ -7071,7 +7071,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "8a75925a353d561ae199b8af9dfd62ef0532741074237a5763a4d0083a729578"
+      "sha256": "1e2f760a425d939fd9521e6f39ccc0a9ca850ee493aff49b0dcd3ceafa24154a"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",

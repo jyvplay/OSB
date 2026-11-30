@@ -1,0 +1,15 @@
+test_no_manual_verification_toggle_or_unbounded_backup_reads (test_r177_system.R177BoundarySources.test_no_manual_verification_toggle_or_unbounded_backup_reads) ... ok
+test_dynamic_array_batch_is_wired_and_broadcasts (test_r73_formula_contract.WiringChecks.test_dynamic_array_batch_is_wired_and_broadcasts) ... ok
+test_essential_table_matches_the_declared_surface (test_r73_formula_contract.WiringChecks.test_essential_table_matches_the_declared_surface) ... ok
+test_every_formula_source_set_also_compiles_the_renderer (test_r73_formula_contract.WiringChecks.test_every_formula_source_set_also_compiles_the_renderer) ... ok
+test_host_runners_compile_the_renderer_with_the_engine (test_r73_formula_contract.WiringChecks.test_host_runners_compile_the_renderer_with_the_engine) ... ok
+test_renderer_is_used_by_the_text_function (test_r73_formula_contract.WiringChecks.test_renderer_is_used_by_the_text_function) ... ok
+test_differential_schedule_covers_underflow_recovery_and_crossovers (test_r178_integrity.R178SourceControls.test_differential_schedule_covers_underflow_recovery_and_crossovers) ... ok
+test_new_device_cases_do_not_expand_fixed_office_selection (test_r178_integrity.R178SourceControls.test_new_device_cases_do_not_expand_fixed_office_selection) ... ok
+test_public_entry_guard_rejects_private_branch_only (test_r178_integrity.R178SourceControls.test_public_entry_guard_rejects_private_branch_only) ... ok
+test_transient_reader_does_not_expand_restore_policy (test_r178_integrity.R178SourceControls.test_transient_reader_does_not_expand_restore_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.101s
+
+OK

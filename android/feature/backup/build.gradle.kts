@@ -21,5 +21,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.ui)
     implementation(libs.androidx.compose.foundation.foundation)
     implementation(libs.androidx.compose.material3.material3)
+    implementation(libs.androidx.lifecycle.lifecycle.runtime.compose)
     implementation(libs.kotlinx.kotlinx.coroutines.android)
 }

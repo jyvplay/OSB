@@ -11,6 +11,43 @@ import java.nio.file.Path
 data class BackupReport(val fileCount: Int, val plainBytes: Long, val sealedBytes: Long, val sha256: String)
 data class BackupVerification(val fileCount: Int, val noteBytes: Int, val archiveVersion: Int, val envelopeVersion: Int, val sha256: String)
 
+/** Authenticated in-memory reader. No publishing, execution, link navigation or filesystem writes.
+ * The bounded plaintext strings live only until the caller forgets this object. Dropping references
+ * is NOT guaranteed secure erasure in a managed runtime. Do not serialize it or put it in saved state.
+ */
+class BackupInspection internal constructor(val verification: BackupVerification, content: Map<String, String>) {
+    data class Entry(val name: String, val utf8Bytes: Int, val sha256: String, val lines: Int)
+    data class Preview(val display: String, val truncated: Boolean, val originalUtf16Units: Int)
+    private val texts = content.toSortedMap().toMap()
+    private val inventory = texts.map { (name, text) ->
+        val bytes = text.toByteArray(Charsets.UTF_8)
+        try { Entry(name, bytes.size, NotesBackupArchive.sha256(bytes), if (text.isEmpty()) 0 else text.count { it == '\n' } + 1) }
+        finally { bytes.fill(0) }
+    }
+    /** New list each time: consumers cannot mutate the verified inventory through a cast. */
+    fun entries(query: String = ""): List<Entry> {
+        require(query.length <= 128) { "Filter too long" }
+        return inventory.filter { it.name.contains(query, ignoreCase = true) }
+    }
+    /** Plain text only; escape control/bidi formatting so hidden characters cannot forge the UI.
+     * The display is deliberately bounded; never imply a truncated preview is the whole note. */
+    fun preview(name: String, maxUnits: Int = 4096): Preview {
+        require(maxUnits in 1..16384)
+        val text = requireNotNull(texts[name]) { "Unknown note" }
+        var end = minOf(text.length, maxUnits)
+        if (end < text.length && end > 0 && text[end - 1].isHighSurrogate() && text[end].isLowSurrogate()) end--
+        val display = buildString {
+            for (c in text.take(end)) {
+                if ((c < ' ' && c != '\n' && c != '\t') || c in '\u007f'..'\u009f' ||
+                    c == '\u061c' || c == '\u200e' || c == '\u200f' || c in '\u202a'..'\u202e' || c in '\u2066'..'\u2069') {
+                    append("\\u"); append(c.code.toString(16).padStart(4, '0'))
+                } else append(c)
+            }
+        }
+        return Preview(display, end < text.length, text.length)
+    }
+}
+
 /** Real stream/filesystem workflow shared by Android and host tests.
  * All methods block: caller MUST use a background worker. Cooperating note writers use NoteFiles'
  * lock. Provider calls may block indefinitely; readback is not a provider durability guarantee.
@@ -52,6 +89,13 @@ class NotesBackupService(private val notes: NoteFiles, private val scratch: Path
      * not proof of a future device restore or of a retained password. */
     @Synchronized
     fun verify(password: CharArray, openInput: () -> InputStream): BackupVerification = read(password, openInput).report
+
+    /** Authenticates/validates exactly once before making ANY name or preview available. */
+    @Synchronized
+    fun inspect(password: CharArray, openInput: () -> InputStream): BackupInspection {
+        val verified = read(password, openInput)
+        return BackupInspection(verified.report, verified.content.notes)
+    }
 
     @Synchronized
     fun restore(password: CharArray, openInput: () -> InputStream): NoteFiles.ImportReceipt =
