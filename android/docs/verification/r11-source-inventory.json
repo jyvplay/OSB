@@ -5637,7 +5637,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "40639ba1b0c404dec1fe200345b5d861a9306347963b0a5f8408709e9e988fa8"
+      "sha256": "7106f23206c2948d61524792bc897f4a2dd597758b2b7d86e932b52d2dcb0675"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/ReedSolomonGf256.kt",

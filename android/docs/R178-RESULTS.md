@@ -19,7 +19,9 @@ Actual saved-note encrypted export/readback/verify/restore plus inspection/adver
 
 Actual BackupEngine/API35 compile with coroutines and repaired backend, `-Werror`: **PASS**. Compile-only Android jar is not a runtime or APK.
 
-24 focused source/mutation/Office-inventory checks: **PASS**. `check_project.py --keep`, source inventory and 50-module source-pin census: **PASS**. An initial source test itself matched a comment containing rememberSaveable; repaired it to use the existing Kotlin code-only scanner and reran. Final full host discovery and new external candidate CI must be read from the final evidence/PR comment, not inferred here.
+24 focused source/mutation/Office-inventory checks: **PASS**. `check_project.py --keep`, source inventory and 50-module source-pin census: **PASS**. An initial source test itself matched a comment containing rememberSaveable; repaired it to use the existing Kotlin code-only scanner and reran. After guard repair and pin refresh, full host discovery **3586 tests, 3143 passed / 443 skipped, 169.962 seconds, exit 0** on 1f6c4fa7. No skipped test is counted as an executed pass. It includes the actual 315-production-source/10-JVM-module compile (3 compiler warnings), 97 independent ZIP cases, and Python/OpenSSL↔JCA crypto interop. The deliberate R73 tamper-control prints a mismatch and is correctly rejected by its test; this does not turn the overall exit-0 run into a formula mismatch pass.
+
+A final source-reviewed UI delta makes the entire inventory dialog scrollable for small/IME-reduced viewports and gives the filter an explicit Done-to-hide-IME action. Its corresponding test reveals pagination controls through the scroll ancestor. **32 affected source/pin/Office-inventory tests pass after this delta**, together with check_project --keep. The 3586-test full run belongs to the immediately preceding source state, not a new complete run after that small UI delta. The backend/numeric source hashes are unchanged.
 
 ## Important FAILED legacy audit — not hidden
 
@@ -33,7 +35,7 @@ One correction to the initial investigation: the old numeric Y0(2)=0.51037567264
 
 On f3a393fe, real SDK37 both-flavor APK assembly and host jobs passed. The API34 annotations show **all seven reported R176 diagnostic cases** and **all six R177 provider cases** PASS, including wrong password, malformed authenticated input, collision copies, file-scheme refusal, export/readback and no-write verification. The whole device job still FAILED on R54 SnapshotStateObserver cross-thread access; whole source/JVM job FAILED on Bessel tests. These old subset passes are not proof of R178 UI behavior.
 
-The first R178 revision ee56e824 failed the source Office-selection gate; that concrete failure has been repaired by separating the new device class. External Actions logs/artifacts redirected to unreachable Azure hosts in this sandbox (EOF); annotations remain accessible. No unviewed screenshot is described as visually inspected. No new actual Android visual, physical-device, API37 runtime, Rabbit GUI, energy/RSS, anonymity or full fault-matrix acceptance is claimed.
+The first R178 revision ee56e824 failed the source Office-selection gate; that concrete failure has been repaired by separating the new device class. On **1f6c4fa7**, external source contracts pass and **both actual SDK37 APKs assemble**, including the new Compose reader. Play: **47,676,107 bytes**, SHA-256 `3223362e22de7b8044626380a896d56ac5caca27055cf4d0de928ef6db01efc7`; Pro: **47,676,171 bytes**, SHA-256 `d144522c3a0c06ff52af40a1d2cf82b426f7db4e2b238d925cde5caeac01213f`. These are compressed debug APK bytes, not installed size/RSS or release acceptance. The subsequent real JVM job still **FAILS**, now explicitly reporting **R122PhiTest** failures (reachability/semantics), consistent with the separately exposed legacy frontier. No whole-suite success is inferred from the improved first failing class. Its annotations are preserved. The final scrolling/IME-only delta follows that build and is not included in those APK hashes; latest-candidate CI remains separately observable. External Actions logs/artifacts redirected to unreachable Azure hosts in this sandbox (EOF); annotations remain accessible. No unviewed screenshot is described as visually inspected. No new actual Android visual, physical-device, API37 runtime, Rabbit GUI, energy/RSS, anonymity or full fault-matrix acceptance is claimed.
 
 ## Full census / completion status
 
@@ -68,3 +70,8 @@ mpmath 1.3.0 is an independent host-only BSD-3-Clause verifier, never an APK dep
 ## PR / merge
 
 Work continues on PR70, https://github.com/jyvplay/OSB/pull/70. R178 explicitly requests merge. The exact final merge outcome and current external check state must be confirmed with gh and posted on the PR; this document does not predeclare either success or a green whole suite. Normal merge only; no admin/protection bypass, auto-merge or hidden failed status.
+
+
+## Closing disposition
+
+R178's merge request is explicit even though full feature acceptance remains unmet. The PR has been warned about the real JVM failure and legacy disagreements. A normal `gh pr merge 70 --merge` will be attempted after the final evidence/source commit; protection refusal must remain a refusal. The PR comment/confirmed GitHub state, not this prospective sentence, is the authoritative merge outcome. This is a development merge, not a release-readiness endorsement. New device/visual results remain unclaimed until actually observed.

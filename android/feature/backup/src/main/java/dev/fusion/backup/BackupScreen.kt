@@ -96,6 +96,7 @@ fun BackupScreen(
 /** Selected-archive reader, never an editor or a restore approval surface. */
 @Composable
 private fun BackupInspectionPanel(inspection: BackupInspection, onForget: () -> Unit) {
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     var reviewing by remember(inspection) { mutableStateOf(false) }
     var query by remember(inspection) { mutableStateOf("") }
     var page by remember(inspection) { mutableIntStateOf(0) }
@@ -111,14 +112,16 @@ private fun BackupInspectionPanel(inspection: BackupInspection, onForget: () -> 
             onDismissRequest = { reviewing = false; selected = null },
             title = { Text("Authenticated archive inventory") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("${inspection.verification.fileCount} notes in selected archive. This is not a saved-Notes inventory or proof of authorship. Previewing never restores a note.")
                     OutlinedTextField(query, { if (it.length <= 128) { query = it; page = 0 } }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keyboard?.hide() }),
                         label = { Text("Filter note names") }, modifier = Modifier.fillMaxWidth().testTag("backup-filter"))
                     Column(Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (entries.isEmpty()) Text("No matching note names.", Modifier.testTag("backup-empty-filter"))
                         entries.drop(page * 12).take(12).forEach { entry ->
-                            OutlinedButton(onClick = { selected = entry.name }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("backup-entry-${entry.name}")) {
+                            OutlinedButton(onClick = { keyboard?.hide(); selected = entry.name }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("backup-entry-${entry.name}")) {
                                 Text("${entry.name}.md — ${entry.utf8Bytes} UTF-8 bytes; ${entry.lines} lines")
                             }
                         }
