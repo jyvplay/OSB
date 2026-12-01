@@ -22,6 +22,7 @@ class R179SheetFunctionGuideDeviceTest {
         compose.onNodeWithTag("sheet-function-guide").performScrollTo().performClick()
         compose.onNodeWithTag("sheet-function-search").performTextReplacement("density")
         compose.onNodeWithTag("sheet-function-search").performImeAction()
+        NativeVisualEvidence.captureDialogDisplay(compose, compose.activity, "r179-sheet-guide", "sheet-function-search", listOf("sheet-function-close"))
         compose.onNodeWithTag("sheet-function-PHI").performScrollTo().performClick()
         compose.onNodeWithTag("sheet-input").performScrollTo().assertTextContains("=PHI(0)")
         compose.onNodeWithText("Unapplied cell input").assertExists()

@@ -4497,7 +4497,7 @@
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetScreen.kt",
       "module": ":feature:calc",
       "package": "dev.fusion.calc",
-      "sha256": "e56a836a919bd6e40010f6e4598239004469dcb4b0d1cded81720f15ccef44d8"
+      "sha256": "6b37a588ef8a1a747f7fdf3fdc41a1bf2d0bcc97c30650dc56ecfa20269cfd91"
     },
     {
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetViewModel.kt",

@@ -264,7 +264,7 @@ private fun SheetScreenContent(
                 if (unapplied) Text("Apply, clear or discard your pending input before staging an example.")
             }
         },
-        confirmButton = { TextButton(onClick = { showFunctionGuide = false; functionSearch = "" }) { Text("Close guide") } }
+        confirmButton = { TextButton(onClick = { showFunctionGuide = false; functionSearch = "" }, modifier = Modifier.heightIn(min = 48.dp).testTag("sheet-function-close")) { Text("Close guide") } }
     )
     if (showTextGridInput && state.textGridPreview == null) AlertDialog(
         onDismissRequest = { if (!state.busy) { showTextGridInput = false; textGridInput = "" } },
