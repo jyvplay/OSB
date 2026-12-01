@@ -20,7 +20,7 @@ def phi(x: float) -> float:
     return math.exp(-(x * x) / 2.0) / SQRT_2PI
 
 
-def delta(a: float, b: float) -> float:
+def delta(a: float, b: float = 0.0) -> float:
     """DELTA(a, b) = 1 if a == b else 0."""
     return 1.0 if a == b else 0.0
 
@@ -57,8 +57,10 @@ def render() -> str:
     ]
     for a, b in pairs:
         lines.append(f"DELTA\t{a},{b}\t{delta(a, b)!r}")
-    # DELTA refusals (numeric-only args)
-    for args, expected in (("1", VALUE), ("1,2,3", VALUE), ("1,2,3,4", VALUE), ("1,2,3,4,5", VALUE), ("10,20", VALUE)):
+    for a in [-1.0, 0.0, 1.0]:
+        lines.append(f"DELTA\t{a}\t{delta(a)!r}")
+    # DELTA refusals (numeric-only args; number2 is OPTIONAL)
+    for args, expected in (("1,2,3", VALUE), ("1,2,3,4", VALUE), ("1,2,3,4,5", VALUE), ("10,20,30", VALUE), ("1,2,3,4,5,6", VALUE)):
         lines.append(f"DELTA\t{args}\t{expected}")
 
     # GESTEP rows: grid of x vs step

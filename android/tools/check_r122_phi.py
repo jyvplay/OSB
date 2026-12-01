@@ -47,7 +47,7 @@ TEST = 'format/ooxml/src/test/kotlin/dev/fusion/ooxml/R122PhiTest.kt'
 CORPUS = 'format/ooxml/src/test/resources/r122/phi_corpus.tsv'
 NAMES = ('PHI', 'DELTA', 'GESTEP')
 FN = {'PHI': lambda args: phi(float(args[0])),
-      'DELTA': lambda args: delta(float(args[0]), float(args[1])),
+      'DELTA': lambda args: delta(float(args[0]), float(args[1]) if len(args) > 1 else 0.0),
       'GESTEP': lambda args: gestep(float(args[0]), float(args[1]) if len(args) > 1 else 0.0)}
 LITERALS = {'#NULL!', '#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#NUM!', '#N/A'}
 TOLERANCE_CEILING = 1e-12
@@ -101,9 +101,10 @@ def token_parses(token: str) -> bool:
 
 def registered(source: str, spill: str) -> list[str]:
     found: list[str] = []
+    public = source[source.index('private fun evalCall('):source.index('private fun exprToRange')]
     for name in NAMES:
-        if source.count(f'"{name}",') != 1 and source.count(f'"{name}" ->') != 1:
-            found.append(f'R122-1: the dispatch for {name} is not present exactly once')
+        if f'"{name}"' not in public:
+            found.append(f'R122-1: {name} missing from public dispatcher')
     if source.count('private fun phi(') != 1:
         found.append('R122-1: phi is not defined exactly once')
     if source.count('private fun delta(') != 1:

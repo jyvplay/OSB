@@ -7071,7 +7071,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "1e2f760a425d939fd9521e6f39ccc0a9ca850ee493aff49b0dcd3ceafa24154a"
+      "sha256": "530faf5fa39a5353e2b806bb3ec4ff8a28e16d01807f575efd81da33eee1ffe1"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",
