@@ -7,14 +7,15 @@ import org.junit.Test
 
 /**
  * R122: `PHI` / `DELTA` / `GESTEP` — standard normal probability density and engineering
- * comparison functions. Before this round all three names returned `#NAME?` from a formula.
+ * comparison functions. PHI public dispatch was repaired in R179; DELTA/GESTEP retain their earlier optional arguments.
  *
  * Two independent things are asserted. First, the corpus in `/r122/phi_corpus.tsv`, whose
  * expected column is produced here from the documented definitions (standard normal PDF
- * for `PHI`, equality test for `DELTA`, threshold test for `GESTEP`) and independently
+ * for `PHI`, equality test for `DELTA`, threshold test for `GESTEP`) and reproducibly
  * recomputed in `tools/check_r122_phi.py` from the same source generator -- agreement to
  * [TOL] relative measures the Kotlin dispatch against the generator rather than against
- * itself. Second, the behaviour the definitions do not pin down by themselves: the default
+ * itself (this shared generator is not an independent mathematical oracle). R179 separately
+ * checks held-out values with 100-digit Decimal. Second, the behaviour the definitions do not pin down by themselves: the default
  * step argument for `GESTEP`, the refusals (`#NUM!`/`#VALUE!`), and exact-equality semantics
  * for `DELTA`.
  *
@@ -104,49 +105,59 @@ class R122PhiTest {
 
     @Test fun deltaEqualitySemantics() {
         // DELTA(a, b) = 1 if a == b else 0.
-        assertEquals("1.0", shown("=DELTA(1, 1)"))
-        assertEquals("1.0", shown("=DELTA(0, 0)"))
-        assertEquals("1.0", shown("=DELTA(-2.5, -2.5)"))
-        assertEquals("0.0", shown("=DELTA(1, 2)"))
-        assertEquals("0.0", shown("=DELTA(0, 1)"))
-        assertEquals("0.0", shown("=DELTA(-1, 1)"))
+        assertEquals(1.0, number("=DELTA(1, 1)"), 0.0)
+        assertEquals(1.0, number("=DELTA(0, 0)"), 0.0)
+        assertEquals(1.0, number("=DELTA(-2.5, -2.5)"), 0.0)
+        assertEquals(0.0, number("=DELTA(1, 2)"), 0.0)
+        assertEquals(0.0, number("=DELTA(0, 1)"), 0.0)
+        assertEquals(0.0, number("=DELTA(-1, 1)"), 0.0)
         // 0 and -0 are equal in IEEE 754.
-        assertEquals("1.0", shown("=DELTA(0, -0)"))
+        assertEquals(1.0, number("=DELTA(0, -0)"), 0.0)
     }
 
     @Test fun gestepThresholdSemantics() {
         // GESTEP(x, [step]) = 1 if x >= step else 0; step defaults to 0.
-        assertEquals("1.0", shown("=GESTEP(1)"))
-        assertEquals("0.0", shown("=GESTEP(-1)"))
-        assertEquals("1.0", shown("=GESTEP(0)"))
-        assertEquals("1.0", shown("=GESTEP(1, 1)"))
-        assertEquals("0.0", shown("=GESTEP(0.999, 1)"))
-        assertEquals("1.0", shown("=GESTEP(1, 0)"))
-        assertEquals("0.0", shown("=GESTEP(-5, -4)"))
-        assertEquals("1.0", shown("=GESTEP(-4, -4)"))
+        assertEquals(1.0, number("=GESTEP(1)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(-1)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(0)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(1, 1)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(0.999, 1)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(1, 0)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(-5, -4)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(-4, -4)"), 0.0)
     }
 
     @Test fun gestepDefaultsStepToZero() {
         // With one argument, GESTEP compares against 0.
-        assertEquals(number("=GESTEP(2)"), number("=GESTEP(2, 0)"))
-        assertEquals(number("=GESTEP(-2)"), number("=GESTEP(-2, 0)"))
-        assertEquals(number("=GESTEP(0)"), number("=GESTEP(0, 0)"))
+        assertEquals(number("=GESTEP(2)"), number("=GESTEP(2, 0)"), 0.0)
+        assertEquals(number("=GESTEP(-2)"), number("=GESTEP(-2, 0)"), 0.0)
+        assertEquals(number("=GESTEP(0)"), number("=GESTEP(0, 0)"), 0.0)
     }
 
     @Test fun domainRefusals() {
         // Wrong arity -> #VALUE!.
         assertEquals("#VALUE!", shown("=PHI()"))
         assertEquals("#VALUE!", shown("=PHI(1, 2)"))
-        assertEquals("#VALUE!", shown("=DELTA(1)"))
+        assertEquals(0.0, number("=DELTA(1)"), 0.0)
+        assertEquals(1.0, number("=DELTA(0)"), 0.0)
         assertEquals("#VALUE!", shown("=DELTA(1, 2, 3)"))
         assertEquals("#VALUE!", shown("=GESTEP()"))
         assertEquals("#VALUE!", shown("=GESTEP(1, 2, 3)"))
         // Non-numeric argument -> #VALUE!.
-        assertEquals("#VALUE!", shown("=PHI(abc)"))
-        assertEquals("#VALUE!", shown("=DELTA(abc, 2)"))
-        assertEquals("#VALUE!", shown("=DELTA(1, abc)"))
-        assertEquals("#VALUE!", shown("=GESTEP(abc)"))
-        assertEquals("#VALUE!", shown("=GESTEP(1, abc)"))
+        assertEquals("#VALUE!", shown("=PHI(\"abc\")"))
+        assertEquals("#VALUE!", shown("=DELTA(\"abc\", 2)"))
+        assertEquals("#VALUE!", shown("=DELTA(1, \"abc\")"))
+        assertEquals("#VALUE!", shown("=GESTEP(\"abc\")"))
+        assertEquals("#VALUE!", shown("=GESTEP(1, \"abc\")"))
+    }
+
+    @Test fun errorPropagationAndUnderflowDoNotMasqueradeAsTypeErrors() {
+        assertEquals("#DIV/0!", shown("=PHI(1/0)"))
+        assertEquals("#DIV/0!", shown("=DELTA(1/0,0)"))
+        assertEquals("#DIV/0!", shown("=GESTEP(0,1/0)"))
+        assertEquals("#NAME?", shown("=PHI(unknown_name)"))
+        assertEquals(0.0, number("=PHI(1e300)"), 0.0)
+        assertEquals(number("=PHI(-38)"), number("=PHI(38)"), 0.0)
     }
 
     @Test fun unknownNameIsRefused() {
@@ -166,8 +177,8 @@ class R122PhiTest {
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         val b3 = sheet.values["B3"] as FormulaEval.CellValue.Num
         assertTrue(abs(b1.value - 0.24197072451914337) <= TOL)
-        assertEquals(1.0, b2.value)
-        assertEquals(1.0, b3.value)
+        assertEquals(1.0, b2.value, 0.0)
+        assertEquals(1.0, b3.value, 0.0)
     }
 
     companion object {

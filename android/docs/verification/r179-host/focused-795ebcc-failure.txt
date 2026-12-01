@@ -1,0 +1,45 @@
+Process completed with exit code 1.
+unit-tests failed. Full output is in unit-tests.log.
+> Task :format:ooxml:test FAILED
+
+R122PhiTest > errorPropagationAndUnderflowDoNotMasqueradeAsTypeErrors FAILED
+    java.lang.AssertionError at R122PhiTest.kt:159
+R122PhiTest > errorPropagationAndUnderflowDoNotMasqueradeAsTypeErrors FAILED
+    java.lang.AssertionError at R122PhiTest.kt:159
+
+R122PhiTest > gestepDefaultsStepToZero FAILED
+R122PhiTest > gestepDefaultsStepToZero FAILED
+    java.lang.AssertionError at R122PhiTest.kt:131
+
+27 tests completed, 2 failed
+* What went wrong:
+Execution failed for task ':format:ooxml:test'.
+Build tail (not a root-cause diagnosis):
+droid/format/ooxml/src/test/kotlin/dev/fusion/ooxml/R123StatTest.kt:132:9 'static fun assertEquals(p0: Double, p1: Double): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/OSB/OSB/android/format/ooxml/src/test/kotlin/dev/fusion/ooxml/R123StatTest.kt:176:9 'static fun assertEquals(p0: Double, p1: Double): Unit' is deprecated. Deprecated in Java.
+
+> Task :format:ooxml:compileTestJava NO-SOURCE
+> Task :format:ooxml:testClasses
+
+> Task :format:ooxml:test FAILED
+
+R122PhiTest > errorPropagationAndUnderflowDoNotMasqueradeAsTypeErrors FAILED
+    java.lang.AssertionError at R122PhiTest.kt:159
+
+R122PhiTest > gestepDefaultsStepToZero FAILED
+    java.lang.AssertionError at R122PhiTest.kt:131
+
+27 tests completed, 2 failed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796114160067.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':format:ooxml:test'.
+> There were failing tests. See the report at: file:///home/runner/work/OSB/OSB/android/format/ooxml/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 53s
+7 actionable tasks: 7 executed

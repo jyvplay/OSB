@@ -29,6 +29,10 @@ class BackupInspection internal constructor(val verification: BackupVerification
         require(query.length <= 128) { "Filter too long" }
         return inventory.filter { it.name.contains(query, ignoreCase = true) }
     }
+    /** Compare complete strings, not truncated previews or hashes alone. The service supplies
+     * one locked/bounded saved-note snapshot; this method never rereads storage per entry. */
+    internal fun compare(saved: Map<String, String>): BackupComparison = BackupComparison.create(verification.sha256, texts, saved)
+
     /** Plain text only; escape control/bidi formatting so hidden characters cannot forge the UI.
      * The display is deliberately bounded; never imply a truncated preview is the whole note. */
     fun preview(name: String, maxUnits: Int = 4096): Preview {
@@ -96,6 +100,11 @@ class NotesBackupService(private val notes: NoteFiles, private val scratch: Path
         val verified = read(password, openInput)
         return BackupInspection(verified.report, verified.content.notes)
     }
+
+    /** Explicit user-requested local comparison. Input is already authenticated. No provider is
+     * reopened, password retained or note published. Lock/read failure is a failure, never empty. */
+    @Synchronized
+    fun compare(inspection: BackupInspection): BackupComparison = inspection.compare(notes.exportSaved())
 
     @Synchronized
     fun restore(password: CharArray, openInput: () -> InputStream): NoteFiles.ImportReceipt =

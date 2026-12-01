@@ -1,0 +1,23 @@
+{
+  "candidate": "da9e4efec699dbb66a8337f23bb9ddd208a51ede",
+  "scope": "Source identity for implementation validated by focused host/JUnit/API34. Documentation-only follow-up does not rerun those pixels.",
+  "paths": {
+    "android/app/src/androidTest/java/dev/fusion/shell/NativeCaptureNames.kt": "2637170e06d5d8a474becf8bce2e7f38c10aceda467347e9d31996ddb32c6d9c",
+    "android/app/src/androidTest/java/dev/fusion/shell/R178BackupInspectionDeviceTest.kt": "b0d177e88eb0301d0dbc8e68fffec8d2a975827860df79e358349d76bd19b04b",
+    "android/app/src/androidTest/java/dev/fusion/shell/R179BackupComparisonDeviceTest.kt": "0d5ab2ef855cdd1d02b788562bb0fdcda498ad54e189e89ffbe0be8622f96429",
+    "android/app/src/androidTest/java/dev/fusion/shell/R179SheetFunctionGuideDeviceTest.kt": "5b223c493bd05819d86b98fb5a9122ae530882407519839b465d9a94f9389474",
+    "android/app/src/main/java/dev/fusion/shell/MainActivity.kt": "4cb62f1f1b401ec7255c40679d1eb1a77ad57adc6edafd5b0aad8d81c33e39b9",
+    "android/core/model/src/main/kotlin/dev/fusion/model/PilotPolicy.kt": "8efd598fd38967e4fbce8ae3270aacf29238bfe678a4515a9594b240bcebaad6",
+    "android/feature/backup/src/main/java/dev/fusion/backup/BackupEngine.kt": "6be7997e638811b0798e85f9fa16d9ea4048679b2a2217f70afd694debb6127d",
+    "android/feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt": "b34aad407b8595d3bf5f847476f560048f74ac49ea14d3c5de403495b724aec4",
+    "android/feature/backup/src/main/kotlin/dev/fusion/backup/BackupComparison.kt": "351c6a97f8a9e93342f4feea81444c64da013ef73a423025c00cfcb3ffba537e",
+    "android/feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt": "5e69a6bf46b5ffe996aeee8615ae4c10eba565fae21d7193e9bbb4dbf0bc1487",
+    "android/feature/calc/src/main/java/dev/fusion/calc/SheetScreen.kt": "6b37a588ef8a1a747f7fdf3fdc41a1bf2d0bcc97c30650dc56ecfa20269cfd91",
+    "android/feature/calc/src/main/java/dev/fusion/calc/SheetViewModel.kt": "cd18a761976e167e84122dd0ba4aacf8500c6696523852832ea35311854335d5",
+    "android/format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt": "530faf5fa39a5353e2b806bb3ec4ff8a28e16d01807f575efd81da33eee1ffe1",
+    "android/format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetDraft.kt": "cce373daca302fb0d036aa7c60c17dd0cb7474779ff4195c7fb181bd1cd0a919",
+    "android/format/ooxml/src/test/kotlin/dev/fusion/ooxml/R122PhiTest.kt": "6523cc1221f592f3274a59ec8201fe3391ed8cc30f4171134038517da1e58404",
+    "android/format/ooxml/src/test/resources/r122/phi_corpus.tsv": "0f9ac1cb77509db79cf104742dfccf872f1d41880e0f87220eb2bee23c4b1cd3",
+    "android/testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt": "bcaa06244a8b2e4b26fca643824b88b5ff05537216e91d6496fb800c0a200944"
+  }
+}

@@ -12,6 +12,7 @@ from png_capture import dimensions
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {'r24c-tabletop.png', 'r24c-silver.png', 'r24c-wall.png', 'r24c-atlas.png'}
 FRAME_GROUPS = {
+    'r179-guide': {'r179-sheet-guide.png'},
     'r24': NAMES,
     'png-copy': {'r25-png-copy.png'},
     # The Office workflow publishes all four images and audits in one run;

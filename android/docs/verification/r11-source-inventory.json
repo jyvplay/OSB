@@ -297,7 +297,7 @@
       "path": "app/src/main/java/dev/fusion/shell/MainActivity.kt",
       "module": ":app",
       "package": "dev.fusion.shell",
-      "sha256": "3acca11c159d1db274ccee7c0ec263cf4ec7d3573dd1561d72b1e948de5e807b"
+      "sha256": "4cb62f1f1b401ec7255c40679d1eb1a77ad57adc6edafd5b0aad8d81c33e39b9"
     },
     {
       "path": "app/src/main/java/dev/fusion/shell/OfficeExportViewModel.kt",
@@ -1533,7 +1533,7 @@
       "path": "core/model/src/main/kotlin/dev/fusion/model/PilotPolicy.kt",
       "module": ":core:model",
       "package": "dev.fusion.model",
-      "sha256": "f019d6dbceeb0256724b97cc1b332a9768925979e598fb1aa461c6ae0d1eaecf"
+      "sha256": "8efd598fd38967e4fbce8ae3270aacf29238bfe678a4515a9594b240bcebaad6"
     },
     {
       "path": "core/model/src/main/kotlin/dev/fusion/model/Rfc8785JsonCanonicalizer.kt",
@@ -4497,13 +4497,13 @@
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetScreen.kt",
       "module": ":feature:calc",
       "package": "dev.fusion.calc",
-      "sha256": "0b94e2ca06a5688d988414b74704de85bda993c2a84a1b4174318d8c7ce05dc9"
+      "sha256": "6b37a588ef8a1a747f7fdf3fdc41a1bf2d0bcc97c30650dc56ecfa20269cfd91"
     },
     {
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetViewModel.kt",
       "module": ":feature:calc",
       "package": "dev.fusion.calc",
-      "sha256": "5238389f0860e77a6d7e9f56f748e37b72d4af4d795b16a5eaea158208c1d5cb"
+      "sha256": "cd18a761976e167e84122dd0ba4aacf8500c6696523852832ea35311854335d5"
     },
     {
       "path": "feature/calc/src/main/java/dev/fusion/calc/UnitMatrixSolverWorkbench.kt",
@@ -5625,7 +5625,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupEngine.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "2b3ef91d18e8c5a00dcfc9b035198a02f497dcea6810eab6ee62284fba0843a1"
+      "sha256": "6be7997e638811b0798e85f9fa16d9ea4048679b2a2217f70afd694debb6127d"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupHealthDrillScheduler.kt",
@@ -5637,7 +5637,7 @@
       "path": "feature/backup/src/main/java/dev/fusion/backup/BackupScreen.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "7106f23206c2948d61524792bc897f4a2dd597758b2b7d86e932b52d2dcb0675"
+      "sha256": "b34aad407b8595d3bf5f847476f560048f74ac49ea14d3c5de403495b724aec4"
     },
     {
       "path": "feature/backup/src/main/java/dev/fusion/backup/ReedSolomonGf256.kt",
@@ -5656,6 +5656,12 @@
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
       "sha256": "8742005d9522ffd81cac3a5189924db3b1314cdea45ed0ab03e20a641a7fec3b"
+    },
+    {
+      "path": "feature/backup/src/main/kotlin/dev/fusion/backup/BackupComparison.kt",
+      "module": ":feature:backup",
+      "package": "dev.fusion.backup",
+      "sha256": "351c6a97f8a9e93342f4feea81444c64da013ef73a423025c00cfcb3ffba537e"
     },
     {
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/BackupCompressionRatio.kt",
@@ -5715,7 +5721,7 @@
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt",
       "module": ":feature:backup",
       "package": "dev.fusion.backup",
-      "sha256": "cf3c40db79dfacf670a2486885cd38faa72ef0f23301a561753a876d36c09ad4"
+      "sha256": "5e69a6bf46b5ffe996aeee8615ae4c10eba565fae21d7193e9bbb4dbf0bc1487"
     },
     {
       "path": "feature/backup/src/main/kotlin/dev/fusion/backup/RabinChunker.kt",
@@ -7071,7 +7077,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "1e2f760a425d939fd9521e6f39ccc0a9ca850ee493aff49b0dcd3ceafa24154a"
+      "sha256": "530faf5fa39a5353e2b806bb3ec4ff8a28e16d01807f575efd81da33eee1ffe1"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",
@@ -7125,7 +7131,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetDraft.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "48d85b88eb46446ff43bec36d19b91507904ba9b8502499cc1d054113ea02fe5"
+      "sha256": "cce373daca302fb0d036aa7c60c17dd0cb7474779ff4195c7fb181bd1cd0a919"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetRangeCopy.kt",

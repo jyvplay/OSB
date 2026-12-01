@@ -37,6 +37,7 @@ class BackupEngine(context: Context) {
         content(source)
         service.inspect(password) { requireNotNull(app.contentResolver.openInputStream(source)) { "Input unavailable" } }
     }
+    suspend fun compare(inspection: BackupInspection): Result<BackupComparison> = io { service.compare(inspection) }
     suspend fun restore(source: Uri, password: CharArray): Result<Int> = io {
         content(source)
         service.restore(password) { requireNotNull(app.contentResolver.openInputStream(source)) { "Input unavailable" } }.importedNames.size

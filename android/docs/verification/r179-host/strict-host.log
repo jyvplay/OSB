@@ -1,0 +1,26 @@
+test_guide_admission_recovery_and_real_workbook_with_external_reader (test_r179_system.R179Execution.test_guide_admission_recovery_and_real_workbook_with_external_reader) ... ok
+test_public_formula_references_types_errors_and_limiting_regimes (test_r179_system.R179Execution.test_public_formula_references_types_errors_and_limiting_regimes) ... ok
+test_real_locked_comparison_partition_and_independent_sha_framing (test_r179_system.R179Execution.test_real_locked_comparison_partition_and_independent_sha_framing) ... ok
+test_chain_detector_positive_and_adversarial_whitespace (test_r179_integrity.R179SourceIntegrity.test_chain_detector_positive_and_adversarial_whitespace) ... ok
+test_comparison_reads_snapshot_without_publish_or_provider_reopen (test_r179_integrity.R179SourceIntegrity.test_comparison_reads_snapshot_without_publish_or_provider_reopen) ... ok
+test_comparison_uses_exact_full_content_not_prefix_or_hash_only (test_r179_integrity.R179SourceIntegrity.test_comparison_uses_exact_full_content_not_prefix_or_hash_only) ... ok
+test_guide_stages_without_applying_and_cannot_overwrite_pending_input (test_r179_integrity.R179SourceIntegrity.test_guide_stages_without_applying_and_cannot_overwrite_pending_input) ... ok
+test_phi_guard_requires_public_route_not_just_helper (test_r179_integrity.R179SourceIntegrity.test_phi_guard_requires_public_route_not_just_helper) ... ok
+test_r122_numeric_assertions_never_use_deprecated_two_double_overload (test_r179_integrity.R179SourceIntegrity.test_r122_numeric_assertions_never_use_deprecated_two_double_overload) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 78.192s
+
+OK
+R179_JVM_CLOSURE_OK production_sources=112 warnings=0 host_only=true
+R179_XLSX_OK guide_examples=19 typed_cached_values=true independent_reader=openpyxl_3_1_5 recovery_roundtrip=true
+R179_FORMULAS_OK cases=654 independent_Decimal_digits=100 public_API=true android=false
+ENTRY	different	DIFFERENT	3	cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358	3	dcdb704109a454784b81229d2b05f368692e758bfa33cb61d04c1b93791b0273
+ENTRY	empty	IDENTICAL	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+ENTRY	identical	IDENTICAL	9	986091a40f59a716182c9692dc2ce7fbc96ed1a40125e071c23aced78ab7abee	9	986091a40f59a716182c9692dc2ce7fbc96ed1a40125e071c23aced78ab7abee
+ENTRY	missing	ARCHIVE_ONLY	12	11451f6f0aefa296c60398c5abe159a63e58ff05c95d8d34aa945fa5a26df618	-1	-
+ENTRY	new	DEVICE_ONLY	-1	-	11	f82a687ee648d1585b33470f42233bd528ccc85c118b635ee570e8ed537ec50e
+ENTRY	prefix	DIFFERENT	5001	84e8cc6ea125e40835405dce4afaadc6b153848e42d34aa5caa63ea3e0a78473	5001	a541b2239a6c7fdaf75c62091fa1133eb81691b8d49f80c37fc8715db20b186c
+SNAPSHOT	37c675af2f87a682b2d0bf14e75df2c1905c52a9b2733b1874a2a24a3c5b5b38
+R179_COMPARISON_OK assertions=24 real_files=true real_crypto=true android=false
+{"accepted": true, "android": false, "errors": 0, "failures": 0, "host_only": true, "round": "R179", "skipped": 0, "total": 9}

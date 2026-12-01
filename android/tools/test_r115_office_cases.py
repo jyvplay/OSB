@@ -169,13 +169,13 @@ class RepositoryControls(unittest.TestCase):
 
     def test_two_parsers_agree_on_every_capture_name(self):
         # R112 reads names from the first literal in a call; R115 reads the third positional argument (or `name =`).
-        # They are independent parsers of the same 14 call sites, so agreement is evidence that neither one drifted.
+        # They are independent parsers of the same 15 call sites, so agreement is evidence that neither one drifted.
         independent = []
         for path in sorted((ROOT / TEST_DIR).glob('*.kt')):
             if path.name == 'NativeVisualEvidence.kt':
                 continue
             independent.extend(name for name, _ in _visual().captures(path.read_text(encoding='utf-8')))
-        self.assertEqual(14, len(independent))
+        self.assertEqual(15, len(independent))
         self.assertEqual(sorted(independent), sorted(gate.captures(ROOT)))
 
     def test_dropping_the_single_method_filter_is_reported(self):

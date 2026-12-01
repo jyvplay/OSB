@@ -1320,7 +1320,7 @@ object FormulaEval {
             }
             "WEIBULL.DIST", "HYPGEOM.DIST", "NEGBINOM.DIST", "LOGNORM.DIST", "LOGNORM.INV",
             "GAMMA", "GAMMA.DIST", "CHISQ.DIST", "CHISQ.DIST.RT",
-            "BESSELJ", "BESSELI", "BESSELK", "BESSELY", "ERF.PRECISE", "ERFC.PRECISE",
+            "BESSELJ", "BESSELI", "BESSELK", "BESSELY", "ERF.PRECISE", "ERFC.PRECISE", "PHI",
             "TBILLEQ", "TBILLPRICE", "TBILLYIELD", "DISC", "INTRATE", "RECEIVED", "PRICEDISC", "YIELDDISC",
             "PERMUTATIONA", "SEC", "CSC", "COT", "SECH", "CSCH", "COTH", "ACOT", "ACOTH",
             "OCT2BIN", "OCT2HEX", "HEX2OCT", "BIN2OCT",
@@ -2657,7 +2657,7 @@ object FormulaEval {
                         (bv as CellValue.Num).value
                     } else 0.0
                     val a = (av as CellValue.Num).value
-                    val hit = if (name == "DELTA") a == b else a >= b
+                    val hit = if (name == "DELTA") delta(a, b) == 1.0 else gestep(a, b) == 1.0
                     CellValue.Num(if (hit) 1.0 else 0.0)
                 }
             }
@@ -6911,23 +6911,14 @@ object FormulaEval {
                 val erfVal = (if (x < 0.0) -1.0 else 1.0) * regGammaLowerP(0.5, x * x)
                 CellValue.Num(normalizeNegZero(1.0 - erfVal))
             }
-            // R122: `PHI` / `DELTA` / `GESTEP` — standard normal PDF and engineering comparison functions.
-            "PHI", "DELTA", "GESTEP" -> {
-                if (name == "PHI" && args.size != 1) return CellValue.Err(CellErr.Err.VALUE)
-                if (name == "DELTA" && args.size != 2) return CellValue.Err(CellErr.Err.VALUE)
-                if (name == "GESTEP" && args.size !in 1..2) return CellValue.Err(CellErr.Err.VALUE)
-                errIfAny(2)?.let { return it }
-                val res = when (name) {
-                    "PHI" -> phi(numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE))
-                    "DELTA" -> delta(
-                        numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE),
-                        numArg(1) ?: return CellValue.Err(CellErr.Err.VALUE))
-                    "GESTEP" -> gestep(
-                        numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE),
-                        if (args.size == 2) (numArg(1) ?: return CellValue.Err(CellErr.Err.VALUE)) else 0.0)
-                    else -> return CellValue.Err(CellErr.Err.NAME)
-                }
-                CellValue.Num(normalizeNegZero(res))
+            // R179: PHI has one public route. DELTA/GESTEP retain the established R50
+            // optional second argument and error propagation, rather than a dead conflicting copy.
+            "PHI" -> {
+                if (args.size != 1) return CellValue.Err(CellErr.Err.VALUE)
+                errIfAny(1)?.let { return it }
+                val x = numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE)
+                val result = phi(x)
+                if (!result.isFinite()) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(result)
             }
             // R123: `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P` — statistical test functions.
             "CHISQ.TEST", "F.TEST", "Z.TEST", "T.TEST", "SKEW.P" -> {
