@@ -34,6 +34,28 @@ class R179SourceIntegrity(unittest.TestCase):
         self.assertTrue(any('PHI missing from public dispatcher' in f for f in phi_gate.registered(changed, spill)))
         self.assertEqual(1, source.count('"DELTA", "GESTEP" ->'))
 
+    def test_r122_numeric_assertions_never_use_deprecated_two_double_overload(self):
+        source = (ROOT / 'format/ooxml/src/test/kotlin/dev/fusion/ooxml/R122PhiTest.kt').read_text()
+        checked = 0
+        for line in source.splitlines():
+            if not line.strip().startswith('assertEquals(') or ('number(' not in line and '.value' not in line):
+                continue
+            # Strip strings (including formula argument commas), then count top-level arguments.
+            body = code_only(line).split('assertEquals(', 1)[1]
+            depth, commas = 0, 0
+            for c in body:
+                if c == '(':
+                    depth += 1
+                elif c == ')':
+                    if depth == 0:
+                        break
+                    depth -= 1
+                elif c == ',' and depth == 0:
+                    commas += 1
+            self.assertEqual(2, commas, line)
+            checked += 1
+        self.assertGreaterEqual(checked, 20)
+
     def test_comparison_reads_snapshot_without_publish_or_provider_reopen(self):
         service = (ROOT / 'feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt').read_text()
         compare = service.split('fun compare(inspection:')[1].split('@Synchronized')[0]

@@ -96,3 +96,29 @@ jobs:
         run: python3 tools/r24c_capture.py export --frames r179-guide --image r179-sheet-guide.png --group 5
       - name: Actual frame chunks 6
         run: python3 tools/r24c_capture.py export --frames r179-guide --image r179-sheet-guide.png --group 6
+  strict-host:
+    name: R179 strict public API files crypto and independent XLSX (host only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Explicit pinned host tool installation
+        run: python3 tools/bootstrap_host_tools.py install
+      - name: Strict actual host execution without skips
+        run: |
+          set -o pipefail
+          python3 tools/run_r179_checks.py 2>&1 | tee r179-host.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r179-strict-host
+          path: android/r179-host.log
