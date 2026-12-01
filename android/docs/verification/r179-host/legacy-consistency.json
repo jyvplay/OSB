@@ -1,0 +1,3208 @@
+{
+  "scope": "Legacy scalar/top-left corpus CONSISTENCY audit, not independent accuracy or full JUnit. Text/array/type contracts need their own tests. Disagreements are unresolved, never acceptance.",
+  "rows": 1727,
+  "counts": {
+    "r120": 612,
+    "r121": 270,
+    "r122": 166,
+    "r123": 101,
+    "r124": 73,
+    "r125": 23,
+    "r126": 16,
+    "r127": 51,
+    "r128": 20,
+    "r129": 11,
+    "r130": 62,
+    "r131": 40,
+    "r132": 60,
+    "r133": 58,
+    "r134": 26,
+    "r135": 22,
+    "r136": 19,
+    "r137": 19,
+    "r138": 20,
+    "r139": 19,
+    "r140": 39
+  },
+  "matched": {
+    "r120": 612,
+    "r121": 270,
+    "r122": 166,
+    "r124": 72,
+    "r130": 23,
+    "r134": 5,
+    "r135": 21,
+    "r140": 30
+  },
+  "disagreements": [
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({2,1;1,2},{1.5,1.5;1.5,1.5})",
+      "legacy_expected": "0.41421617824252543",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({5,3;2,4},{3.5,3.5;3.5,3.5})",
+      "legacy_expected": "0.2319977236287345",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({10,5;5,10},{7.5,7.5;7.5,7.5})",
+      "legacy_expected": "0.06788915486182934",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({1,2;3,4},{2,2;2,2})",
+      "legacy_expected": "0.08326451666355028",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({20,10;5,15},{12.5,12.5;12.5,12.5})",
+      "legacy_expected": "0.00156540225800339",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({3,7;5,5},{4,6;4,6})",
+      "legacy_expected": "0.361310428526179",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({15,25;35,25},{25,25;25,25})",
+      "legacy_expected": "0.004677734981047621",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({8,2;4,6},{6,4;6,4})",
+      "legacy_expected": "0.06788915486182956",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({30,10;20,40},{25,25;25,25})",
+      "legacy_expected": "7.744216431126993e-06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({100,50;75,75},{87.5,87.5;87.5,87.5})",
+      "legacy_expected": "3.672575114022081e-06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({4,4,4;8,8,8},{6,6,6;6,6,6})",
+      "legacy_expected": "0.13533528323661292",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({1,3;2,4},{1.5,3.5;1.5,3.5})",
+      "legacy_expected": "0.49015296041582523",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({7,1;3,5},{5,3;5,3})",
+      "legacy_expected": "0.038867103812417425",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({50,30;20,40},{35,35;35,35})",
+      "legacy_expected": "0.00015705228423146256",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST({2,8;6,4},{4,6;4,6})",
+      "legacy_expected": "0.06788915486182956",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST(1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST(1,2,3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST(1,2,3,4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST(1,2,3,4,5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=CHISQ.TEST(1,2,3,4,5,6)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({1,2,3,4,5},{2,4,6,8,10})",
+      "legacy_expected": "0.20799999999999996",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({1,1,1,1,2},{3,3,3,3,4})",
+      "legacy_expected": "0.9999999999999987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({5,5,5,5,6},{1,1,1,1,2})",
+      "legacy_expected": "0.9999999999999987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({10,20,30},{1,2,3,4,5})",
+      "legacy_expected": "0.00453514739227745",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({1,2,3},{10,20,30,40,50})",
+      "legacy_expected": "0.007976063840273495",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({2,4,6,8,10},{1,3,5,7,9})",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({1,2,3,4,5,6},{2,4,6,8,10,12})",
+      "legacy_expected": "0.15437725048442275",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({5,5,5,5,5},{1,2,3,4,5})",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({10,10,10,10},{2,4,6,8})",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({3,3,3,4,5},{1,1,1,1,2})",
+      "legacy_expected": "0.20799999999999996",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({7,7,7,7,8},{1,1,1,2,3})",
+      "legacy_expected": "0.20799999999999996",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({100,200,300},{10,20,30})",
+      "legacy_expected": "0.01980198019801982",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({1,1,2,2,3},{4,4,5,5,6})",
+      "legacy_expected": "0.9999999999999987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({2,2,2,3,4},{1,1,1,2,3})",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST({8,8,8,8,9},{2,2,2,3,4})",
+      "legacy_expected": "0.20799999999999996",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST(1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST(1,2,3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST(1,2,3,4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST(1,2,3,4,5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=F.TEST(1,2,3,4,5,6)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,2,3,4,5},3.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,2,3,4,5},3.0,2.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({10,20,30},20.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({5,5,5,5,5},5.0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,2,3,4,5},2.5)",
+      "legacy_expected": "0.21459765022017463",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({2,4,6,8,10},6.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,2,3,4,5},0.0)",
+      "legacy_expected": "1.050717977957305e-06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({10,20,30,40},25.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({5,10,15},10.0,5.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,1,1,1,10},5.0)",
+      "legacy_expected": "0.9141067617807659",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({2,4,6,8},5.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({100,200,300},200.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({1,3,5,7,9},5.0)",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({0,0,0,0,10},5.0)",
+      "legacy_expected": "0.9532337436554534",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST({3,3,3,3,3},3.0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST(1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST(1,2,3,4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST(1,2,3,4,5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST(1,2,3,4,5,6)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=Z.TEST(1,2,3,4,5,6,7)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4,5},{2,4,6,8,10},2.0,2.0)",
+      "legacy_expected": "0.09434977284243765",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4,5},{2,4,6,8,10},1.0,2.0)",
+      "legacy_expected": "0.04717488642121882",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4,5},{2,4,6,8,10},2.0,3.0)",
+      "legacy_expected": "0.1075311949306271",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3},{4,5,6},2.0,1.0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4},{5,6,7},2.0,2.0)",
+      "legacy_expected": "0.01172481100395462",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({2,4,6,8,10},{1,3,5,7,9},2.0,2.0)",
+      "legacy_expected": "0.6305360755569712",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4,5,6},{2,4,6,8,10,12},2.0,2.0)",
+      "legacy_expected": "0.06757724892514715",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({5,5,5,5,5},{1,2,3,4,5},2.0,2.0)",
+      "legacy_expected": "0.02220390414047727",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({10,10,10,10},{2,4,6,8},2.0,2.0)",
+      "legacy_expected": "0.008237354145108093",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({3,3,3,4,5},{1,1,1,1,2},2.0,2.0)",
+      "legacy_expected": "0.0006723642181218472",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({7,7,7,7,8},{1,1,1,2,3},2.0,2.0)",
+      "legacy_expected": "1.5488209270586874e-06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({100,200,300},{10,20,30},2.0,2.0)",
+      "legacy_expected": "0.03614327805327049",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,1,2,2,3},{4,4,5,5,6},2.0,2.0)",
+      "legacy_expected": "0.00047068982957766795",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({2,2,2,3,4},{1,1,1,2,3},2.0,2.0)",
+      "legacy_expected": "0.11507711358252208",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST({1,2,3,4,5},{1,2,3,4,5},2.0,2.0)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1,2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1,2,3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1,2,3,4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1,2,3,4,5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=T.TEST(1,2,3,4,5,6)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,2,3,4,5)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,1,1,2,3)",
+      "legacy_expected": "1.7578124999999993",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(5,4,3,2,1)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,2,3)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,1,2,3,5,8)",
+      "legacy_expected": "1.5162302956353073",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(2,4,6,8,10)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,2,3,4,5,6)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(5,5,5,5,6)",
+      "legacy_expected": "3.1249999999999987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(10,10,10,10,20)",
+      "legacy_expected": "3.125",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(3,3,3,4,5)",
+      "legacy_expected": "1.7578124999999993",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(7,7,7,7,8)",
+      "legacy_expected": "3.1249999999999987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(100,200,300)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,1,2,2,3)",
+      "legacy_expected": "0.7158783265511358",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(2,2,2,3,4)",
+      "legacy_expected": "1.7578124999999993",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(9,8,7,6,5)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(1,2)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(5,5,5)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(0,0,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r123",
+      "formula": "=SKEW.P(-1,-1,-1)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r124",
+      "formula": "=BINOM.DIST(0,10,1.0,FALSE)",
+      "legacy_expected": "#NUM!",
+      "actual": "0.0"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(0.1,{-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536})",
+      "legacy_expected": "338.13171368427186",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(0.05,{-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536})",
+      "legacy_expected": "367.93035936669384",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(0.0,{-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536})",
+      "legacy_expected": "400.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(-1.1,{-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536})",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536},0.1)",
+      "legacy_expected": "1.0649222944930665",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({-1000.0,200.0,300.0,400.0,500.0},{45292,45352,45413,45474,45536})",
+      "legacy_expected": "1.0649222944930665",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({-5000.0,1000.0,2000.0,3000.0},{44927,45108,45292,45474},0.1)",
+      "legacy_expected": "0.1711305128740649",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({100.0,200.0},{45292,45444})",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({-100.0,-200.0},{45292,45444})",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45292,45352,45458,0.05,1000,2,0)",
+      "legacy_expected": "44.93150684931507",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45292,45352,45458,0.05,1000,2,1)",
+      "legacy_expected": "0.12451595360655583",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45292,45352,45458,0.05,1000,2,4)",
+      "legacy_expected": "44.93150684931507",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45292,45352,45458,-0.05,1000,2,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45458,45352,45292,0.05,1000,2,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINTM(45292,45657,0.05,10000,0)",
+      "legacy_expected": "493.1506849315069",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINTM(45292,45657,0.05,10000,3)",
+      "legacy_expected": "1.36986301369863",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINTM(45292,45657,-0.05,10000,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINTM(45657,45292,0.05,10000,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(0.1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XNPV(0.1,{-1000.0,200.0},{45292})",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=XIRR({-1000,200})",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINT(45292,45352,45458,0.05,1000)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r125",
+      "formula": "=ACCRINTM(45292,45657,0.05,10000)",
+      "legacy_expected": "493.1506849315069",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1.0,100)",
+      "legacy_expected": "0.1959963986120195",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,2.0,100)",
+      "legacy_expected": "0.391992797224039",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.01,1.0,100)",
+      "legacy_expected": "0.25758293064439264",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.1,1.0,100)",
+      "legacy_expected": "0.1644853625133699",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1.5,50)",
+      "legacy_expected": "0.4157711476401018",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.1,1.0,50)",
+      "legacy_expected": "0.23261743047826278",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1.0,10)",
+      "legacy_expected": "0.619795032804246",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,5.0,200)",
+      "legacy_expected": "0.6929519127335031",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0,1,100)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(1,1,100)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,-1,100)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1,0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1,-5)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE(0.05,1,100,1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r126",
+      "formula": "=CONFIDENCE()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1234.5,2)",
+      "legacy_expected": "$1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1234.5,0)",
+      "legacy_expected": "$1,235",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1234.5,1)",
+      "legacy_expected": "$1,234.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(-1234.5,2)",
+      "legacy_expected": "-$1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(0.0,2)",
+      "legacy_expected": "$0.00",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1234.567,2)",
+      "legacy_expected": "$1,234.57",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1234.5)",
+      "legacy_expected": "$1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1234.5,2,0)",
+      "legacy_expected": "1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1234.5,2,1)",
+      "legacy_expected": "1234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1234.5,0,0)",
+      "legacy_expected": "1,235",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(-1234.5,2,0)",
+      "legacy_expected": "-1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(0.0,2,0)",
+      "legacy_expected": "0.00",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1234.567,2,0)",
+      "legacy_expected": "1,234.57",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1234.5)",
+      "legacy_expected": "1,234.50",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"12:00:00\")",
+      "legacy_expected": "0.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"00:00:00\")",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"23:59:59\")",
+      "legacy_expected": "0.9999884259259259",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"01:30:00\")",
+      "legacy_expected": "0.0625",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"00:01:00\")",
+      "legacy_expected": "0.0006944444444444445",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"00:00:01\")",
+      "legacy_expected": "1.1574074074074073e-05",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(\"12:30\")",
+      "legacy_expected": "0.5208333333333334",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN(A1)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN(Z1)",
+      "legacy_expected": "26.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN(AA1)",
+      "legacy_expected": "27.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN($C$5)",
+      "legacy_expected": "3.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROW(A1)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROW(A10)",
+      "legacy_expected": "10.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROW($C$5)",
+      "legacy_expected": "5.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMNS(A1:C5)",
+      "legacy_expected": "3.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMNS(A1:A5)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMNS(A1:Z1)",
+      "legacy_expected": "26.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROWS(A1:C5)",
+      "legacy_expected": "5.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROWS(A1:A5)",
+      "legacy_expected": "5.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROWS(A1:Z1)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(abc)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1.5,2,3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=DOLLAR(1.5,-1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(abc)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1.5,2,3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=FIXED(1.5,-1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(not-a-time)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(25:00:00)",
+      "legacy_expected": "#NUM!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r127",
+      "formula": "=TIMEVALUE(00:60:00)",
+      "legacy_expected": "#NUM!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMN(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROW()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROW(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMNS()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=COLUMNS(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROWS()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r127",
+      "formula": "=ROWS(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(\"hello\")",
+      "legacy_expected": "hello",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(\"\")",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(123)",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(TRUE)",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(FALSE)",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(\"42\")",
+      "legacy_expected": "42",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(42)",
+      "legacy_expected": "42.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(3.14)",
+      "legacy_expected": "3.14",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(0)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(-7.5)",
+      "legacy_expected": "-7.5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(TRUE)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(FALSE)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(\"123\")",
+      "legacy_expected": "123.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(\"3.14\")",
+      "legacy_expected": "3.14",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(\"not a number\")",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(\"\")",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=T(1,2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r128",
+      "formula": "=N(1,2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET()",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET(A1)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET(\"hello\")",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET(42)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEETS()",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEETS(A1)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEETS(A1:C5)",
+      "legacy_expected": "1.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEET(A1,B2,C3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEETS(A1,B2)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r129",
+      "formula": "=SHEETS(A1,B2,C3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r130",
+      "formula": "=DAVERAGE(A1:D5, 2, G1:H2)",
+      "legacy_expected": "1.75",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNT(A1:D5, 2, G1:H2)",
+      "legacy_expected": "2.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNTA(A1:D5, 2, G1:H2)",
+      "legacy_expected": "2.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMAX(A1:D5, 2, G1:H2)",
+      "legacy_expected": "2.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMIN(A1:D5, 2, G1:H2)",
+      "legacy_expected": "1.5",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DPRODUCT(A1:D5, 2, G1:H2)",
+      "legacy_expected": "3.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSUM(A1:D5, 2, G1:H2)",
+      "legacy_expected": "3.5",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEV(A1:D5, 2, G1:H2)",
+      "legacy_expected": "0.3535533905932738",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEVP(A1:D5, 2, G1:H2)",
+      "legacy_expected": "0.25",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVAR(A1:D5, 2, G1:H2)",
+      "legacy_expected": "0.125",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVARP(A1:D5, 2, G1:H2)",
+      "legacy_expected": "0.0625",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DAVERAGE(A1:D5, \"Price\", G1:H2)",
+      "legacy_expected": "1.75",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DGET(A1:D5, \"Price\", G1:H2)",
+      "legacy_expected": "1.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMAX(A1:D5, \"Price\", G1:H2)",
+      "legacy_expected": "2.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNT(A1:D5, 3, G1:H2)",
+      "legacy_expected": "1.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNTA(A1:D5, 1, G1:H2)",
+      "legacy_expected": "1.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMIN(A1:D5, 4, G1:H2)",
+      "legacy_expected": "5.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSUM(A1:D5, 4, G1:H2)",
+      "legacy_expected": "5.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DPRODUCT(A1:D5, 3, G1:H2)",
+      "legacy_expected": "5.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNT(A1:D5, 3, G1:H3)",
+      "legacy_expected": "2.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSUM(A1:D5, 4, G1:H3)",
+      "legacy_expected": "10.0",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMAX(A1:D5, 3, G1:H3)",
+      "legacy_expected": "10",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DMIN(A1:D5, 3, G1:H3)",
+      "legacy_expected": "5",
+      "actual": "0.0"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEV(A1:D5, 4, G1:H3)",
+      "legacy_expected": "0.0",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVAR(A1:D5, 4, G1:H3)",
+      "legacy_expected": "0.0",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DGET(A1:D5, \"Total\", G1:H2)",
+      "legacy_expected": "5.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DAVERAGE(A1:D5, \"Qty\", G1:H3)",
+      "legacy_expected": "7.5",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DCOUNTA(A1:D5, \"Total\", G1:H2)",
+      "legacy_expected": "2.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DGET(A1:D5, \"Qty\", G1:H2)",
+      "legacy_expected": "5",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DPRODUCT(A1:D5, \"Total\", G1:H2)",
+      "legacy_expected": "5.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEV(A1:D5, \"Qty\", G1:H3)",
+      "legacy_expected": "3.5355339059327378",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEVP(A1:D5, \"Qty\", G1:H3)",
+      "legacy_expected": "2.5",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVAR(A1:D5, \"Qty\", G1:H3)",
+      "legacy_expected": "12.5",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVARP(A1:D5, \"Qty\", G1:H3)",
+      "legacy_expected": "6.25",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DAVERAGE(A1:D5, 2, G1:H4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DSTDEV(A1:D5, 2, G1:H4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DVAR(A1:D5, 2, G1:H4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#DIV/0!"
+    },
+    {
+      "round": "r130",
+      "formula": "=DGET(A1:D5, 2, G1:H3)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#N/A"
+    },
+    {
+      "round": "r130",
+      "formula": "=DGET(A1:D5, 2, G1:H4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#N/A"
+    },
+    {
+      "round": "r131",
+      "formula": "=ISPMT(0.1, 1, 4, 1000)",
+      "legacy_expected": "100.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=ISPMT(0.1, 2, 4, 1000)",
+      "legacy_expected": "75.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=ISPMT(0.05, 3, 12, 5000)",
+      "legacy_expected": "208.33333333333334",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=DB(1000, 100, 5, 1, 12)",
+      "legacy_expected": "369.0426555198067",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=DB(1000, 100, 5, 2, 12)",
+      "legacy_expected": "232.85017392669604",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=DB(1000, 100, 5, 6, 12)",
+      "legacy_expected": "0.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORLINC(1000, 39448, 39813, 100, 1, 0.5, 0)",
+      "legacy_expected": "500.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORLINC(1000, 39448, 39813, 100, 2, 0.5, 0)",
+      "legacy_expected": "500.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORLINC(1000, 39448, 39813, 100, 0, 0.5, 0)",
+      "legacy_expected": "506.94444444444446",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORDEGRC(1000, 39448, 39813, 100, 1, 0.5, 0)",
+      "legacy_expected": "1250.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORDEGRC(1000, 39448, 39813, 100, 2, 0.5, 0)",
+      "legacy_expected": "1250.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORDEGRC(1000, 39448, 39813, 100, 0, 0.5, 0)",
+      "legacy_expected": "1267.361111111111",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICE(39448, 39813, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "100.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICE(39448, 39813, 0.06, 0.05, 100, 2, 0)",
+      "legacy_expected": "101.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICE(39448, 39813, 0.04, 0.05, 100, 2, 0)",
+      "legacy_expected": "99.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICEMAT(39448.0, 39813.0, 39448.0, 0.05, 0.05, 0)",
+      "legacy_expected": "95.17514871116987",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICEMAT(39448.0, 39813.0, 39448.0, 0.05, 0.06, 0)",
+      "legacy_expected": "94.26551453260016",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICEMAT(39448.0, 39813.0, 39448.0, 0.05, 0.04, 0)",
+      "legacy_expected": "96.10250934329953",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELD(39448, 39813, 0.05, 100, 100, 2, 0)",
+      "legacy_expected": "0.05",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELD(39448, 39813, 0.06, 100, 100, 2, 0)",
+      "legacy_expected": "0.06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELD(39448, 39813, 0.04, 100, 100, 2, 0)",
+      "legacy_expected": "0.04",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELDMAT(39448.0, 39813.0, 39448.0, 0.05, 95.0, 0)",
+      "legacy_expected": "0.10454217736121123",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELDMAT(39448.0, 39813.0, 39448.0, 0.05, 90.0, 0)",
+      "legacy_expected": "0.16514459665144596",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELDMAT(39448.0, 39813.0, 39448.0, 0.05, 105.0, 0)",
+      "legacy_expected": "0.0006523157208088567",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=ISPMT(0.1, 1, 4)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=ISPMT(0.1, 0, 4, 1000)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=DB(1000, 100, 5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=DB(1000, 100, 0, 1, 12)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORLINC(1000, 39448)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORLINC(1000, 39448, 39813, 100, 1, 0, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORDEGRC(1000, 39448)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=AMORDEGRC(1000, 39448, 39813, 100, 1, 0, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICE(39448, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICE(39813, 39448, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICEMAT(39448, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=PRICEMAT(39813, 39448, 39448, 0.05, 0.05, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELD(39448, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELD(39813, 39448, 0.05, 100, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELDMAT(39448, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r131",
+      "formula": "=YIELDMAT(39813, 39448, 39448, 0.05, 95, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(1+2i)",
+      "legacy_expected": "0.22837506559968654-0.1413630216124078i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(1+2i)",
+      "legacy_expected": "0.1511762982655772+0.22697367539372157i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(1+2i)",
+      "legacy_expected": "-0.41314934426694006-0.687527438655479i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(1+2i)",
+      "legacy_expected": "-0.4890562590412937+1.4031192506220405i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(1+2i)",
+      "legacy_expected": "0.0338128260798967+1.0147936161466335i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(3-4i)",
+      "legacy_expected": "0.0051744731840193976-0.03627588962862602i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(3-4i)",
+      "legacy_expected": "-0.03625349691586887-0.005164344607753179i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(3-4i)",
+      "legacy_expected": "-0.06529402785794704-0.07522496030277323i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(3-4i)",
+      "legacy_expected": "-6.5481200409110025+7.61923172032141i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(3-4i)",
+      "legacy_expected": "-0.0001873462046294784-0.999355987381473i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(0-0i)",
+      "legacy_expected": "#DIV/0!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(0-0i)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(0-0i)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(0-0i)",
+      "legacy_expected": "0",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(0-0i)",
+      "legacy_expected": "0",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(5i)",
+      "legacy_expected": "-0.013476505830589089i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(5i)",
+      "legacy_expected": "0.013475282221304556",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(5i)",
+      "legacy_expected": "3.5253200858160887",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(5i)",
+      "legacy_expected": "-0.9589242746631385i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(5i)",
+      "legacy_expected": "0.9999092042625951i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(2+3i)",
+      "legacy_expected": "0.09047320975320743+0.041200986288574125i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(2+3i)",
+      "legacy_expected": "-0.041674964411144266+0.0906111371962376i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(2+3i)",
+      "legacy_expected": "-0.2635129751583893-0.03621163655876852i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(2+3i)",
+      "legacy_expected": "-3.59056458998578+0.5309210862485197i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(2+3i)",
+      "legacy_expected": "-0.003764025641504249+1.00323862735361i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(0+0i)",
+      "legacy_expected": "#DIV/0!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(0+0i)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(0+0i)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(0+0i)",
+      "legacy_expected": "0",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(0+0i)",
+      "legacy_expected": "0",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(1+0i)",
+      "legacy_expected": "1.1883951057781212",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(1+0i)",
+      "legacy_expected": "1.8508157176809255",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(1+0i)",
+      "legacy_expected": "0.6480542736638855",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(1+0i)",
+      "legacy_expected": "1.1752011936438014",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(1+0i)",
+      "legacy_expected": "1.5574077246549023",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(0+1i)",
+      "legacy_expected": "-0.8509181282393216i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(0+1i)",
+      "legacy_expected": "0.6480542736638855",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(0+1i)",
+      "legacy_expected": "1.8508157176809255",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(0+1i)",
+      "legacy_expected": "0.8414709848078965i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(0+1i)",
+      "legacy_expected": "0.7615941559557649i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(-1+0i)",
+      "legacy_expected": "-1.1883951057781212",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(-1+0i)",
+      "legacy_expected": "1.8508157176809255",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(-1+0i)",
+      "legacy_expected": "0.6480542736638855",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(-1+0i)",
+      "legacy_expected": "-1.1752011936438014",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(-1+0i)",
+      "legacy_expected": "-1.5574077246549023",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(10+0i)",
+      "legacy_expected": "-1.8381639608896658",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(10+0i)",
+      "legacy_expected": "-1.1917935066878957",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(10+0i)",
+      "legacy_expected": "9.079985933781724e-05",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(10+0i)",
+      "legacy_expected": "11013.232874703393",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(10+0i)",
+      "legacy_expected": "0.6483608274590866",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMCSC(notcomplex)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(1+2i,3-4i)",
+      "legacy_expected": "#VALUE!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSEC(abc)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSECH(notcomplex)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(1+2i,3-4i)",
+      "legacy_expected": "#VALUE!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMSINH(abc)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r132",
+      "formula": "=IMTAN(notcomplex)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(1+2i)",
+      "legacy_expected": "-0.64214812471552+1.0686074213827783i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(1+2i)",
+      "legacy_expected": "0.0327977555337526-0.984329226458191i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(1+2i)",
+      "legacy_expected": "0.8213297974938517+0.17138361290918508i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(3-4i)",
+      "legacy_expected": "-6.580663040551157+7.581552742746545i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(3-4i)",
+      "legacy_expected": "-0.0001875877379836592+1.0006443924715591i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(3-4i)",
+      "legacy_expected": "0.9992669278059017+0.004901182394304474i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(0+0i)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(0+0i)",
+      "legacy_expected": "#DIV/0!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(0+0i)",
+      "legacy_expected": "#DIV/0!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(5i)",
+      "legacy_expected": "0.28366218546322625",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(5i)",
+      "legacy_expected": "-1.0000908039820193i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(5i)",
+      "legacy_expected": "0.2958129155327455i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(2+3i)",
+      "legacy_expected": "-3.7245455049153224+0.5118225699873846i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(2+3i)",
+      "legacy_expected": "-0.003739710376336956-0.9967577965693581i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(2+3i)",
+      "legacy_expected": "1.0357466377649955+0.010604783470337106i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(0+1i)",
+      "legacy_expected": "0.5403023058681398",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(0+1i)",
+      "legacy_expected": "-1.3130352854993315i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(0+1i)",
+      "legacy_expected": "-0.6420926159343306i",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(-1+0i)",
+      "legacy_expected": "1.5430806348152437",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(-1+0i)",
+      "legacy_expected": "-0.6420926159343306",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(-1+0i)",
+      "legacy_expected": "-1.3130352854993315",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(10+0i)",
+      "legacy_expected": "11013.232920103324",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(10+0i)",
+      "legacy_expected": "1.5423510453569202",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(10+0i)",
+      "legacy_expected": "1.0000000041223074",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOSH(notcomplex)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOT(notcomplex)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(1+2i,3-4i)",
+      "legacy_expected": "#VALUE!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r133",
+      "formula": "=IMCOTH(abc)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 1, 1, 2)",
+      "legacy_expected": "400.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 1, 2, 2)",
+      "legacy_expected": "640.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 2, 2, 2)",
+      "legacy_expected": "240.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 1, 5, 2)",
+      "legacy_expected": "900.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 1, 1)",
+      "legacy_expected": "400.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 0, 1, 1, 2)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=VDB(1000, 100, 5, 6, 6, 2)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFPRICE(39500, 39813, 39448, 39600, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "100.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFPRICE(39500, 39813, 39448, 39600, 0.06, 0.05, 100, 2, 0)",
+      "legacy_expected": "101.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFPRICE(39500, 39813, 39448, 39600, 0.04, 0.05, 100, 2, 0)",
+      "legacy_expected": "99.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFYIELD(39500, 39813, 39448, 39600, 0.05, 100, 100, 2, 0)",
+      "legacy_expected": "0.05",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFYIELD(39500, 39813, 39448, 39600, 0.06, 100, 100, 2, 0)",
+      "legacy_expected": "0.06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFYIELD(39500, 39813, 39448, 39600, 0.04, 100, 100, 2, 0)",
+      "legacy_expected": "0.04",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLPRICE(39500, 39813, 39700, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "100.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLPRICE(39500, 39813, 39700, 0.06, 0.05, 100, 2, 0)",
+      "legacy_expected": "101.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLPRICE(39500, 39813, 39700, 0.04, 0.05, 100, 2, 0)",
+      "legacy_expected": "99.0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLYIELD(39500, 39813, 39700, 0.05, 100, 100, 2, 0)",
+      "legacy_expected": "0.05",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLYIELD(39500, 39813, 39700, 0.06, 100, 100, 2, 0)",
+      "legacy_expected": "0.06",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLYIELD(39500, 39813, 39700, 0.04, 100, 100, 2, 0)",
+      "legacy_expected": "0.04",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFPRICE(39500, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFPRICE(39813, 39500, 39448, 39600, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFYIELD(39500, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDFYIELD(39813, 39500, 39448, 39600, 0.05, 95, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLPRICE(39500, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLPRICE(39813, 39500, 39700, 0.05, 0.05, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLYIELD(39500, 39813)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r133",
+      "formula": "=ODDLYIELD(39813, 39500, 39700, 0.05, 95, 100, 2, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.SEASONALITY(A1:A12, B1:B12)",
+      "legacy_expected": "4",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.SEASONALITY(A1:A4, B1:B4)",
+      "legacy_expected": "1",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.SEASONALITY(A1:A12, B1:B12, 1)",
+      "legacy_expected": "4",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS(13, A1:A12, B1:B12)",
+      "legacy_expected": "12.304638542843296",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS(14, A1:A12, B1:B12)",
+      "legacy_expected": "17.43860970830992",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS(13, A1:A12, B1:B12, 4)",
+      "legacy_expected": "12.304638542843296",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS(13, A1:A3, B1:B3)",
+      "legacy_expected": "23.333333333333336",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.CONFINT(13, A1:A12, B1:B12)",
+      "legacy_expected": "10.457451436943337",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.CONFINT(13, A1:A12, B1:B12, 0.90)",
+      "legacy_expected": "8.776169882470995",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.CONFINT(12, A1:A12, B1:B12)",
+      "legacy_expected": "0.0",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 1)",
+      "legacy_expected": "0.3",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 2)",
+      "legacy_expected": "0.1",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 3)",
+      "legacy_expected": "0.1",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 4)",
+      "legacy_expected": "1.03125",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 5)",
+      "legacy_expected": "26.278067502075437",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 6)",
+      "legacy_expected": "24.182604574589732",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.CONFINT(13, A1:A12, B1:B12, 1.5)",
+      "legacy_expected": "#NUM!",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.CONFINT(13, A1:A12, B1:B12, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.STAT(A1:A12, B1:B12, 4, 1, 1, 7)",
+      "legacy_expected": "#NUM!",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS.SEASONALITY(A1:A12, B1:B12, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r134",
+      "formula": "=FORECAST.ETS(13, A1:A12, B1:B12, 0)",
+      "legacy_expected": "#NUM!",
+      "actual": "#VALUE!"
+    },
+    {
+      "round": "r135",
+      "formula": "=CONCATENATE()",
+      "legacy_expected": "#VALUE!",
+      "actual": ""
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b,c\", \",\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"one|two|three\", \"|\")",
+      "legacy_expected": "one",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b\", \",\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"single\", \",\")",
+      "legacy_expected": "single",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,,b\", \",\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b;c,d\", \",\", \";\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"x,y\", \",\", \";\")",
+      "legacy_expected": "x",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,,b\", \",\", , TRUE)",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,,b\", \",\", , FALSE)",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"A,B,C\", \",\", , FALSE, 0)",
+      "legacy_expected": "A",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b,c\", \",\", , FALSE, 1)",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b;c\", \",\", \";\", , , \"-\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a;b,c\", \",\", \";\", , , \"-\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(#VALUE!, ',')",
+      "legacy_expected": "#VALUE!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b\", \"\")",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,b\")",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"\" , \",\")",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a<>b<>c\", \"<>\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r136",
+      "formula": "=TEXTSPLIT(\"a,,b\", \",,\")",
+      "legacy_expected": "a",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com\")",
+      "legacy_expected": "https://example.com",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com\", \"Example\")",
+      "legacy_expected": "Example",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com\", \"\")",
+      "legacy_expected": "",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com/page?q=1\", \"Page 1\")",
+      "legacy_expected": "Page 1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://a.com\", \"Link A\")",
+      "legacy_expected": "Link A",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://b.com\", \"Link B\")",
+      "legacy_expected": "Link B",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://c.com\", \"Click here\")",
+      "legacy_expected": "Click here",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(#VALUE!, '')",
+      "legacy_expected": "#VALUE!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com\", #VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(#REF!, 'Click')",
+      "legacy_expected": "#REF!",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"a\", \"b\", \"c\")",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"\")",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com/path with spaces\", \"Link\")",
+      "legacy_expected": "Link",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.com?x=1&y=2\", \"Query\")",
+      "legacy_expected": "Query",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"file:///C:/docs/report.pdf\", \"Report\")",
+      "legacy_expected": "Report",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"mailto:someone@example.com\", \"Email\")",
+      "legacy_expected": "Email",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r137",
+      "formula": "=HYPERLINK(\"https://example.org\", \"Org\")",
+      "legacy_expected": "Org",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"0+1i\")",
+      "legacy_expected": "-1.1883951057781212i",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"1+0i\")",
+      "legacy_expected": "0.8509181282393217",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"1+1i\")",
+      "legacy_expected": "0.3039310016284264-0.6215180171704283i",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"2+3i\")",
+      "legacy_expected": "-0.2725486614629402-0.04030057885689152i",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"0+0j\")",
+      "legacy_expected": "#DIV/0!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(\"1\")",
+      "legacy_expected": "0.8509181282393217",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"1+0i\")",
+      "legacy_expected": "0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"2+0i\")",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"4+0i\")",
+      "legacy_expected": "2",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"1+1i\")",
+      "legacy_expected": "0.5000000000000001+1.1330900354567985i",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"0+0i\")",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(\"1+0j\")",
+      "legacy_expected": "0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(\"1+0i\")",
+      "legacy_expected": "0",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(\"10+0i\")",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(\"100+0i\")",
+      "legacy_expected": "2",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(\"1+1i\")",
+      "legacy_expected": "0.1505149978319906+0.3410940884604603i",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(\"0+0i\")",
+      "legacy_expected": "#NUM!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMCSCH(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG2(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r138",
+      "formula": "=IMLOG10(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A1)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(Z100)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(XFD1048576)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A1:B2)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A1:A10)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(C5:F20)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(1:1)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A:A)",
+      "legacy_expected": "1",
+      "actual": "E:IllegalArgumentException"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS({1,2,3})",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS({1;2;3})",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS({1,2;3,4})",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(#REF!)",
+      "legacy_expected": "#REF!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS()",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A1, B1)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(42)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(\"text\")",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(TRUE)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r139",
+      "formula": "=AREAS(A1+B1)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(1, 2, 2, 3)",
+      "legacy_expected": "2",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(1, 1, 2, 2, 3)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(5, 5, 5, 3, 3, 1)",
+      "legacy_expected": "5",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(1)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(1, 2, 3)",
+      "legacy_expected": "#N/A",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT()",
+      "legacy_expected": "#N/A",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(1, 1, 2)",
+      "legacy_expected": "1",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT(#VALUE!)",
+      "legacy_expected": "#VALUE!",
+      "actual": "#NAME?"
+    },
+    {
+      "round": "r140",
+      "formula": "=MODE.MULT()",
+      "legacy_expected": "#N/A",
+      "actual": "#NAME?"
+    }
+  ],
+  "source_sha256": "530faf5fa39a5353e2b806bb3ec4ff8a28e16d01807f575efd81da33eee1ffe1"
+}

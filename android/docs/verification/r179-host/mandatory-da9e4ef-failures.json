@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/jyvplay/OSB/blob/da9e4efec699dbb66a8337f23bb9ddd208a51ede/.github",
+    "start_line": 913,
+    "start_column": null,
+    "end_line": 913,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/jyvplay/OSB/blob/da9e4efec699dbb66a8337f23bb9ddd208a51ede/.github",
+    "start_line": 850,
+    "start_column": null,
+    "end_line": 850,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "unit-tests failed. Full output is in unit-tests.log.\n> Task :format:ooxml:test FAILED\n\nR123StatTest > skewPPopulationSkewness FAILED\n    java.lang.AssertionError at R123StatTest.kt:47\nR123StatTest > skewPPopulationSkewness FAILED\n    java.lang.AssertionError at R123StatTest.kt:47\n\nR123StatTest > numericalRefusals FAILED\nR123StatTest > numericalRefusals FAILED\n    org.junit.ComparisonFailure at R123StatTest.kt:150\n\nR123StatTest > domainRefusals FAILED\nR123StatTest > domainRefusals FAILED\n    org.junit.ComparisonFailure at R123StatTest.kt:137\n\nR123StatTest > fTestTwoSampleVariance FAILED\nR123StatTest > fTestTwoSampleVariance FAILED\n    java.lang.AssertionError at R123StatTest.kt:47\n\nR123StatTest > theSheetEvaluatorReachesThemToo FAILED\nR123StatTest > theSheetEvaluatorReachesThemToo FAILED\n    java.lang.ClassCastException at R123StatTest.kt:173\n\nR123StatTest > everyRegisteredNameIsReachableFromAFormula FAILED\nR123StatTest > everyRegisteredNameIsReachableFromAFormula FAILED\n    java.lang.AssertionError at R123StatTest.kt:81\n\nR123StatTest > t\nBuild tail (not a root-cause diagnosis):\n7\n\nR140PrecisionRoundingTest > modeMultNoMode FAILED\n    org.junit.ComparisonFailure at R140PrecisionRoundingTest.kt:111\n\nR140PrecisionRoundingTest > errorPropagation FAILED\n    org.junit.ComparisonFailure at R140PrecisionRoundingTest.kt:119\n\nR140PrecisionRoundingTest > corpusAgreesWithTheDocumentedDefinitions FAILED\n    org.junit.ComparisonFailure at R140PrecisionRoundingTest.kt:48\n\n318 tests completed, 185 failed\n\n> Task :feature:beam:compileDebugUnitTestJavaWithJavac NO-SOURCE\n> Task :feature:beam:processDebugUnitTestJavaRes\n> Task :feature:beam:testDebugUnitTest\n> Task :testing:compileTestJava NO-SOURCE\n> Task :testing:processTestResources NO-SOURCE\n> Task :testing:testClasses UP-TO-DATE\n> Task :testing:test\ngradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796114522840.json\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':format:ooxml:test'.\n> There were failing tests. See the report at: file:///home/runner/work/OSB/OSB/android/format/ooxml/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n\nBUILD FAILED in 35s\n125 actionable tasks: 45 executed, 80 up-to-date",
+    "raw_details": ""
+  }
+]

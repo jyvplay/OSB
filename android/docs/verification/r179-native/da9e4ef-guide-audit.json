@@ -1,0 +1,66 @@
+{
+  "run": 46608631768,
+  "candidate": "da9e4efec699dbb66a8337f23bb9ddd208a51ede",
+  "whole_conclusion": "success",
+  "images": {
+    "r179-sheet-guide.png": {
+      "path": "docs/verification/r179-native/r179-sheet-guide.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "f5836884e6a5f87e0dc8b29cb19399fed15ba2c8aa09b346266535186ffc14dc"
+    }
+  },
+  "actual_target_observations": {
+    "r179-sheet-guide.json": {
+      "schema": 1,
+      "origin": "android-instrumentation",
+      "api": 34,
+      "density": 2.625,
+      "font_scale": 1,
+      "required_targets": [
+        {
+          "tag": "sheet-function-search",
+          "width_dp": 272,
+          "height_dp": 64,
+          "visible_width_dp": 272,
+          "visible_height_dp": 64
+        },
+        {
+          "tag": "sheet-function-close",
+          "width_dp": 97.5238,
+          "height_dp": 47.99997,
+          "visible_width_dp": 97.52381,
+          "visible_height_dp": 48
+        }
+      ],
+      "native_image_width": 1080,
+      "native_image_height": 2400,
+      "preview_width": 360,
+      "preview_height": 800,
+      "preview_filter": "bilinear downsample; whole-display original retained",
+      "capture_api": "UiDevice.takeScreenshot whole display, disposable AVD only; includes the separate dialog window"
+    }
+  },
+  "capture_index": [
+    {
+      "name": "r179-sheet-guide.png",
+      "bytes": 48901,
+      "chunks": 18,
+      "artifact_only": false
+    }
+  ],
+  "incomplete_not_displayed": {},
+  "scope": "Actual finite native frames only. A screenshot from a failed workflow is not a workflow pass.",
+  "transport_complete": true,
+  "visual_review": {
+    "reviewed": true,
+    "scope": "One real da9e4ef API34 guide screenshot, retrieved and opened, 360x800 preview; not all-page acceptance.",
+    "observations": [
+      "Supported local formulas title and 19-function admission/not-Excel-parity disclosure readable.",
+      "density search exposes PHI syntax, density-not-cumulative-probability explanation and =PHI(0) example.",
+      "Stage PHI example and Close guide both visible above the keyboard.",
+      "IME remains visible at capture despite Done action; this frame does not prove immediate keyboard dismissal."
+    ],
+    "limits": "Single API34/font_scale=1 configuration. No comparison screenshot, 200%-font, all orientations, all functions or assistive-technology visual certification."
+  }
+}
