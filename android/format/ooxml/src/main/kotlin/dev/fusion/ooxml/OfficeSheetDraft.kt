@@ -122,7 +122,37 @@ object OfficeSheetDraft {
     private val IDENTIFIER = Regex("[A-Za-z_][A-Za-z0-9_.]*")
     // CONCAT and '&' remain withheld because chained formulas can otherwise amplify text
     // exponentially without a derived-value budget. ROUND uses a bounded decimal scale.
-    private val FUNCTIONS = setOf("SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "IF", "IFERROR", "AND", "OR", "NOT", "ABS", "ROUND", "MOD", "INT", "LEN")
+    data class FunctionHelp(val name: String, val syntax: String, val explanation: String, val example: String)
+    // This catalog IS the admission source; the UI must not advertise a larger, dead kernel set.
+    private val FUNCTION_HELP = listOf(
+        FunctionHelp("SUM", "SUM(value, …)", "Sum numbers, including cells/ranges. Text cells are ignored.", "=SUM(1,2,3)"),
+        FunctionHelp("AVERAGE", "AVERAGE(value, …)", "Arithmetic mean of numeric values; no numbers gives a division error.", "=AVERAGE(2,4,6)"),
+        FunctionHelp("MIN", "MIN(value, …)", "Smallest numeric value.", "=MIN(3,1,2)"),
+        FunctionHelp("MAX", "MAX(value, …)", "Largest numeric value.", "=MAX(3,1,2)"),
+        FunctionHelp("COUNT", "COUNT(value, …)", "Count numeric values.", "=COUNT(1,2,3)"),
+        FunctionHelp("COUNTA", "COUNTA(value, …)", "Count nonempty values.", "=COUNTA(1,TRUE)"),
+        FunctionHelp("IF", "IF(condition, yes, no)", "Choose one branch; the unchosen branch is not evaluated.", "=IF(1>0,10,20)"),
+        FunctionHelp("IFERROR", "IFERROR(value, fallback)", "Return fallback for a formula error.", "=IFERROR(1/0,7)"),
+        FunctionHelp("AND", "AND(value, …)", "True when all conditions are true.", "=AND(TRUE,1<2)"),
+        FunctionHelp("OR", "OR(value, …)", "True when at least one condition is true.", "=OR(FALSE,1<2)"),
+        FunctionHelp("NOT", "NOT(value)", "Invert a Boolean condition.", "=NOT(FALSE)"),
+        FunctionHelp("ABS", "ABS(number)", "Absolute value.", "=ABS(-3)"),
+        FunctionHelp("ROUND", "ROUND(number, digits)", "Bounded decimal rounding; binary64 calculation is approximate.", "=ROUND(1.005,2)"),
+        FunctionHelp("MOD", "MOD(number, divisor)", "Remainder with the divisor's sign; zero divisor is an error.", "=MOD(7,3)"),
+        FunctionHelp("INT", "INT(number)", "Round down toward negative infinity.", "=INT(-1.2)"),
+        FunctionHelp("LEN", "LEN(text)", "UTF-16 code-unit count, not grapheme count.", "=LEN(123)"),
+        FunctionHelp("PHI", "PHI(number)", "Standard normal probability DENSITY, not cumulative probability. Very small values may underflow to zero.", "=PHI(0)"),
+        FunctionHelp("DELTA", "DELTA(number, [other=0])", "One for exactly equal numbers, zero otherwise. Not an approximate comparison.", "=DELTA(0)"),
+        FunctionHelp("GESTEP", "GESTEP(number, [step=0])", "One if number is at least step, zero otherwise; equality includes the boundary.", "=GESTEP(-1,0)"),
+    )
+    private val FUNCTIONS = FUNCTION_HELP.map { it.name }.toSet()
+    fun functionHelp(query: String = ""): List<FunctionHelp> {
+        require(query.length <= 128) { "Function search is limited to 128 characters" }
+        return FUNCTION_HELP.filter { it.name.contains(query, ignoreCase = true) || it.explanation.contains(query, ignoreCase = true) }
+    }
+    /** Stages a known example only; no calculation, publication or recovery write occurs here. */
+    fun exampleFor(name: String): String = FUNCTION_HELP.single { it.name == name }.example
+
 
     /**
      * Admission is narrower than FormulaEval: no external/3-D links, named expressions,

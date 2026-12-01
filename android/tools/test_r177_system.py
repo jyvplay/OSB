@@ -79,6 +79,7 @@ class R177Execution(unittest.TestCase):
             'format/native/src/main/kotlin/dev/fusion/native/FixedWidthParser.kt',
             'format/archive/src/main/kotlin/dev/fusion/archive/ArchiveIntegrityVerifier.kt',
             'feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupArchive.kt',
+            'feature/backup/src/main/kotlin/dev/fusion/backup/BackupComparison.kt',
             'feature/backup/src/main/kotlin/dev/fusion/backup/NotesBackupService.kt',
             'testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt']]
         proc = subprocess.run([cls.env['KOTLINC'], '-jvm-target', '17', '-Werror', '-d', str(cls.work / 'classes'),

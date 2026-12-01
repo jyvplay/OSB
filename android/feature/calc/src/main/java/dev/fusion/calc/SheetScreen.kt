@@ -85,6 +85,7 @@ private fun SheetScreenContent(
     onExportCsv: ((OfficeSheetDraft.Draft) -> Unit)?,
     onExport: (OfficeSheetDraft.Draft) -> Unit,
 ) {
+    val guideKeyboard = LocalSoftwareKeyboardController.current
     val state by model.state.collectAsStateWithLifecycle()
     val draft = state.data.draft
     val ready = !state.loading && !state.busy && !state.recoveryBlocked && state.textGridPreview == null && state.rangePreview == null && state.copyPreview == null
@@ -99,6 +100,8 @@ private fun SheetScreenContent(
     var confirmCsvRevision by rememberSaveable { mutableStateOf<Long?>(null) }
     var uiMessage by rememberSaveable { mutableStateOf("") }
     // Pasted raw text is deliberately not saveable or persisted outside the applied draft.
+    var showFunctionGuide by remember { mutableStateOf(false) }
+    var functionSearch by remember { mutableStateOf("") }
     var showTextGridInput by remember { mutableStateOf(false) }
     var textGridInput by remember { mutableStateOf("") }
     var interpretDecimals by remember { mutableStateOf(false) }
@@ -198,6 +201,8 @@ private fun SheetScreenContent(
             modifier = Modifier.fillMaxWidth().testTag("sheet-input"), enabled = ready,
             label = { Text("Input for $selected") }, minLines = 1, maxLines = 4)
         Text("Text stays text, even if it starts with =. Number uses a decimal point; Boolean is TRUE/FALSE. Formula starts with =; unsupported names/functions and cycles are refused. Apply before selecting a different cell or exporting. Unapplied input survives hiding this window, but not process death.", style = MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick = { showFunctionGuide = true }, enabled = ready,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-function-guide")) { Text("Supported functions and examples…") }
         if (unapplied) Text("Unapplied cell input", color = MaterialTheme.colorScheme.primary)
         if (state.loading || state.busy) CircularProgressIndicator()
         Text(state.status, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -235,6 +240,32 @@ private fun SheetScreenContent(
             }
         }
     }
+    if (showFunctionGuide) AlertDialog(
+        onDismissRequest = { showFunctionGuide = false; functionSearch = "" },
+        title = { Text("Supported local formulas") },
+        text = {
+            Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("${OfficeSheetDraft.functionHelp().size} admitted functions in this editor. This is NOT the larger experimental FormulaEval catalog or Excel parity. Examples only stage unapplied input; review and Apply cell separately. Existing unapplied input is never replaced.")
+                OutlinedTextField(functionSearch, { if (it.length <= 128) functionSearch = it }, singleLine = true,
+                    label = { Text("Find a function") }, modifier = Modifier.fillMaxWidth().testTag("sheet-function-search"),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { guideKeyboard?.hide() }))
+                val found = OfficeSheetDraft.functionHelp(functionSearch)
+                if (found.isEmpty()) Text("No admitted function matches.", Modifier.testTag("sheet-function-empty"))
+                found.forEach { help ->
+                    Text(help.syntax, style = MaterialTheme.typography.titleSmall)
+                    Text(help.explanation)
+                    Text(help.example)
+                    OutlinedButton(onClick = {
+                        model.stageFunctionExample(help.name)
+                        showFunctionGuide = false; functionSearch = ""; guideKeyboard?.hide()
+                    }, enabled = ready && !unapplied, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-function-${help.name}")) { Text("Stage ${help.name} example") }
+                }
+                if (unapplied) Text("Apply, clear or discard your pending input before staging an example.")
+            }
+        },
+        confirmButton = { TextButton(onClick = { showFunctionGuide = false; functionSearch = "" }) { Text("Close guide") } }
+    )
     if (showTextGridInput && state.textGridPreview == null) AlertDialog(
         onDismissRequest = { if (!state.busy) { showTextGridInput = false; textGridInput = "" } },
         title = { Text("Paste text grid at $selected") },

@@ -99,6 +99,14 @@ class SheetViewModel(application: Application) : AndroidViewModel(application) {
         mutable.value = state.value.copy(selected = ref, inputKind = cell?.kind ?: OfficeSheetDraft.Kind.TEXT, input = cell?.input ?: "")
     }
 
+    /** The guide stages input, never applies it or silently discards another pending edit. */
+    fun stageFunctionExample(name: String) {
+        if (!ready() || state.value.unapplied) return
+        val example = OfficeSheetDraft.exampleFor(name)
+        mutable.value = state.value.copy(inputKind = OfficeSheetDraft.Kind.FORMULA, input = example,
+            status = "Example staged for ${state.value.selected}; review it and choose Apply cell. Saved cells are unchanged.")
+    }
+
     fun apply(ref: String, kind: OfficeSheetDraft.Kind, input: String) {
         if (ref != state.value.selected || kind != state.value.inputKind || input != state.value.input) return
         transition("Applied $ref") { before -> OfficeSheetDraft.replace(before, ref, OfficeSheetDraft.Cell(kind, input)) }

@@ -31,6 +31,8 @@ fun BackupScreen(
     lastExportEpochMs: Long? = null,
     inspection: BackupInspection? = null,
     onForgetInspection: () -> Unit = {},
+    comparison: BackupComparison? = null,
+    onCompareSaved: (() -> Unit)? = null,
 ) {
     var password by remember { mutableStateOf("") }
     var confirmRestore by remember { mutableStateOf(false) }
@@ -78,7 +80,13 @@ fun BackupScreen(
         }
         if (busy) CircularProgressIndicator(Modifier.testTag("backup-busy"))
         Text(status, Modifier.testTag("backup-status").semantics { liveRegion = LiveRegionMode.Polite })
-        if (inspection != null) BackupInspectionPanel(inspection, onForgetInspection)
+        if (inspection != null) {
+            BackupInspectionPanel(inspection, onForgetInspection)
+            if (onCompareSaved != null) OutlinedButton(onClick = onCompareSaved, enabled = !busy,
+                modifier = Modifier.fillMaxWidth().testTag("backup-compare")) { Text("Compare with saved Notes (read only)") }
+            Text("Compare explicitly reads your current saved Notes as one locked snapshot; excludes unsaved drafts, trash and recovery. It compares exact whole note text, not preview prefixes. No notes are changed. A report is only a point-in-time observation, not a restore plan or backup-health certificate.")
+            if (comparison != null && comparison.archiveSha256 == inspection.verification.sha256) BackupComparisonPanel(comparison)
+        }
         Text("Verification decrypts and validates every note without changing saved notes. It proves neither future device compatibility nor provider durability. Restore authenticates and validates all input before publishing; existing names use _restored_N copies. Publication is atomic per note, NOT per archive. An I/O error or process death may leave some copies; inspect before retrying.")
         Text("Restore-drill health: ${drillHealth.grade}. No full target-device restore drill is recorded. ${migrationChecklist.count { it.completed }}/${migrationChecklist.size} migration observations in this session; not a completion certificate.", style = MaterialTheme.typography.labelSmall)
         Text("After verification, explicitly open the authenticated inventory and bounded plain-text previews. These are selected-archive contents, NOT your current saved Notes. No Markdown rendering, links, imports or clipboard actions. Contents are dropped on Forget, leaving the panel, backgrounding or recreation; managed-memory erasure is not guaranteed.")
@@ -109,6 +117,7 @@ private fun BackupInspectionPanel(inspection: BackupInspection, onForget: () -> 
         val entries = remember(inspection, query) { inspection.entries(query) }
         val pages = maxOf(1, (entries.size + 11) / 12)
         AlertDialog(
+            properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
             onDismissRequest = { reviewing = false; selected = null },
             title = { Text("Authenticated archive inventory") },
             text = {
@@ -142,6 +151,7 @@ private fun BackupInspectionPanel(inspection: BackupInspection, onForget: () -> 
         val entry = remember(inspection, name) { inspection.entries().single { it.name == name } }
         val preview = remember(inspection, name) { inspection.preview(name) }
         AlertDialog(
+            properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
             onDismissRequest = { selected = null },
             title = { Text("$name.md — read only") },
             text = {
@@ -155,4 +165,64 @@ private fun BackupInspectionPanel(inspection: BackupInspection, onForget: () -> 
             confirmButton = { TextButton(onClick = { selected = null }) { Text("Back to inventory") } }
         )
     }
+}
+
+@Composable
+private fun BackupComparisonPanel(report: BackupComparison) {
+    var open by remember(report) { mutableStateOf(false) }
+    var query by remember(report) { mutableStateOf("") }
+    var filter by remember(report) { mutableStateOf<BackupComparison.Status?>(null) }
+    var page by remember(report) { mutableIntStateOf(0) }
+    Text("Captured comparison: ${report.identical} identical, ${report.different} different, ${report.archiveOnly} archive-only, ${report.deviceOnly} device-only.",
+        Modifier.testTag("backup-comparison-summary"))
+    OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().testTag("backup-comparison-open")) { Text("Review comparison…") }
+    if (open) {
+        val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        val entries = remember(report, query, filter) { report.entries(query, filter) }
+        val pages = maxOf(1, (entries.size + 7) / 8)
+        AlertDialog(
+            properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
+            onDismissRequest = { open = false },
+            title = { Text("Archive vs saved Notes snapshot") },
+            text = {
+                Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Read only. Later edits are NOT reflected; compare again for a new snapshot. Archive-only means absent from saved Notes, NOT deleted or safe to restore. Device-only means absent from this archive, NOT unbacked everywhere.")
+                    Text("Archive SHA-256: ${report.archiveSha256}\nSaved snapshot SHA-256: ${report.savedSnapshotSha256}", style = MaterialTheme.typography.labelSmall)
+                    OutlinedTextField(query, { if (it.length <= 128) { query = it; page = 0 } }, singleLine = true,
+                        label = { Text("Filter compared names") }, modifier = Modifier.fillMaxWidth().testTag("backup-comparison-filter"),
+                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keyboard?.hide() }))
+                    Text("Category: ${filter?.let(::comparisonLabel) ?: "All"}")
+                    OutlinedButton(onClick = {
+                        filter = when (filter) {
+                            null -> BackupComparison.Status.IDENTICAL
+                            BackupComparison.Status.IDENTICAL -> BackupComparison.Status.DIFFERENT
+                            BackupComparison.Status.DIFFERENT -> BackupComparison.Status.ARCHIVE_ONLY
+                            BackupComparison.Status.ARCHIVE_ONLY -> BackupComparison.Status.DEVICE_ONLY
+                            BackupComparison.Status.DEVICE_ONLY -> null
+                        }; page = 0
+                    }, modifier = Modifier.fillMaxWidth().testTag("backup-comparison-category")) { Text("Change category") }
+                    if (entries.isEmpty()) Text("No matching compared names.", Modifier.testTag("backup-comparison-empty"))
+                    entries.drop(page * 8).take(8).forEach { entry ->
+                        Text("${entry.name}.md — ${comparisonLabel(entry.status)}", Modifier.testTag("backup-comparison-${entry.name}"), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                        Text("Archive: ${entry.archive?.let { "${it.utf8Bytes} bytes; SHA-256 ${it.sha256}" } ?: "absent"}\nSaved: ${entry.saved?.let { "${it.utf8Bytes} bytes; SHA-256 ${it.sha256}" } ?: "absent"}", style = MaterialTheme.typography.labelSmall)
+                        HorizontalDivider()
+                    }
+                    Text("${entries.size} matching names; page ${page + 1}/$pages.")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { page-- }, enabled = page > 0, modifier = Modifier.weight(1f)) { Text("Previous") }
+                        OutlinedButton(onClick = { page++ }, enabled = page + 1 < pages, modifier = Modifier.weight(1f)) { Text("Next") }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { open = false }) { Text("Close comparison") } }
+        )
+    }
+}
+
+private fun comparisonLabel(status: BackupComparison.Status): String = when (status) {
+    BackupComparison.Status.IDENTICAL -> "Identical"
+    BackupComparison.Status.DIFFERENT -> "Different"
+    BackupComparison.Status.ARCHIVE_ONLY -> "Archive only"
+    BackupComparison.Status.DEVICE_ONLY -> "Device only"
 }

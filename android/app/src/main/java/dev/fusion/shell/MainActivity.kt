@@ -200,10 +200,33 @@ class MainActivity : ComponentActivity() {
     private var backupStatus by mutableStateOf("No export or restore run yet.")
     // Transient selected-archive plaintext: never ViewModel/SavedState/Bundle or preferences.
     private var backupInspection by mutableStateOf<dev.fusion.backup.BackupInspection?>(null)
+    private var backupComparison by mutableStateOf<dev.fusion.backup.BackupComparison?>(null)
     private var backupInspectionGeneration = 0L
     private fun forgetBackupInspection() {
         backupInspectionGeneration++
         backupInspection = null
+        backupComparison = null
+    }
+    private fun compareBackupWithSavedNotes() {
+        val inspection = backupInspection ?: return
+        if (backupBusy || !PilotPolicy.mayRun("backup-check", acknowledgedExperiments)) return
+        val generation = backupInspectionGeneration
+        backupComparison = null // a refused refresh may never borrow a previous report
+        backupBusy = true
+        backupStatus = "Reading one locked saved-Notes snapshot for read-only comparison…"
+        lifecycleScope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+            try {
+                val result = backupEngine.compare(inspection)
+                if (generation != backupInspectionGeneration || backupInspection !== inspection ||
+                    !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
+                result.fold(onSuccess = {
+                    backupComparison = it
+                    backupStatus = "Read-only comparison captured ${it.total} distinct names. No saved notes changed. It may already be stale; compare again after any edit."
+                }, onFailure = {
+                    backupStatus = "Comparison refused: saved Notes could not be read as one bounded snapshot. No empty report substituted; no saved notes changed."
+                })
+            } finally { backupBusy = false }
+        }
     }
     private var pdfUri by mutableStateOf<Uri?>(null)
     private var imageSummary by mutableStateOf("No image opened.")
@@ -977,6 +1000,8 @@ class MainActivity : ComponentActivity() {
             "backup-check" -> BackupScreen(
                 status = backupStatus,
                 inspection = backupInspection,
+                comparison = backupComparison,
+                onCompareSaved = ::compareBackupWithSavedNotes,
                 onForgetInspection = ::forgetBackupInspection,
                 onExport = { it.fill('\u0000') },
                 onRestore = { it.fill('\u0000') },
@@ -987,6 +1012,8 @@ class MainActivity : ComponentActivity() {
             "backup" -> BackupScreen(
                 status = backupStatus,
                 inspection = backupInspection,
+                comparison = backupComparison,
+                onCompareSaved = ::compareBackupWithSavedNotes,
                 onForgetInspection = ::forgetBackupInspection,
                 onExport = { pw -> launchBackupPicker(pw) { exportBackup.launch("fusion-backup.fsb") } },
                 onRestore = { pw -> launchBackupPicker(pw) { importBackup.launch(arrayOf("*/*")) } },

@@ -104,26 +104,26 @@ class R122PhiTest {
 
     @Test fun deltaEqualitySemantics() {
         // DELTA(a, b) = 1 if a == b else 0.
-        assertEquals(1.0, number("=DELTA(1, 1)"))
-        assertEquals(1.0, number("=DELTA(0, 0)"))
-        assertEquals(1.0, number("=DELTA(-2.5, -2.5)"))
-        assertEquals(0.0, number("=DELTA(1, 2)"))
-        assertEquals(0.0, number("=DELTA(0, 1)"))
-        assertEquals(0.0, number("=DELTA(-1, 1)"))
+        assertEquals(1.0, number("=DELTA(1, 1)"), 0.0)
+        assertEquals(1.0, number("=DELTA(0, 0)"), 0.0)
+        assertEquals(1.0, number("=DELTA(-2.5, -2.5)"), 0.0)
+        assertEquals(0.0, number("=DELTA(1, 2)"), 0.0)
+        assertEquals(0.0, number("=DELTA(0, 1)"), 0.0)
+        assertEquals(0.0, number("=DELTA(-1, 1)"), 0.0)
         // 0 and -0 are equal in IEEE 754.
-        assertEquals(1.0, number("=DELTA(0, -0)"))
+        assertEquals(1.0, number("=DELTA(0, -0)"), 0.0)
     }
 
     @Test fun gestepThresholdSemantics() {
         // GESTEP(x, [step]) = 1 if x >= step else 0; step defaults to 0.
-        assertEquals(1.0, number("=GESTEP(1)"))
-        assertEquals(0.0, number("=GESTEP(-1)"))
-        assertEquals(1.0, number("=GESTEP(0)"))
-        assertEquals(1.0, number("=GESTEP(1, 1)"))
-        assertEquals(0.0, number("=GESTEP(0.999, 1)"))
-        assertEquals(1.0, number("=GESTEP(1, 0)"))
-        assertEquals(0.0, number("=GESTEP(-5, -4)"))
-        assertEquals(1.0, number("=GESTEP(-4, -4)"))
+        assertEquals(1.0, number("=GESTEP(1)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(-1)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(0)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(1, 1)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(0.999, 1)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(1, 0)"), 0.0)
+        assertEquals(0.0, number("=GESTEP(-5, -4)"), 0.0)
+        assertEquals(1.0, number("=GESTEP(-4, -4)"), 0.0)
     }
 
     @Test fun gestepDefaultsStepToZero() {
@@ -137,8 +137,8 @@ class R122PhiTest {
         // Wrong arity -> #VALUE!.
         assertEquals("#VALUE!", shown("=PHI()"))
         assertEquals("#VALUE!", shown("=PHI(1, 2)"))
-        assertEquals(0.0, number("=DELTA(1)"))
-        assertEquals(1.0, number("=DELTA(0)"))
+        assertEquals(0.0, number("=DELTA(1)"), 0.0)
+        assertEquals(1.0, number("=DELTA(0)"), 0.0)
         assertEquals("#VALUE!", shown("=DELTA(1, 2, 3)"))
         assertEquals("#VALUE!", shown("=GESTEP()"))
         assertEquals("#VALUE!", shown("=GESTEP(1, 2, 3)"))
@@ -155,7 +155,7 @@ class R122PhiTest {
         assertEquals("#DIV/0!", shown("=DELTA(1/0,0)"))
         assertEquals("#DIV/0!", shown("=GESTEP(0,1/0)"))
         assertEquals("#NAME?", shown("=PHI(unknown_name)"))
-        assertEquals(0.0, number("=PHI(1e300)"))
+        assertEquals(0.0, number("=PHI(1e300)"), 0.0)
         assertEquals(number("=PHI(-38)"), number("=PHI(38)"))
     }
 
@@ -176,8 +176,8 @@ class R122PhiTest {
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         val b3 = sheet.values["B3"] as FormulaEval.CellValue.Num
         assertTrue(abs(b1.value - 0.24197072451914337) <= TOL)
-        assertEquals(1.0, b2.value)
-        assertEquals(1.0, b3.value)
+        assertEquals(1.0, b2.value, 0.0)
+        assertEquals(1.0, b3.value, 0.0)
     }
 
     companion object {
