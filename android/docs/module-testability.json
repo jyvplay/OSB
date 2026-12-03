@@ -112,7 +112,11 @@
     "tools/test_r178_integrity.py",
     "app/src/androidTest/java/dev/fusion/shell/R179BackupComparisonDeviceTest.kt",
     "app/src/androidTest/java/dev/fusion/shell/R179SheetFunctionGuideDeviceTest.kt",
-    "tools/test_r179_integrity.py"
+    "tools/test_r179_integrity.py",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt",
+    "tools/test_r180_integrity.py",
+    "tools/test_r180_system.py",
+    "tools/run_r180_checks.py"
    ],
    "command": ":app:pixel6Api34ProDebugAndroidTest; python3 tools/run_r27_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r29_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r45_contracts.py; python3 tools/run_r46_contracts.py; python3 tools/run_r47_contracts.py; python3 tools/run_r48_contracts.py; python3 tools/run_r49_contracts.py; python3 tools/run_r50_contracts.py; python3 tools/run_r51_contracts.py; python3 tools/run_r52_contracts.py; python3 tools/run_r53_contracts.py; :app:pixel6Api34ProDebugAndroidTest; python3 tools/run_r59_picker_stability.py; PYTHONPATH=tools python3 -m unittest test_r62_install_managed_sdk; PYTHONPATH=tools python3 -m unittest test_r64_office_case_gate test_r64_integration_contracts; python3 tools/check_r104_studio.py; PYTHONPATH=tools python3 -m unittest tools.test_r104_studio_gate; python3 tools/check_r112_visual_contracts.py; PYTHONPATH=tools python3 -m unittest tools.test_r112_visual_contracts; PYTHONPATH=tools python3 tools/check_r115_office_cases.py; PYTHONPATH=tools python3 -m unittest tools.test_r115_office_cases && python3 tools/run_r176_checks.py && python3 tools/run_r177_checks.py --require-external",
    "limit": "complete H1/session/process integration, BlackTop, signed commerce, API37/16K, AX and device gates",
@@ -219,7 +223,11 @@
     "tools/test_r178_integrity.py": "19a54a6b07f170f6ce864d55c0d7346a08bf74e44466ed8db02008d5eb4c42fa",
     "app/src/androidTest/java/dev/fusion/shell/R179BackupComparisonDeviceTest.kt": "0d5ab2ef855cdd1d02b788562bb0fdcda498ad54e189e89ffbe0be8622f96429",
     "app/src/androidTest/java/dev/fusion/shell/R179SheetFunctionGuideDeviceTest.kt": "5b223c493bd05819d86b98fb5a9122ae530882407519839b465d9a94f9389474",
-    "tools/test_r179_integrity.py": "60a2a98a01d2134d226e7202761c219792ff5a1576603f871aeb274cb213fb3a"
+    "tools/test_r179_integrity.py": "60a2a98a01d2134d226e7202761c219792ff5a1576603f871aeb274cb213fb3a",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
+    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
   {
@@ -3380,7 +3388,11 @@
     "tools/test_r177_system.py",
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt",
     "tools/r177_compile_surface.json",
-    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt"
+    "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt",
+    "tools/test_r180_integrity.py",
+    "tools/test_r180_system.py",
+    "tools/run_r180_checks.py"
    ],
    "command": ":testing:noteDraftContracts; native: :app:pixel6Api34ProDebugAndroidTest (disposable opt-in); python3 tools/run_r28_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r34_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r37_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r40_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r42_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r44_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r45_contracts.py; python3 tools/run_r46_contracts.py; python3 tools/run_r47_contracts.py; python3 tools/run_r48_contracts.py; python3 tools/run_r49_contracts.py; python3 tools/run_r50_contracts.py; python3 tools/run_r51_contracts.py; python3 tools/run_r52_contracts.py; python3 tools/run_r53_contracts.py && python3 tools/run_r146_checks.py && python3 tools/run_r176_checks.py && python3 tools/run_r177_checks.py --require-external",
    "limit": "Whole-app lifecycle/power-cut/backup and full filesystem/IME/AX acceptance; version history, attachments/OCR/import/export and full PR-02 scope",
@@ -3469,7 +3481,11 @@
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "125d17c3fe4c481cd47ac6391edff952ac6cb61a8e2d86d2fca1f80e50d3f730",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70",
-    "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt": "47e3a1671647d723441000467421861d4eac4093b1077290cb7a943a7a6a0765"
+    "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt": "47e3a1671647d723441000467421861d4eac4093b1077290cb7a943a7a6a0765",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
+    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
   {
@@ -3580,7 +3596,11 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt",
     "testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt",
     "tools/test_r179_system.py",
-    "tools/run_r179_checks.py"
+    "tools/run_r179_checks.py",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt",
+    "tools/test_r180_integrity.py",
+    "tools/test_r180_system.py",
+    "tools/run_r180_checks.py"
    ],
    "command": ":testing:calculatorContracts; python3 tools/run_r32_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r34_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r36_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r42_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r43_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r45_contracts.py; python3 tools/run_r47_contracts.py; python3 tools/run_r48_contracts.py; python3 tools/run_r49_contracts.py; python3 tools/run_r50_contracts.py; python3 tools/run_r51_contracts.py; python3 tools/run_r52_contracts.py; python3 tools/run_r53_contracts.py; :app:pixel6Api34ProDebugAndroidTest; python3 tools/run_r58_contracts.py; python3 tools/check_r58_reference.py; python3 tools/run_r59_contracts.py; python3 tools/check_r59_reference.py; python3 tools/run_r60_sheet.py; python3 tools/check_r60_sheet_reference.py; python3 tools/run_r61_sheet.py; python3 tools/run_r61_sheet_baseline.py; python3 tools/check_r61_sheet_reference.py; python3 tools/run_r62_range.py; python3 tools/check_r62_range_reference.py; python3 tools/run_r63_formula_fill.py; python3 tools/check_r63_formula_reference.py; python3 tools/run_r64_sheet_copy.py; python3 tools/check_r64_sheet_copy_reference.py; python3 tools/run_r64_sheet_csv.py; python3 tools/check_r64_csv_reference.py && python3 tools/run_r176_checks.py",
    "limit": "PR-09 complete actual checkpoint/process-death and keyboard/TalkBack/Switch/Voice/200%-reflow acceptance",
@@ -3685,7 +3705,11 @@
     "testing/src/r176/kotlin/dev/fusion/testing/R176BuildSurfaceChecks.kt": "d62347eaa981bc11060751aeee81492bed844f919e2a97ff58237ebead016546",
     "testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt": "bcaa06244a8b2e4b26fca643824b88b5ff05537216e91d6496fb800c0a200944",
     "tools/test_r179_system.py": "df64131ed22d67751c8600dc530f818c47f249c9cc70800b847cf45fbe35b3b7",
-    "tools/run_r179_checks.py": "f7ca87698aa02f2be10d69911106f2b005fd4e2738dd21e565810bccb0a1992e"
+    "tools/run_r179_checks.py": "f7ca87698aa02f2be10d69911106f2b005fd4e2738dd21e565810bccb0a1992e",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
+    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
   {
@@ -6242,7 +6266,11 @@
     "tools/run_r178_bessel.py",
     "testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt",
     "tools/test_r179_system.py",
-    "tools/run_r179_checks.py"
+    "tools/run_r179_checks.py",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt",
+    "tools/test_r180_integrity.py",
+    "tools/test_r180_system.py",
+    "tools/run_r180_checks.py"
    ],
    "command": ":testing:ooxmlGuardContracts; python3 tools/run_r13_contracts.py; python3 tools/run_r13_interop.py (docs/BUILD.md); python3 tools/run_r14_contracts.py; python3 tools/run_r14_interop.py; python3 tools/run_r15_contracts.py; python3 tools/run_r15_interop.py; python3 tools/run_r18_contracts.py; python3 tools/run_r18_interop.py; :app:pixel6Api34ProDebugAndroidTest; python3 tools/run_r22_contracts.py; :testing:r22Contracts; python3 tools/run_r29_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r39_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r40_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r41_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r42_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r43_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r44_contracts.py (host, needs KOTLINC/JAVA_HOME); python3 tools/run_r45_contracts.py; python3 tools/run_r46_contracts.py; python3 tools/run_r47_contracts.py; python3 tools/run_r48_contracts.py; python3 tools/run_r49_contracts.py; python3 tools/run_r50_contracts.py; python3 tools/run_r51_contracts.py; python3 tools/run_r52_contracts.py; python3 tools/run_r53_contracts.py; python3 tools/run_r54_contracts.py; python3 tools/check_r54_reference.py; python3 tools/run_r58_contracts.py; python3 tools/check_r58_reference.py; python3 tools/run_r59_contracts.py; python3 tools/check_r59_reference.py; python3 tools/run_r59_writer.py; python3 tools/check_r59_writer_reference.py; python3 tools/run_r22_contracts.py; python3 tools/run_r60_xlsx_differential.py; python3 tools/run_r60_writer.py; python3 tools/run_r60_writer_baseline.py; python3 tools/check_r60_writer_reference.py; python3 tools/run_r60_sheet.py; python3 tools/check_r60_sheet_reference.py; python3 tools/run_r61_sheet.py; python3 tools/run_r61_sheet_baseline.py; python3 tools/check_r61_sheet_reference.py; python3 tools/run_r62_writer.py; python3 tools/run_r62_writer_baseline.py; python3 tools/check_r62_writer_reference.py; python3 tools/run_r62_range.py; python3 tools/check_r62_range_reference.py; python3 tools/run_r63_formula_fill.py; python3 tools/check_r63_formula_reference.py; python3 tools/run_r63_writer_restart.py; python3 tools/check_r63_writer_reference.py; python3 tools/run_r64_sheet_copy.py; python3 tools/check_r64_formula_caches.py; python3 tools/run_r64_writer_tables.py; python3 tools/check_r64_writer_reference.py; python3 tools/run_r64_sheet_csv.py; python3 tools/check_r64_csv_reference.py ; :testing:r73FormulaContracts; python3 tools/run_r74_writer_links.py; python3 tools/run_r75_writer_images.py; python3 tools/run_r75_sheet_fractions.py ; python3 tools/run_r76_sheet_formats.py ; PYTHONPATH=\"$HOME/.cache/fusion-r76-readers\" python3 tools/run_r76_writer_layout.py ; PYTHONPATH=tools python3 -m unittest tools.test_r76_sheet_formats tools.test_r76_writer_layout ; python3 tools/run_r77_sheet_conditions.py ; PYTHONPATH=tools python3 -m unittest tools.test_r77_sheet_conditions ; PYTHONPATH=tools python3 tools/run_r81_writer_tables.py ; python3 tools/run_r81_sheet_rows.py ; PYTHONPATH=tools python3 -m unittest tools.test_r81_writer_tables tools.test_r81_sheet_rows ; PYTHONPATH=tools python3 tools/run_r82_writer_align.py ; python3 tools/run_r82_sheet_align.py ; PYTHONPATH=tools python3 -m unittest tools.test_r82_writer_align tools.test_r82_sheet_align; PYTHONPATH=tools python3 tools/run_r83_writer_spacing.py ; python3 tools/run_r83_sheet_hidden.py ; PYTHONPATH=tools python3 -m unittest tools.test_r83_writer_spacing tools.test_r83_sheet_hidden; PYTHONPATH=tools python3 tools/run_r84_writer_indent.py ; python3 tools/run_r84_sheet_visibility.py ; PYTHONPATH=tools python3 -m unittest tools.test_r84_writer_indent tools.test_r84_sheet_visibility; python3 tools/run_r93_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r93_autofilter; python3 tools/run_r94_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r94_sheet_structure tools.test_r94_sheet_print; python3 tools/run_r95_checks.py (host, needs KOTLINC/JAVA_HOME); :testing:r95TailContracts; python3 -m unittest test_r95_sheet_header_footer test_r95_sheet_breaks; python3 tools/run_r100_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r100_conditional; python3 tools/run_r101_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r101_kinds; python3 tools/run_r102_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r102_dxf; python3 tools/run_r103_checks.py ; PYTHONPATH=tools python3 -m unittest tools.test_r103_shift; python3 tools/run_r104_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r104_grammar; :testing:r104GrammarContracts; python3 tools/run_r105_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r105_ranges; :testing:r105RangesContracts; python3 tools/run_r106_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r106_criteria; :testing:r106CriteriaContracts; python3 tools/run_r107_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r107_plural_criteria; :testing:r107PluralCriteriaContracts; python3 tools/run_r108_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r108_text_functions; :testing:r108TextFunctionContracts; python3 tools/run_r110_checks.py; PYTHONPATH=tools python3 -m unittest tools.test_r110_probe_boundaries; python3 tools/check_r113_include_closure.py; PYTHONPATH=tools python3 tools/gen_r116_trig_corpus.py; PYTHONPATH=tools python3 tools/check_r116_trig.py; PYTHONPATH=tools python3 -m unittest tools.test_r116_trig; :format:ooxml:test; PYTHONPATH=tools python3 tools/gen_r117_percentile_corpus.py; PYTHONPATH=tools python3 tools/check_r117_percentile.py; PYTHONPATH=tools python3 -m unittest tools.test_r117_percentile; PYTHONPATH=tools python3 tools/gen_r119_legacy_stats_corpus.py; PYTHONPATH=tools python3 tools/check_r119_legacy_stats.py; PYTHONPATH=tools python3 -m unittest tools.test_r119_legacy_stats; PYTHONPATH=tools python3 tools/gen_r120_dist_inverse_corpus.py; PYTHONPATH=tools python3 tools/check_r120_dist_inverse.py; PYTHONPATH=tools python3 -m unittest tools.test_r120_dist_inverse; PYTHONPATH=tools python3 tools/gen_r121_bessel_corpus.py; PYTHONPATH=tools python3 tools/check_r121_bessel.py; PYTHONPATH=tools python3 tools/gen_r122_phi_corpus.py; PYTHONPATH=tools python3 tools/check_r122_phi.py; PYTHONPATH=tools python3 tools/gen_r123_stat_test_corpus.py; PYTHONPATH=tools python3 tools/check_r123_stat_test.py; PYTHONPATH=tools python3 tools/gen_r124_dist_corpus.py; PYTHONPATH=tools python3 tools/check_r124_dist.py; PYTHONPATH=tools python3 tools/gen_r125_financial_corpus.py; PYTHONPATH=tools python3 tools/check_r125_financial.py; PYTHONPATH=tools python3 tools/gen_r126_confidence_corpus.py; PYTHONPATH=tools python3 tools/check_r126_confidence.py; PYTHONPATH=tools python3 tools/gen_r127_textref_corpus.py; PYTHONPATH=tools python3 tools/check_r127_textref.py; PYTHONPATH=tools python3 tools/gen_r128_textnum_corpus.py; PYTHONPATH=tools python3 tools/check_r128_textnum.py; PYTHONPATH=tools python3 tools/gen_r129_sheet_corpus.py; PYTHONPATH=tools python3 tools/check_r129_sheet.py; PYTHONPATH=tools python3 tools/gen_r130_database_corpus.py; PYTHONPATH=tools python3 tools/check_r130_database.py; PYTHONPATH=tools python3 tools/gen_r132_complex_corpus.py; PYTHONPATH=tools python3 tools/check_r132_complex.py; PYTHONPATH=tools python3 tools/gen_r131_financial_corpus.py; PYTHONPATH=tools python3 tools/check_r131_financial.py; PYTHONPATH=tools python3 tools/gen_r133_remaining_corpus.py; PYTHONPATH=tools python3 tools/check_r133_remaining.py; PYTHONPATH=tools python3 tools/gen_r134_forecast_ets_corpus.py; PYTHONPATH=tools python3 tools/check_r134_forecast_ets.py; PYTHONPATH=tools python3 tools/gen_r135_concatenate_corpus.py; PYTHONPATH=tools python3 tools/check_r135_concatenate.py; PYTHONPATH=tools python3 tools/gen_r136_textsplit_corpus.py; PYTHONPATH=tools python3 tools/check_r136_textsplit.py; PYTHONPATH=tools python3 tools/gen_r137_hyperlink_corpus.py; PYTHONPATH=tools python3 tools/check_r137_hyperlink.py; PYTHONPATH=tools python3 tools/gen_r138_complex_more_corpus.py; PYTHONPATH=tools python3 tools/check_r138_complex_more.py; PYTHONPATH=tools python3 tools/gen_r139_areas_corpus.py; PYTHONPATH=tools python3 tools/check_r139_areas.py; PYTHONPATH=tools python3 tools/gen_r140_precision_rounding_corpus.py; PYTHONPATH=tools python3 tools/check_r140_precision_rounding.py && python3 tools/run_r177_checks.py --require-external",
    "limit": "Full bounded isolated Office/POI route, macros-off, fidelity/loss/safe-save and dependency audit R76 evidence is host-only: no Word, LibreOffice, Excel or Android execution; ssf is an independent port, not Excel, and two divergences remain unverified against Excel itself. R77 condition semantics are specification-derived: no spreadsheet application ran, and the independent reference cannot check bracket conditions, so agreement on conditional cells is not claimed. R78 first-page headers are verified as emitted bytes read by python-docx and a raw OPC walk, not by Word rendering a title page. R79 even/odd headers are verified as emitted bytes, not by a word processor honouring w:evenAndOddHeaders on a real title page. R80 line numbering and vertical alignment are verified by our own OPC walk alone: python-docx exposes neither property, so the claim for these two elements is structural (values and CT_SectPr order), not reader-confirmed. R83 spacing and hidden dimensions are verified as emitted bytes read by python-docx/openpyxl and by our own OPC walk: no word processor laid the spacing out (space before/after is a layout result, not an attribute) and no spreadsheet application hid a row or column on screen, so the claim is structural. Whether Word applies before/after spacing across a page break, and whether Excel recomputes a used range that ignores hidden rows, remain unobserved here. R84 indentation and sheet visibility are verified as emitted bytes read by python-docx/openpyxl and by our own OPC walk: no word processor paginated the indents, so whether a hanging indent survives a page break, and whether Word collapses adjacent keep-with-next paragraphs, is unobserved; and no spreadsheet application showed or hid a tab, so the tab-strip behaviour and the repair prompt a hidden active tab would cause are unobserved, though openpyxl loads the emitted activeTab without complaint. R95 headers, footers and page breaks are verified as emitted bytes read by openpyxl and by our own OPC walk: no printer, PDF exporter or spreadsheet application ran, so whether a header is drawn, a footer is repeated and a page actually breaks at <brk id> is unobserved. openpyxl computes count/manualBreakCount as len(brk) and discards both attributes on read, so our manualBreakCount is checked by the raw lane only.",
@@ -6649,7 +6677,7 @@
     "format/ooxml/src/test/resources/r122/phi_corpus.tsv": "0f9ac1cb77509db79cf104742dfccf872f1d41880e0f87220eb2bee23c4b1cd3",
     "tools/check_r123_stat_test.py": "13a5c69a55137f2c16aaeddf9ecb7401b25dac7810f2c1cea6c802c4cc41a100",
     "tools/gen_r123_stat_test_corpus.py": "88d292c8a252419b77bfc7897010ad1ca4600e8394c4b7a27b54d460b4603eb7",
-    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R123StatTest.kt": "56bfb08f40d439bea5fc8f805c0a217eebe98670067591f693f3775160b6dcdd",
+    "format/ooxml/src/test/kotlin/dev/fusion/ooxml/R123StatTest.kt": "dff30a5d005285ae5ec12938013154c44cca0dc9c78cc065de75c4e0f0b2e4ce",
     "format/ooxml/src/test/resources/r123/stat_test_corpus.tsv": "d0437dcd35d94ba4bbbfd98e2868be97c292413a6db21fdb50d16781ae2b0461",
     "tools/check_r124_dist.py": "75fc7eb28b1c6b0d58f562847a02dde22ddd1a6e5102ce3a7a51bc8c7abec3d3",
     "tools/gen_r124_dist_corpus.py": "2e8a0644917dd4cce89aa9ac17d1a992718818561bce03ddeb543f618e0f54fb",
@@ -6746,7 +6774,11 @@
     "testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt": "bcaa06244a8b2e4b26fca643824b88b5ff05537216e91d6496fb800c0a200944",
     "tools/test_r179_system.py": "df64131ed22d67751c8600dc530f818c47f249c9cc70800b847cf45fbe35b3b7",
     "tools/run_r179_checks.py": "f7ca87698aa02f2be10d69911106f2b005fd4e2738dd21e565810bccb0a1992e",
-    "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetReview.kt": "18a1cd8644892a65af913da47308da0fda2afe6b5e80d60c65b236aa0a7f0114"
+    "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetReview.kt": "18a1cd8644892a65af913da47308da0fda2afe6b5e80d60c65b236aa0a7f0114",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
+    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
   {

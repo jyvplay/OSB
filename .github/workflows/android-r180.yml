@@ -102,3 +102,25 @@ jobs:
         run: python3 tools/r24c_capture.py export --frames r180-entry --image ${{ matrix.image }} --group 5
       - name: Actual frame chunks 6
         run: python3 tools/r24c_capture.py export --frames r180-entry --image ${{ matrix.image }} --group 6
+  strict-host:
+    name: R180 strict independent public API files and workbook (host only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - name: Explicit pinned host compiler and independent XLSX reader install
+        run: python3 tools/bootstrap_host_tools.py install
+      - name: Explicit hash-pinned independent mpmath install
+        run: python3 -m pip install --only-binary=:all: --require-hashes --target ../.cache/r180/python -r tools/r178_verifiers_requirements.txt
+      - name: Strict public execution without skipped acceptance cases
+        run: |
+          set -o pipefail
+          python3 tools/run_r180_checks.py 2>&1 | tee r180-host.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r180-strict-host
+          path: android/r180-host.log

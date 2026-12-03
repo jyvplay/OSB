@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * R123: `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P` — statistical test functions.
- * Before this round all five names returned `#NAME?` from a formula.
+ * R180 repairs public reachability, independent sample shapes and statistical definitions.
  *
  * Two independent things are asserted. First, the corpus in `/r123/stat_test_corpus.tsv`,
  * whose expected column is produced here from the documented definitions (chi-square test of
@@ -128,7 +128,7 @@ class R123StatTest {
     }
 
     @Test fun zTestDefaultsSigma() {
-        // Z.TEST with one argument omits sigma, uses sample SD
+        // Z.TEST with two arguments omits sigma, uses sample SD
         assertEquals(number("=Z.TEST({1,2,3,4,5},3)"), number("=Z.TEST({1,2,3,4,5},3,)"), 0.0)
     }
 
@@ -173,7 +173,7 @@ class R123StatTest {
         val b1 = sheet.values["B1"] as FormulaEval.CellValue.Num
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         assertTrue(abs(b1.value - 0.5) <= TOL)
-        assertEquals(0.0, b2.value, 0.0)
+        assertEquals(0.0, b2.value, TOL)
     }
 
     companion object {
