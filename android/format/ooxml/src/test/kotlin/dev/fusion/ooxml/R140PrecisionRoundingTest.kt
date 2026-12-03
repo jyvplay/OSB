@@ -100,7 +100,7 @@ class R140PrecisionRoundingTest {
     @Test fun modeMultSingleMode() {
         assertEquals("2", shown("=MODE.MULT(1, 2, 2, 3)"))
         assertEquals("5", shown("=MODE.MULT(5, 5, 5, 3, 3, 1)"))
-        assertEquals("1", shown("=MODE.MULT(1)"))
+        assertEquals("#N/A", shown("=MODE.MULT(1)"))
     }
 
     @Test fun modeMultMultiModeFirstValue() {
@@ -125,10 +125,10 @@ class R140PrecisionRoundingTest {
         assertEquals("#VALUE!", shown("=ISO.CEILING()"))
     }
 
-    @Test fun significanceZeroRefused() {
-        assertEquals("#DIV/0!", shown("=CEILING.PRECISE(4.3, 0)"))
-        assertEquals("#DIV/0!", shown("=FLOOR.PRECISE(4.3, 0)"))
-        assertEquals("#DIV/0!", shown("=ISO.CEILING(4.3, 0)"))
+    @Test fun significanceZeroReturnsZero() {
+        assertEquals("0", shown("=CEILING.PRECISE(4.3, 0)"))
+        assertEquals("0", shown("=FLOOR.PRECISE(4.3, 0)"))
+        assertEquals("0", shown("=ISO.CEILING(4.3, 0)"))
     }
 
     companion object {

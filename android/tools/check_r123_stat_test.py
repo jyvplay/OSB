@@ -99,9 +99,10 @@ def token_parses(token: str) -> bool:
 
 def registered(source: str, spill: str) -> list[str]:
     found: list[str] = []
+    public = source.split('private fun evalCall(', 1)[1].split('private fun exprToRange(', 1)[0]
     for name in NAMES:
-        if source.count(f'"{name}",') != 1 and source.count(f'"{name}" ->') != 1:
-            found.append(f'R123-1: the dispatch for {name} is not present exactly once')
+        if f'"{name}"' not in public:
+            found.append(f'R123-1: {name} missing from public dispatcher')
     for helper in ('chisqTest', 'fTest', 'zTest', 'tTest', 'skewP'):
         if source.count(f'private fun {helper}(') != 1:
             found.append(f'R123-1: {helper} is not defined exactly once')

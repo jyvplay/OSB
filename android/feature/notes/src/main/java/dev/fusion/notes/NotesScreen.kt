@@ -20,12 +20,28 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun NotesScreen(model: NotesViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val ready=!state.busy && state.pending==null && !state.recoveryBlocked
+    var showSearch by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var caseSensitive by remember { mutableStateOf(false) }
+    var searchPage by remember { mutableIntStateOf(0) }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(owner, model) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+                showSearch = false; searchQuery = ""; model.forgetSearch()
+            }
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer); model.forgetSearch() }
+    }
     val revision=state.revision
     Column(Modifier.fillMaxSize().padding(12.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("notes-toolbar"),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={ model.request(NoteAction.New) },enabled=ready) { Text("New note") }
             Button(onClick=model::save,enabled=ready && state.name.isNotBlank(),modifier=Modifier.testTag("notes-save")) { Text("Save note") }
             OutlinedButton(onClick=model::checkpointNow,enabled=ready,modifier=Modifier.testTag("notes-checkpoint")) { Text("Checkpoint draft") }
+            OutlinedButton(onClick={ showSearch = true },enabled=ready,modifier=Modifier.testTag("notes-search-open")) { Text("Search saved notes…") }
             OutlinedButton(onClick={ model.refresh() },enabled=ready) { Text("Refresh inventory") }
             if(revision!=null) OutlinedButton(onClick={ model.request(NoteAction.Delete(state.name,revision)) },enabled=ready) { Text("Move note to trash…") }
         }
@@ -82,6 +98,40 @@ fun NotesScreen(model: NotesViewModel) {
         state.names.forEach { name -> TextButton(onClick={ model.request(NoteAction.Open(name)) },enabled=ready,modifier=Modifier.fillMaxWidth()) { Text("Open note: $name") } }
     }
         }
+    if (showSearch) AlertDialog(
+        properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
+        onDismissRequest = { showSearch = false; searchQuery = ""; model.forgetSearch() },
+        title = { Text("Search saved notes") },
+        text = {
+            Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Explicit literal full-text scan of saved names and contents. Unsaved drafts, trash and recovery excluded. No regex, network or persistent index. Results may be stale; opening reads the current saved revision and asks before discarding your draft.")
+                OutlinedTextField(searchQuery, { if (it.length <= NoteSearch.MAX_QUERY) { searchQuery = it; model.forgetSearch(); searchPage = 0 } },
+                    singleLine = true, label = { Text("Literal text (1–128 characters)") }, modifier = Modifier.fillMaxWidth().testTag("notes-search-query"),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keyboard?.hide() }))
+                Row { Checkbox(caseSensitive, { caseSensitive = it; model.forgetSearch(); searchPage = 0 }, modifier = Modifier.testTag("notes-search-case")); Text("Case sensitive") }
+                OutlinedButton(onClick = { keyboard?.hide(); searchPage = 0; model.searchSaved(searchQuery, caseSensitive) },
+                    enabled = ready && !state.searchBusy && searchQuery.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("notes-search-run")) { Text("Scan saved notes") }
+                if (state.searchBusy) CircularProgressIndicator()
+                Text(state.searchStatus, Modifier.testTag("notes-search-status").semantics { liveRegion = LiveRegionMode.Polite })
+                state.search?.let { report ->
+                    val pages = maxOf(1, (report.total + 11) / 12)
+                    report.page(searchPage * 12).forEach { hit ->
+                        TextButton(onClick = { showSearch = false; searchQuery = ""; model.request(NoteAction.Open(hit.name)); model.forgetSearch() },
+                            enabled = ready, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("notes-search-hit-${hit.name}")) { Text("Open ${hit.name} • ${hit.line?.let { "line $it" } ?: "name match"}") }
+                        Text(hit.snippet, style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (report.total == 0) Text("No matching saved notes.", Modifier.testTag("notes-search-empty"))
+                    Text("Page ${searchPage + 1}/$pages")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { searchPage-- }, enabled = searchPage > 0) { Text("Previous") }
+                        OutlinedButton(onClick = { searchPage++ }, enabled = searchPage + 1 < pages) { Text("Next") }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { showSearch = false; searchQuery = ""; model.forgetSearch() }, modifier = Modifier.heightIn(min = 48.dp).testTag("notes-search-close")) { Text("Forget and close") } }
+    )
     state.pending?.let { action ->
         val deleting=action is NoteAction.Delete
         AlertDialog(onDismissRequest=model::cancel,title={ Text(if(deleting) "Move saved note to trash?" else "Discard this memory draft?") },
