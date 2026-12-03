@@ -1,0 +1,15 @@
+{
+  "scope": "Actual host public FormulaEval execution against mpmath(70 decimal digits); finite sample, not a universal error bound or Android/JUnit result",
+  "source_sha256": "58351f99e70830b816c07f750532a096f0122c7871c724d10bac8a0780ca1848",
+  "probe_sha256": "0ce00fb8dead4a3b3da68fcf404c0137f32aca69161b76720c0108048ad02b85",
+  "compiler_sources": 107,
+  "compiler_warnings": "",
+  "numeric_probes": 684,
+  "distinct_numeric_probes": 672,
+  "finite_references": 654,
+  "overflow_refusals": 30,
+  "resource_domain_refusals": 14,
+  "max_relative_error_with_1e_290_floor": 8.300375217560446e-13,
+  "product_jvm_seconds_not_benchmark": 0.7824224430000868,
+  "failures": []
+}

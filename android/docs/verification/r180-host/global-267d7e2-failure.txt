@@ -1,0 +1,60 @@
+Process completed with exit code 1.
+unit-tests failed. Full output is in unit-tests.log.
+> Task :format:ooxml:test FAILED
+
+R124DistTest > corpusAgreesWithTheDocumentedDefinitions FAILED
+    org.junit.ComparisonFailure at R124DistTest.kt:58
+R124DistTest > corpusAgreesWithTheDocumentedDefinitions FAILED
+    org.junit.ComparisonFailure at R124DistTest.kt:58
+
+R124DistTest > normSInvInverse FAILED
+R124DistTest > normSInvInverse FAILED
+    java.lang.AssertionError at R124DistTest.kt:107
+
+R125FinancialTest > xnpvValues FAILED
+R125FinancialTest > xnpvValues FAILED
+    java.lang.AssertionError at R125FinancialTest.kt:44
+
+R125FinancialTest > accrintValues FAILED
+R125FinancialTest > accrintValues FAILED
+    java.lang.AssertionError at R125FinancialTest.kt:44
+
+R125FinancialTest > xirrValues FAILED
+R125FinancialTest > xirrValues FAILED
+    java.lang.AssertionError at R125FinancialTest.kt:44
+
+R125FinancialTest > numericalRefusals FAILED
+R125FinancialTest > numericalRefusals FAILED
+    org.junit.ComparisonFailure at R125FinancialTest.kt:131
+
+R125FinancialTest > domainRefusals FAILED
+R125
+Build tail (not a root-cause diagnosis):
+-DATE
+> Task :feature:together:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:together:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:together:javaPreCompileDebugUnitTest
+> Task :feature:together:processDebugJavaRes UP-TO-DATE
+> Task :feature:together:generateDebugUnitTestStubRFile
+> Task :feature:together:compileDebugUnitTestKotlin NO-SOURCE
+> Task :feature:together:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:together:processDebugUnitTestJavaRes NO-SOURCE
+> Task :feature:together:testDebugUnitTest NO-SOURCE
+> Task :testing:processTestResources NO-SOURCE
+> Task :testing:compileTestKotlin
+> Task :testing:compileTestJava NO-SOURCE
+> Task :testing:testClasses UP-TO-DATE
+> Task :testing:test
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796260391719.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':format:ooxml:test'.
+> There were failing tests. See the report at: file:///home/runner/work/OSB/OSB/android/format/ooxml/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 34s
+125 actionable tasks: 45 executed, 80 up-to-date
