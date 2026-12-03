@@ -58,7 +58,7 @@ class R180NotesSearchDeviceTest {
             compose.onNodeWithTag("notes-search-query").performTextReplacement("Needle180")
             click("notes-search-run")
             compose.waitUntil(15000) { vm.state.value.search != null }
-            click("notes-search-close")
+            compose.onNodeWithTag("notes-search-close").assertIsDisplayed().performClick()
             assertNull(vm.state.value.search)
             compose.onNodeWithTag("notes-search-open").performScrollTo()
             NativeVisualEvidence.capture(compose, compose.activity, "r24c-notes-search-entry", listOf("notes-search-open"))

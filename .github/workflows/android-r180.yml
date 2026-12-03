@@ -39,7 +39,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Run actual API34 provider reader comparison guide and capture-thread regressions
+      - name: Run actual API34 saved-note search applied-cell review and R179 regressions
         run: >
           bash tools/run_gradle_ci.sh device :app:pixel6Api34ProDebugAndroidTest
           -Pandroid.testInstrumentationRunnerArguments.fusionDisposable=true
@@ -51,7 +51,7 @@ jobs:
       - name: Publish actual failure details
         if: always()
         run: python3 tools/report_device_results.py --mode failures
-      - name: Stage only actual named guide pixels
+      - name: Stage only actual named entry-surface pixels
         if: always()
         run: python3 tools/r24c_capture.py stage --frames r180-entry
       - uses: actions/upload-artifact@v4

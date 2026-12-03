@@ -80,6 +80,9 @@ class R180Integrity(unittest.TestCase):
     def test_new_device_methods_do_not_chain_unit_actions_or_expand_fixed_office_suite(self):
         for path in (ROOT/'app/src/androidTest/java/dev/fusion/shell').glob('R180*Test.kt'):
             self.assertFalse(bad_unit_chains(path.read_text()),path.name)
+        notes_test=(ROOT/'app/src/androidTest/java/dev/fusion/shell/R180NotesSearchDeviceTest.kt').read_text()
+        self.assertNotIn('click("notes-search-close")',notes_test)
+        self.assertIn('onNodeWithTag("notes-search-close").assertIsDisplayed().performClick()',notes_test)
         workflow=(ROOT.parent/'.github/workflows/android-r54-office.yml').read_text()
         self.assertNotIn('R180',workflow)
         workflow=(ROOT.parent/'.github/workflows/android-r180.yml').read_text()
