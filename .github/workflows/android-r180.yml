@@ -114,7 +114,8 @@ jobs:
       - name: Explicit pinned host compiler and independent XLSX reader install
         run: python3 tools/bootstrap_host_tools.py install
       - name: Explicit hash-pinned independent mpmath install
-        run: python3 -m pip install --only-binary=:all: --require-hashes --target ../.cache/r180/python -r tools/r178_verifiers_requirements.txt
+        run: |
+          python3 -m pip install --only-binary=:all: --require-hashes --target ../.cache/r180/python -r tools/r178_verifiers_requirements.txt
       - name: Strict public execution without skipped acceptance cases
         run: |
           set -o pipefail

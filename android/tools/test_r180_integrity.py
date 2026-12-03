@@ -86,6 +86,10 @@ class R180Integrity(unittest.TestCase):
         self.assertIn('R180NotesSearchDeviceTest',workflow)
         self.assertIn('R180SheetReviewDeviceTest',workflow)
         self.assertNotIn('continue-on-error:',workflow)
+        # A colon followed by whitespace inside an unquoted inline command breaks YAML.
+        for line in workflow.splitlines():
+            if 'run: ' in line and 'run: |' not in line and 'run: >' not in line:
+                self.assertNotIn(': ',line.split('run: ',1)[1],line)
 
     def test_historical_numeric_assertions_use_real_tolerances(self):
         source=(ROOT/'format/ooxml/src/test/kotlin/dev/fusion/ooxml/R123StatTest.kt').read_text()
