@@ -41,7 +41,7 @@ fun NotesScreen(model: NotesViewModel) {
             OutlinedButton(onClick={ model.request(NoteAction.New) },enabled=ready) { Text("New note") }
             Button(onClick=model::save,enabled=ready && state.name.isNotBlank(),modifier=Modifier.testTag("notes-save")) { Text("Save note") }
             OutlinedButton(onClick=model::checkpointNow,enabled=ready,modifier=Modifier.testTag("notes-checkpoint")) { Text("Checkpoint draft") }
-            OutlinedButton(onClick={ showSearch = true },enabled=ready,modifier=Modifier.testTag("notes-search-open")) { Text("Search saved notes…") }
+            OutlinedButton(onClick={ showSearch = true },enabled=ready,modifier=Modifier.heightIn(min = 48.dp).testTag("notes-search-open")) { Text("Search saved notes…") }
             OutlinedButton(onClick={ model.refresh() },enabled=ready) { Text("Refresh inventory") }
             if(revision!=null) OutlinedButton(onClick={ model.request(NoteAction.Delete(state.name,revision)) },enabled=ready) { Text("Move note to trash…") }
         }

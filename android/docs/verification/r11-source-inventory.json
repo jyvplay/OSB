@@ -4299,7 +4299,7 @@
       "path": "feature/notes/src/main/java/dev/fusion/notes/NotesScreen.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "3a6f863e53e62ae8aeec64aa607cfcf4d960cbed6678373c86efa12528eda7f1"
+      "sha256": "d65c56c2422b62fddfa4dae746dbdc502b47a510257aa3973f5b47fbff98c105"
     },
     {
       "path": "feature/notes/src/main/java/dev/fusion/notes/NotesStore.kt",

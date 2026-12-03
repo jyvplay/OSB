@@ -76,6 +76,7 @@ class R180Integrity(unittest.TestCase):
             self.assertIn('SecureFlagPolicy.SecureOn',text)
             self.assertIn('Lifecycle.Event.ON_STOP',text)
         self.assertIn('model.forgetSearch()',notes)
+        self.assertIn('Modifier.heightIn(min = 48.dp).testTag("notes-search-open")',notes)
 
     def test_new_device_methods_do_not_chain_unit_actions_or_expand_fixed_office_suite(self):
         for path in (ROOT/'app/src/androidTest/java/dev/fusion/shell').glob('R180*Test.kt'):
