@@ -1,0 +1,60 @@
+{
+  "run": 47009083883,
+  "candidate": "267d7e2090f6ef41187b5e24401fda301fd16bf5",
+  "whole_conclusion": "failure",
+  "images": {
+    "r24c-sheet-review-entry.png": {
+      "path": "docs/verification/r180-native/r24c-sheet-review-entry.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "299cafca894b0ced2f062753bd98bf0ea9eabb70466373d712776b527dbd37cc"
+    }
+  },
+  "actual_target_observations": {
+    "r24c-sheet-review-entry.json": {
+      "schema": 1,
+      "origin": "android-instrumentation",
+      "api": 34,
+      "density": 2.625,
+      "font_scale": 1,
+      "required_targets": [
+        {
+          "tag": "sheet-review-open",
+          "width_dp": 387.0476,
+          "height_dp": 48,
+          "visible_width_dp": 387.0476,
+          "visible_height_dp": 48
+        }
+      ],
+      "native_image_width": 1080,
+      "native_image_height": 2400,
+      "preview_width": 360,
+      "preview_height": 800,
+      "preview_filter": "bilinear downsample; full original PNG retained in CI artifact",
+      "capture_api": "PixelCopy(Window) after renderer frame commit; application surface, not whole-display capture"
+    }
+  },
+  "capture_index": [
+    {
+      "name": "r24c-sheet-review-entry.png",
+      "bytes": 46380,
+      "chunks": 17,
+      "artifact_only": false
+    }
+  ],
+  "incomplete_not_displayed": {},
+  "scope": "Actual finite native frames only. A screenshot from a failed workflow is not a workflow pass.",
+  "transport_complete": false,
+  "visual_review": {
+    "reviewed": true,
+    "scope": "One actual 267d7e2 application-surface entry frame, whole workflow FAILED; transport_complete=false because Notes capture was not reached.",
+    "observations": [
+      "A1 selected with displayed #DIV/0! and applied =1/0 source in explicit Formula mode.",
+      "Find and review applied cells button visible within spreadsheet window; native target metadata checks its finite bounds.",
+      "XLSX/CSV export, text-grid/range/copy and Apply controls visible with no obvious overlap in this frame.",
+      "Header disclosure is partly outside the scrolled viewport; this is not simultaneous all-disclosure visibility.",
+      "Local-first/no-telemetry disclosure and active Spreadsheet shelf item visible."
+    ],
+    "limits": "Not an image of the secure review dialog; single API34/font_scale1/scrolled configuration, no global visual/AX acceptance."
+  }
+}

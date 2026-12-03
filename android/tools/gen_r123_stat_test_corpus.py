@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic oracle corpus for R122 `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P`.
+"""Deterministic oracle corpus for R123 `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P`.
 
 Renders the committed test fixture `format/ooxml/src/test/resources/r123/stat_test_corpus.tsv`.
 Every expected value is recomputed here from the documented definitions independently of the
@@ -148,7 +148,7 @@ def zTest(xs: list[float], mu: float, sigma: float | None) -> float:
     if sigma is not None:
         s = sigma
     else:
-        s = math.sqrt(sum((x - mean) ** 2 for x in xs) / n)
+        s = math.sqrt(sum((x - mean) ** 2 for x in xs) / (n - 1))
     if s == 0.0:
         return float('nan')
     z = (mean - mu) / (s / math.sqrt(n))
@@ -206,12 +206,13 @@ def skewP(nums: list[float]) -> float:
     if sigma == 0.0:
         return float('nan')
     m3 = sum(((x - mean) / sigma) ** 3 for x in nums)
-    return (n / ((n - 1) * (n - 2))) * m3
+    return m3 / n
 
 
 # Refusal expectations.
 NUM = "#NUM!"
 VALUE = "#VALUE!"
+DIV0 = "#DIV/0!"
 
 
 def render() -> str:
@@ -280,11 +281,11 @@ def render() -> str:
         try:
             p = fTest(xs, ys)
             if math.isnan(p):
-                lines.append(f"F.TEST\t{args}\t{NUM}")
+                lines.append(f"F.TEST\t{args}\t{DIV0}")
             else:
                 lines.append(f"F.TEST\t{args}\t{p!r}")
         except Exception:
-            lines.append(f"F.TEST\t{args}\t{NUM}")
+            lines.append(f"F.TEST\t{args}\t{DIV0}")
 
     # F.TEST refusals (wrong arity, numeric args only)
     lines.append(f"F.TEST\t1\t{VALUE}")
@@ -318,11 +319,11 @@ def render() -> str:
         try:
             p = zTest(xs, mu, sigma)
             if math.isnan(p):
-                lines.append(f"Z.TEST\t{args}\t{NUM}")
+                lines.append(f"Z.TEST\t{args}\t{DIV0}")
             else:
                 lines.append(f"Z.TEST\t{args}\t{p!r}")
         except Exception:
-            lines.append(f"Z.TEST\t{args}\t{NUM}")
+            lines.append(f"Z.TEST\t{args}\t{DIV0}")
 
     # Z.TEST refusals (wrong arity, numeric args only)
     lines.append(f"Z.TEST\t1\t{VALUE}")
@@ -356,17 +357,17 @@ def render() -> str:
         try:
             p = tTest(xs, ys, tails, type_)
             if math.isnan(p):
-                lines.append(f"T.TEST\t{args}\t{NUM}")
+                lines.append(f"T.TEST\t{args}\t{DIV0}")
             else:
                 lines.append(f"T.TEST\t{args}\t{p!r}")
         except Exception:
-            lines.append(f"T.TEST\t{args}\t{NUM}")
+            lines.append(f"T.TEST\t{args}\t{DIV0}")
 
     # T.TEST refusals (wrong arity, numeric args only)
     lines.append(f"T.TEST\t1\t{VALUE}")
     lines.append(f"T.TEST\t1,2\t{VALUE}")
     lines.append(f"T.TEST\t1,2,3\t{VALUE}")
-    lines.append(f"T.TEST\t1,2,3,4\t{VALUE}")
+    lines.append(f"T.TEST\t1,2,3,4\t{NUM}")
     lines.append(f"T.TEST\t1,2,3,4,5\t{VALUE}")
     lines.append(f"T.TEST\t1,2,3,4,5,6\t{VALUE}")
 
@@ -393,18 +394,18 @@ def render() -> str:
         try:
             p = skewP(nums)
             if math.isnan(p):
-                lines.append(f"SKEW.P\t{args}\t{NUM}")
+                lines.append(f"SKEW.P\t{args}\t{DIV0}")
             else:
                 lines.append(f"SKEW.P\t{args}\t{p!r}")
         except Exception:
-            lines.append(f"SKEW.P\t{args}\t{NUM}")
+            lines.append(f"SKEW.P\t{args}\t{DIV0}")
 
     # SKEW.P refusals
-    lines.append(f"SKEW.P\t1\t{NUM}")  # n < 3 -> #NUM!
-    lines.append(f"SKEW.P\t1,2\t{NUM}")  # n < 3 -> #NUM!
-    lines.append(f"SKEW.P\t5,5,5\t{NUM}")  # sigma=0 -> #NUM!
-    lines.append(f"SKEW.P\t0,0,0\t{NUM}")  # sigma=0 -> #NUM!
-    lines.append(f"SKEW.P\t-1,-1,-1\t{NUM}")  # sigma=0 -> #NUM!
+    lines.append(f"SKEW.P\t1\t{DIV0}")  # n < 3 -> #NUM!
+    lines.append(f"SKEW.P\t1,2\t{DIV0}")  # n < 3 -> #NUM!
+    lines.append(f"SKEW.P\t5,5,5\t{DIV0}")  # sigma=0 -> #NUM!
+    lines.append(f"SKEW.P\t0,0,0\t{DIV0}")  # sigma=0 -> #NUM!
+    lines.append(f"SKEW.P\t-1,-1,-1\t{DIV0}")  # sigma=0 -> #NUM!
 
     return "\n".join(lines) + "\n"
 

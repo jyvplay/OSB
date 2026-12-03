@@ -1189,18 +1189,18 @@ object FormulaEval {
                 val x = (xVal as CellValue.Num).value
                 val sig = if (args.size == 2) {
                     val sVal = evalScalarAsNum(evalExpr(args[1], env)); if (sVal is CellValue.Err) return sVal
-                    val s = (sVal as CellValue.Num).value
-                    if (s == 0.0) return if (x == 0.0) CellValue.Num(0.0) else CellValue.Err(CellErr.Err.DIV0)
-                    kotlin.math.abs(s)
+                    abs((sVal as CellValue.Num).value)
                 } else 1.0
-                val q = x / sig
-                val res = when (name) {
-                    "CEILING.PRECISE", "ISO.CEILING" -> ceil(q) * sig
-                    "FLOOR.PRECISE" -> floor(q) * sig
-                    else -> 0.0
-                }
+                if (sig == 0.0 || x == 0.0) return CellValue.Num(0.0)
+                // Decimal canonical binary64 strings avoid spurious ceil(0.14/0.01)=15
+                // and quotient overflow for a representable result (1e300/1e-300).
+                val value = java.math.BigDecimal.valueOf(x)
+                val step = java.math.BigDecimal.valueOf(sig)
+                val direction = if (name == "FLOOR.PRECISE") java.math.RoundingMode.FLOOR else java.math.RoundingMode.CEILING
+                val res = value.divide(step, 0, direction).multiply(step).toDouble()
                 if (!res.isFinite()) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(normalizeNegZero(res))
             }
+
             "SIGN" -> {
                 if (args.size != 1) return CellValue.Err(CellErr.Err.VALUE)
                 val xVal = evalScalarAsNum(evalExpr(args[0], env)); if (xVal is CellValue.Err) return xVal
@@ -1318,6 +1318,8 @@ object FormulaEval {
                 val g = evalR52Grid(name, args, env)
                 if (g.size == 1 && g[0].size == 1) g[0][0] else g.firstOrNull()?.firstOrNull() ?: CellValue.Err(CellErr.Err.VALUE)
             }
+            "CHISQ.TEST", "F.TEST", "Z.TEST", "T.TEST", "SKEW.P" -> evalStatisticalTest(name, args, env)
+            "MODE.MULT" -> evalModeMultiple(args, env).first().first()
             "WEIBULL.DIST", "HYPGEOM.DIST", "NEGBINOM.DIST", "LOGNORM.DIST", "LOGNORM.INV",
             "GAMMA", "GAMMA.DIST", "CHISQ.DIST", "CHISQ.DIST.RT",
             "BESSELJ", "BESSELI", "BESSELK", "BESSELY", "ERF.PRECISE", "ERFC.PRECISE", "PHI",
@@ -1520,6 +1522,7 @@ object FormulaEval {
     private fun tryEvalDynamicGridCall(call: Expr.Call, env: Map<String, CellValue>): List<List<CellValue>>? {
         val name = normalizeFnName(call.name)
         return when (name) {
+            "MODE.MULT" -> evalModeMultiple(call.args, env)
             "LET" -> evalLetGrid(call.args, env)
             "MAP", "SCAN", "BYROW", "BYCOL", "MAKEARRAY",
             "CHOOSECOLS", "CHOOSEROWS", "TAKE", "DROP", "HSTACK", "VSTACK",
@@ -1536,6 +1539,23 @@ object FormulaEval {
                 else null
             }
         }
+    }
+
+    private fun evalModeMultiple(args: List<Expr>, env: Map<String, CellValue>): List<List<CellValue>> {
+        fun error(e: CellErr.Err) = listOf(listOf(CellValue.Err(e)))
+        if (args.isEmpty()) return error(CellErr.Err.NA)
+        val collected = collectNumericAggregate(args, env)
+        val failed = collected.exceptionOrNull()
+        if (failed != null) return error((failed as CellErrorSignal).err)
+        val counts = LinkedHashMap<Double, Int>()
+        for (raw in collected.getOrThrow()) {
+            val value = normalizeNegZero(raw)
+            counts[value] = (counts[value] ?: 0) + 1
+        }
+        val most = counts.values.maxOrNull() ?: 0
+        if (most < 2) return error(CellErr.Err.NA)
+        // Stable first-occurrence order, full vertical array, not just a scalar facade.
+        return counts.filterValues { it == most }.keys.map { listOf(CellValue.Num(it)) }
     }
 
     private fun evalEmbeddedSequenceOrTranspose(name: String, args: List<Expr>, env: Map<String, CellValue>): List<List<CellValue>> {
@@ -4669,26 +4689,6 @@ object FormulaEval {
             if (bestValue == null) CellValue.Err(CellErr.Err.NA)
             else CellValue.Num(normalizeNegZero(bestValue!!))
         }
-        "MODE.MULT" -> {
-            val nums = ArrayList<Double>()
-            for (arg in args) {
-                val grid = exprTo2DGrid(arg, env)
-                if (grid != null) {
-                    for (row in grid) for (cell in row) if (cell is CellValue.Num) nums.add(cell.value)
-                } else {
-                    val v = evalExpr(arg, env); if (v is CellValue.Err) return v
-                    if (v is CellValue.Num) nums.add(v.value)
-                }
-            }
-            if (nums.isEmpty()) return CellValue.Err(CellErr.Err.NA)
-            val counts = LinkedHashMap<Double, Int>()
-            for (value in nums) counts[value] = (counts[value] ?: 0) + 1
-            val maxCount = counts.values.maxOrNull() ?: 0
-            if (maxCount == 1 && nums.size > 1) return CellValue.Err(CellErr.Err.NA)
-            val modes = counts.entries.filter { it.value == maxCount }.map { it.key }.sorted()
-            // Return top-left mode in scalar context; full array via evaluateFormulaAsGrid
-            CellValue.Num(normalizeNegZero(modes.firstOrNull() ?: 0.0))
-        }
         "MAXIFS", "MINIFS" -> {
             if (args.size < 3 || (args.size - 1) % 2 != 0) return CellValue.Err(CellErr.Err.VALUE)
             val target = exprToRange(args[0]) ?: return CellValue.Err(CellErr.Err.VALUE)
@@ -6334,6 +6334,75 @@ object FormulaEval {
     // R122: `GESTEP` — 1 if x >= step else 0; step defaults to 0.
     private fun gestep(x: Double, step: Double = 0.0): Double = if (x >= step) 1.0 else 0.0
 
+    /** R180: public typed statistical boundary, separate from numerical kernels.
+     * Shape/errors checked before indexing. Independent samples are never zipped/truncated.
+     */
+    private fun evalStatisticalTest(name: String, args: List<Expr>, env: Map<String, CellValue>): CellValue {
+        fun error(e: CellErr.Err) = CellValue.Err(e)
+        fun probability(p: Double): CellValue = if (p.isFinite() && p in 0.0..1.0) CellValue.Num(normalizeNegZero(p)) else error(CellErr.Err.NUM)
+        val arity = when (name) { "SKEW.P" -> 1..254; "Z.TEST" -> 2..3; "T.TEST" -> 4..4; else -> 2..2 }
+        if (args.size !in arity) return error(CellErr.Err.VALUE)
+        if (name == "SKEW.P") {
+            val result = collectNumericAggregate(args, env)
+            result.exceptionOrNull()?.let { return error((it as CellErrorSignal).err) }
+            val nums = result.getOrThrow()
+            if (nums.size < 3 || nums.distinct().size == 1) return error(CellErr.Err.DIV0)
+            val value = skewP(nums)
+            return if (value.isFinite()) CellValue.Num(normalizeNegZero(value)) else error(CellErr.Err.NUM)
+        }
+        fun grid(i: Int) = exprTo2DGrid(args[i], env) ?: emptyList()
+        val a = grid(0)
+        a.flatten().filterIsInstance<CellValue.Err>().firstOrNull()?.let { return it }
+        if (name == "CHISQ.TEST") {
+            val b = grid(1)
+            b.flatten().filterIsInstance<CellValue.Err>().firstOrNull()?.let { return it }
+            if (a.isEmpty() || a.first().isEmpty() || a.size != b.size || a.indices.any { a[it].size != b[it].size }) return error(CellErr.Err.NA)
+            if ((a + b).flatten().any { it !is CellValue.Num }) return error(CellErr.Err.VALUE)
+            val actual = a.map { row -> row.map { (it as CellValue.Num).value } }
+            val expected = b.map { row -> row.map { (it as CellValue.Num).value } }
+            if (actual.flatten().any { it < 0.0 } || expected.flatten().any { it < 0.0 }) return error(CellErr.Err.NUM)
+            if (expected.flatten().any { it == 0.0 }) return error(CellErr.Err.DIV0)
+            if (a.size * a.first().size < 2) return error(CellErr.Err.NA)
+            return probability(chisqTest(actual, expected))
+        }
+        val xs = a.flatten().filterIsInstance<CellValue.Num>().map { it.value }
+        if (name == "Z.TEST") {
+            val mu = evalScalarAsNum(evalExpr(args[1], env)); if (mu is CellValue.Err) return mu
+            val sigma = if (args.size == 3 && args[2] != Expr.OmittedArg) {
+                val value = evalScalarAsNum(evalExpr(args[2], env)); if (value is CellValue.Err) return value
+                (value as CellValue.Num).value
+            } else null
+            if (sigma != null && sigma <= 0.0) return error(CellErr.Err.NUM)
+            if (xs.isEmpty()) return error(CellErr.Err.NA)
+            if (sigma == null && (xs.size < 2 || xs.distinct().size == 1)) return error(CellErr.Err.DIV0)
+            return probability(zTest(xs, (mu as CellValue.Num).value, sigma))
+        }
+        val b = grid(1)
+        b.flatten().filterIsInstance<CellValue.Err>().firstOrNull()?.let { return it }
+        val ys = b.flatten().filterIsInstance<CellValue.Num>().map { it.value }
+        if (name == "F.TEST") {
+            if (xs.size < 2 || ys.size < 2 || xs.distinct().size == 1 || ys.distinct().size == 1) return error(CellErr.Err.DIV0)
+            return probability(fTest(xs, ys))
+        }
+        val tv = evalScalarAsNum(evalExpr(args[2], env)); if (tv is CellValue.Err) return tv
+        val kind = evalScalarAsNum(evalExpr(args[3], env)); if (kind is CellValue.Err) return kind
+        val tails = (tv as CellValue.Num).value.toInt()
+        val type = (kind as CellValue.Num).value.toInt()
+        if (tails !in 1..2 || type !in 1..3) return error(CellErr.Err.NUM)
+        val pairedX: List<Double>
+        val pairedY: List<Double>
+        if (type == 1) {
+            val af = a.flatten(); val bf = b.flatten()
+            if (af.size != bf.size) return error(CellErr.Err.NA)
+            val pairs = af.zip(bf).filter { it.first is CellValue.Num && it.second is CellValue.Num }
+            pairedX = pairs.map { (it.first as CellValue.Num).value }
+            pairedY = pairs.map { (it.second as CellValue.Num).value }
+        } else { pairedX = xs; pairedY = ys }
+        if (pairedX.size < 2 || pairedY.size < 2) return error(CellErr.Err.DIV0)
+        val p = tTest(pairedX, pairedY, tails.toDouble(), type.toDouble())
+        return if (p.isNaN()) error(CellErr.Err.DIV0) else probability(p)
+    }
+
     // R123: Statistical test functions.
 
     // CHISQ.TEST(actual, expected) — chi-square test of independence.
@@ -6350,55 +6419,87 @@ object FormulaEval {
                 chi2 += d * d / e
             }
         }
-        val df = (rows - 1) * (cols - 1)
-        return 1.0 - regGammaLowerP(df / 2.0, chi2 / 2.0)
+        val df = if (rows == 1 || cols == 1) rows * cols - 1 else (rows - 1) * (cols - 1)
+        return statGammaUpperQ(df / 2.0, chi2 / 2.0)
     }
 
     // F.TEST(array1, array2) — two-sample F test for equal variances.
     // F = larger_variance / smaller_variance, p = 2 * F.DIST.RT(F, n1−1, n2−1).
     private fun fTest(xs: List<Double>, ys: List<Double>): Double {
-        val nx = xs.size
-        val ny = ys.size
-        if (nx < 2 || ny < 2) return Double.NaN
-        val mx = xs.average()
-        val my = ys.average()
-        var vx = 0.0; var vy = 0.0
-        for (x in xs) vx += (x - mx) * (x - mx)
-        for (y in ys) vy += (y - my) * (y - my)
-        vx /= (nx - 1); vy /= (ny - 1)
-        if (vx == 0.0 || vy == 0.0) return Double.NaN
-        val (degrees, variances) =
-            if (vx >= vy) Pair(Pair(nx - 1, ny - 1), Pair(vx, vy)) else Pair(Pair(ny - 1, nx - 1), Pair(vy, vx))
-        val (largerDf, smallerDf) = degrees
-        val (largerVar, smallerVar) = variances
-        val f = largerVar / smallerVar
-        // F.DIST.RT(f, d1, d2) = 1 − incompleteBeta(d1/2, d2/2, d1*f/(d1*f + d2))
-        val u = (largerDf * f) / (largerDf * f + smallerDf)
-        val ib = incompleteBetaContinuedFraction(largerDf / 2.0, smallerDf / 2.0, u)
-        val rt = 1.0 - ib
-        return (2.0 * rt).coerceAtMost(1.0)
+        fun logVariance(values: List<Double>): Double {
+            val scale = values.maxOf { abs(it) }
+            val centered = values.map { statDifference(it, values.first(), scale) }
+            val mean = centered.average()
+            val variance = centered.sumOf { (it - mean) * (it - mean) } / (values.size - 1)
+            return 2.0 * ln(scale) + ln(variance)
+        }
+        val vx = logVariance(xs); val vy = logVariance(ys)
+        if (!vx.isFinite() || !vy.isFinite()) return Double.NaN
+        val dx = (xs.size - 1).toDouble(); val dy = (ys.size - 1).toDouble()
+        // Separate sample scales and log ratios preserve finite/extreme variance contrasts.
+        val logRatio = ln(dx) + vx - ln(dy) - vy
+        val small = exp(-abs(logRatio))
+        val lowerX = if (logRatio >= 0.0) 1.0 / (1.0 + small) else small / (1.0 + small)
+        val upperX = if (logRatio >= 0.0) small / (1.0 + small) else 1.0 / (1.0 + small)
+        // Compute both tails directly: unequal degrees can put F=1 away from the median.
+        val lower = incompleteBetaContinuedFraction(dx / 2.0, dy / 2.0, lowerX)
+        val upper = incompleteBetaContinuedFraction(dy / 2.0, dx / 2.0, upperX)
+        return (2.0 * minOf(lower, upper)).coerceIn(0.0, 1.0)
+    }
+
+    private fun statDifference(x: Double, origin: Double, scale: Double): Double {
+        val delta = x - origin
+        return if (delta.isFinite()) delta / scale else x / scale - origin / scale
+    }
+
+    /** Direct regularized upper gamma tail avoids 1-P cancellation in tiny p-values. */
+    private fun statGammaUpperQ(a: Double, x: Double): Double {
+        if (x == Double.POSITIVE_INFINITY) return 0.0
+        if (x <= 0.0) return 1.0
+        if (x < a + 1.0) return (1.0 - regGammaLowerP(a, x)).coerceIn(0.0, 1.0)
+        var b = x + 1.0 - a
+        var c = 1e300
+        var d = 1.0 / b
+        var h = d
+        for (i in 1..1000) {
+            val an = -i * (i - a)
+            b += 2.0
+            d = an * d + b; if (abs(d) < 1e-300) d = 1e-300
+            c = b + an / c; if (abs(c) < 1e-300) c = 1e-300
+            d = 1.0 / d
+            val factor = d * c
+            h *= factor
+            if (abs(factor - 1.0) < 2e-15) return (exp(-x + a * ln(x) - lanczosLnGamma(a)) * h).coerceIn(0.0, 1.0)
+        }
+        return Double.NaN // No unverified convergence fallback.
     }
 
     // Z.TEST(array, x, [sigma]) — one-sample Z test.
     // z = (x̄ − μ) / (σ/√n), p = NORM.S.DIST(−z, TRUE).
     private fun zTest(xs: List<Double>, mu: Double, sigma: Double?): Double {
-        val n = xs.size
-        if (n < 1) return Double.NaN
-        val mean = xs.average()
-        val s = if (sigma != null) sigma else {
-            var ss = 0.0
-            for (x in xs) ss += (x - mean) * (x - mean)
-            sqrt(ss / n) // population standard deviation
+        val scale = maxOf(xs.maxOf { abs(it) }, abs(mu), sigma ?: 0.0).let { if (it == 0.0) 1.0 else it }
+        val centered = xs.map { statDifference(it, mu, scale) }
+        val mean = centered.average()
+        val sd = if (sigma != null) sigma / scale else {
+            val origin = xs.first()
+            val offsets = xs.map { statDifference(it, origin, scale) }
+            val average = offsets.average()
+            sqrt(offsets.sumOf { (it - average) * (it - average) } / (xs.size - 1))
         }
-        if (s == 0.0) return Double.NaN
-        val z = (mean - mu) / (s / sqrt(n.toDouble()))
-        // p = P(Z > z) = 1 − NORM.S.DIST(z, TRUE) = NORM.S.DIST(−z, TRUE)
-        return 0.5 * (1.0 + erfApprox(-z / sqrt(2.0)))
+        if (mean == 0.0) return 0.5
+        val z = mean / (sd / sqrt(xs.size.toDouble()))
+        if (z.isNaN()) return Double.NaN
+        val tail = 0.5 * statGammaUpperQ(0.5, z * z / 2.0)
+        return if (z >= 0.0) tail else 1.0 - tail
     }
 
     // T.TEST(array1, array2, tails, type) — Student's t test.
     // type = 1 paired, 2 two-sample equal variance, 3 two-sample unequal variance.
-    private fun tTest(xs: List<Double>, ys: List<Double>, tails: Double, type: Double): Double {
+    private fun tTest(rawX: List<Double>, rawY: List<Double>, tails: Double, type: Double): Double {
+        val scale = (rawX + rawY).maxOf { abs(it) }.let { if (it == 0.0) 1.0 else it }
+        val origin = rawX.first()
+        val xs = rawX.map { statDifference(it, origin, scale) }
+        val ys = rawY.map { statDifference(it, origin, scale) }
         val nx = xs.size
         val ny = ys.size
         when {
@@ -6410,11 +6511,10 @@ object FormulaEval {
         if (type == 1.0) {
             // Paired
             if (nx != ny) return Double.NaN
-            var sd = 0.0
-            for (i in xs.indices) sd += (xs[i] - ys[i])
-            val md = sd / nx
+            val differences = rawX.indices.map { statDifference(rawX[it], rawY[it], scale) }
+            val md = differences.average()
             var ss = 0.0
-            for (i in xs.indices) ss += (xs[i] - ys[i] - md) * (xs[i] - ys[i] - md)
+            for (difference in differences) ss += (difference - md) * (difference - md)
             val sdDiff = sqrt(ss / (nx - 1))
             if (sdDiff == 0.0) return Double.NaN
             t = md / (sdDiff / sqrt(nx.toDouble()))
@@ -6433,7 +6533,7 @@ object FormulaEval {
                 df = (nx + ny - 2).toDouble()
             } else {
                 // Unequal variance (Welch)
-                if (vx == 0.0 || vy == 0.0) return Double.NaN
+                if (vx == 0.0 && vy == 0.0) return Double.NaN
                 val num = vx / nx + vy / ny
                 t = (mx - my) / sqrt(num)
                 df = num * num / ((vx / nx) * (vx / nx) / (nx - 1) + (vy / ny) * (vy / ny) / (ny - 1))
@@ -6451,15 +6551,12 @@ object FormulaEval {
 
     // SKEW.P(number1, ...) — population skewness.
     private fun skewP(nums: List<Double>): Double {
-        val n = nums.size
-        if (n < 3) return Double.NaN
-        val mean = nums.average()
-        var ss = 0.0
-        for (x in nums) ss += (x - mean) * (x - mean)
-        val sigma = sqrt(ss / n) // population SD
+        val scale = nums.maxOf { abs(it) }.let { if (it == 0.0) 1.0 else it }
+        val offsets = nums.map { statDifference(it, nums.first(), scale) }
+        val mean = offsets.average()
+        val sigma = sqrt(offsets.sumOf { (it - mean) * (it - mean) } / nums.size)
         if (sigma == 0.0) return Double.NaN
-        val m3 = nums.sumOf { ((it - mean) / sigma).pow(3.0) }
-        return (n.toDouble() / ((n - 1).toDouble() * (n - 2).toDouble())) * m3
+        return offsets.sumOf { ((it - mean) / sigma).pow(3) } / nums.size
     }
 
     // R124: Distribution functions.
@@ -6919,95 +7016,6 @@ object FormulaEval {
                 val x = numArg(0) ?: return CellValue.Err(CellErr.Err.VALUE)
                 val result = phi(x)
                 if (!result.isFinite()) CellValue.Err(CellErr.Err.NUM) else CellValue.Num(result)
-            }
-            // R123: `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P` — statistical test functions.
-            "CHISQ.TEST", "F.TEST", "Z.TEST", "T.TEST", "SKEW.P" -> {
-                if (name == "CHISQ.TEST") {
-                    if (args.size != 2) return CellValue.Err(CellErr.Err.VALUE)
-                    errIfAny(2)?.let { return it }
-                    val gA = exprTo2DGrid(args[0], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val gB = exprTo2DGrid(args[1], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    if (gA.size != gB.size || gA.isEmpty()) return CellValue.Err(CellErr.Err.NUM)
-                    if (gA.any { row -> row.size != gB[gA.indexOf(row)].size }) return CellValue.Err(CellErr.Err.NUM)
-                    val actual = gA.map { row ->
-                        row.map { c -> if (c !is CellValue.Num) return CellValue.Err(CellErr.Err.NUM) else c.value }
-                    }
-                    val expected = gB.map { row ->
-                        row.map { c -> if (c !is CellValue.Num) return CellValue.Err(CellErr.Err.NUM) else c.value }
-                    }
-                    val p = chisqTest(actual, expected)
-                    if (p.isNaN() || !p.isFinite()) CellValue.Err(CellErr.Err.NUM)
-                    else CellValue.Num(normalizeNegZero(p))
-                } else if (name == "F.TEST") {
-                    if (args.size != 2) return CellValue.Err(CellErr.Err.VALUE)
-                    errIfAny(2)?.let { return it }
-                    val vx = exprTo1DVector(args[0], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val vy = exprTo1DVector(args[1], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val xs = ArrayList<Double>(); val ys = ArrayList<Double>()
-                    for (i in vx.indices) {
-                        if (vx[i] is CellValue.Err) return vx[i]
-                        if (vy[i] is CellValue.Err) return vy[i]
-                        if (vx[i] is CellValue.Num && vy[i] is CellValue.Num) {
-                            xs.add((vx[i] as CellValue.Num).value)
-                            ys.add((vy[i] as CellValue.Num).value)
-                        }
-                    }
-                    val p = fTest(xs, ys)
-                    if (p.isNaN() || !p.isFinite()) CellValue.Err(CellErr.Err.NUM)
-                    else CellValue.Num(normalizeNegZero(p))
-                } else if (name == "Z.TEST") {
-                    if (args.size !in 2..3) return CellValue.Err(CellErr.Err.VALUE)
-                    errIfAny(3)?.let { return it }
-                    val vx = exprTo1DVector(args[0], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val xv = evalScalarAsNum(evalExpr(args[1], env)); if (xv is CellValue.Err) return xv
-                    val x = (xv as CellValue.Num).value
-                    val sigma = if (args.size == 3) {
-                        val sv = evalScalarAsNum(evalExpr(args[2], env)); if (sv is CellValue.Err) return sv
-                        val s = (sv as CellValue.Num).value
-                        if (s <= 0.0) return CellValue.Err(CellErr.Err.NUM)
-                        s
-                    } else null
-                    val xs = ArrayList<Double>()
-                    for (i in vx.indices) {
-                        if (vx[i] is CellValue.Err) return vx[i]
-                        if (vx[i] is CellValue.Num) xs.add((vx[i] as CellValue.Num).value)
-                    }
-                    val p = zTest(xs, x, sigma)
-                    if (p.isNaN() || !p.isFinite()) CellValue.Err(CellErr.Err.NUM)
-                    else CellValue.Num(normalizeNegZero(p))
-                } else if (name == "T.TEST") {
-                    if (args.size != 4) return CellValue.Err(CellErr.Err.VALUE)
-                    errIfAny(4)?.let { return it }
-                    val vx = exprTo1DVector(args[0], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val vy = exprTo1DVector(args[1], env) ?: return CellValue.Err(CellErr.Err.VALUE)
-                    val tv = evalScalarAsNum(evalExpr(args[2], env)); if (tv is CellValue.Err) return tv
-                    val typev = evalScalarAsNum(evalExpr(args[3], env)); if (typev is CellValue.Err) return typev
-                    val tails = (tv as CellValue.Num).value
-                    val type = (typev as CellValue.Num).value
-                    val xs = ArrayList<Double>(); val ys = ArrayList<Double>()
-                    for (i in vx.indices) {
-                        if (vx[i] is CellValue.Err) return vx[i]
-                        if (vy[i] is CellValue.Err) return vy[i]
-                        if (vx[i] is CellValue.Num && vy[i] is CellValue.Num) {
-                            xs.add((vx[i] as CellValue.Num).value)
-                            ys.add((vy[i] as CellValue.Num).value)
-                        }
-                    }
-                    val p = tTest(xs, ys, tails, type)
-                    if (p.isNaN() || !p.isFinite()) CellValue.Err(CellErr.Err.NUM)
-                    else CellValue.Num(normalizeNegZero(p))
-                } else {
-                    // SKEW.P
-                    if (args.size < 1) return CellValue.Err(CellErr.Err.VALUE)
-                    collectNumericAggregate(args, env).fold(
-                        onSuccess = { nums ->
-                            val p = skewP(nums)
-                            if (p.isNaN() || !p.isFinite()) CellValue.Err(CellErr.Err.NUM)
-                            else CellValue.Num(normalizeNegZero(p))
-                        },
-                        onFailure = { CellValue.Err((it as CellErrorSignal).err) },
-                    )
-                }
             }
             // R124: `NORM.S.DIST` / `NORM.S.INV` / `BINOM.DIST` / `POISSON.DIST` / `EXPON.DIST` / `CONFIDENCE.NORM`.
             "NORM.S.DIST", "NORM.S.INV", "BINOM.DIST", "POISSON.DIST", "EXPON.DIST", "CONFIDENCE.NORM" -> {

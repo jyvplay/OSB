@@ -12,6 +12,7 @@ from png_capture import dimensions
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {'r24c-tabletop.png', 'r24c-silver.png', 'r24c-wall.png', 'r24c-atlas.png'}
 FRAME_GROUPS = {
+    'r180-entry': {'r24c-notes-search-entry.png', 'r24c-sheet-review-entry.png'},
     'r179-guide': {'r179-sheet-guide.png'},
     'r24': NAMES,
     'png-copy': {'r25-png-copy.png'},

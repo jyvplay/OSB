@@ -100,6 +100,18 @@ private fun SheetScreenContent(
     var confirmCsvRevision by rememberSaveable { mutableStateOf<Long?>(null) }
     var uiMessage by rememberSaveable { mutableStateOf("") }
     // Pasted raw text is deliberately not saveable or persisted outside the applied draft.
+    var showReview by remember { mutableStateOf(false) }
+    var reviewQuery by remember { mutableStateOf("") }
+    var reviewFilter by remember { mutableStateOf(dev.fusion.ooxml.OfficeSheetReview.Filter.ALL) }
+    var reviewPage by remember { mutableStateOf(0) }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) { showReview = false; reviewQuery = "" }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     var showFunctionGuide by remember { mutableStateOf(false) }
     var functionSearch by remember { mutableStateOf("") }
     var showTextGridInput by remember { mutableStateOf(false) }
@@ -201,6 +213,8 @@ private fun SheetScreenContent(
             modifier = Modifier.fillMaxWidth().testTag("sheet-input"), enabled = ready,
             label = { Text("Input for $selected") }, minLines = 1, maxLines = 4)
         Text("Text stays text, even if it starts with =. Number uses a decimal point; Boolean is TRUE/FALSE. Formula starts with =; unsupported names/functions and cycles are refused. Apply before selecting a different cell or exporting. Unapplied input survives hiding this window, but not process death.", style = MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick = { showReview = true; reviewPage = 0 }, enabled = ready,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-review-open")) { Text("Find and review applied cells…") }
         OutlinedButton(onClick = { showFunctionGuide = true }, enabled = ready,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-function-guide")) { Text("Supported functions and examples…") }
         if (unapplied) Text("Unapplied cell input", color = MaterialTheme.colorScheme.primary)
@@ -239,6 +253,42 @@ private fun SheetScreenContent(
                 }
             }
         }
+    }
+    if (showReview) {
+        val report = remember(state.data) { dev.fusion.ooxml.OfficeSheetReview.inspect(state.data) }
+        val matches = remember(report, reviewQuery, reviewFilter) { report.entries(reviewQuery, reviewFilter) }
+        val pages = maxOf(1, (matches.size + 7) / 8)
+        AlertDialog(
+            properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
+            onDismissRequest = { showReview = false; reviewQuery = "" },
+            title = { Text("Applied-cell review") },
+            text = {
+                Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Revision ${report.revision}: ${report.populated} populated, ${report.formulas} formulas, ${report.errors} errors. Only applied cells; pending input excluded. Read only: selecting navigates and asks before discarding pending input. No automatic fixes.", Modifier.testTag("sheet-review-summary"))
+                    OutlinedTextField(reviewQuery, { if (it.length <= 128) { reviewQuery = it; reviewPage = 0 } }, singleLine = true,
+                        label = { Text("Find address, source or displayed value") }, modifier = Modifier.fillMaxWidth().testTag("sheet-review-query"),
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { guideKeyboard?.hide() }))
+                    Text("Filter: ${reviewFilter.name}", Modifier.testTag("sheet-review-filter-label"))
+                    OutlinedButton(onClick = {
+                        val filters = dev.fusion.ooxml.OfficeSheetReview.Filter.entries
+                        reviewFilter = filters[(reviewFilter.ordinal + 1) % filters.size]; reviewPage = 0
+                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-review-filter")) { Text("Change cell filter") }
+                    matches.drop(reviewPage * 8).take(8).forEach { entry ->
+                        TextButton(onClick = { showReview = false; reviewQuery = ""; selectCell(entry.address) }, enabled = ready,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("sheet-review-${entry.address}")) { Text("Go to ${entry.address} • ${entry.kind}${if (entry.error) " • error" else ""}") }
+                        Text("Source: ${entry.input.take(160)}${if (entry.input.length > 160) "…" else ""}\nValue: ${entry.displayed.take(160)}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (matches.isEmpty()) Text("No matching applied cells.", Modifier.testTag("sheet-review-empty"))
+                    Text("${matches.size} matches; page ${reviewPage + 1}/$pages")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { reviewPage-- }, enabled = reviewPage > 0) { Text("Previous") }
+                        OutlinedButton(onClick = { reviewPage++ }, enabled = reviewPage + 1 < pages) { Text("Next") }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showReview = false; reviewQuery = "" }, modifier = Modifier.heightIn(min = 48.dp).testTag("sheet-review-close")) { Text("Close review") } }
+        )
     }
     if (showFunctionGuide) AlertDialog(
         onDismissRequest = { showFunctionGuide = false; functionSearch = "" },

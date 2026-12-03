@@ -1,0 +1,98 @@
+{
+  "run": 47011785680,
+  "candidate": "a1a447719f3490c15d97412bc3d5a312afba0409",
+  "whole_conclusion": "success",
+  "images": {
+    "r24c-notes-search-entry.png": {
+      "path": "docs/verification/r180-native/r24c-notes-search-entry.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "7db6454daa8389906c7b5da4c52cfdd758b8faafae8293ba0cbba1b4e58bb60c"
+    },
+    "r24c-sheet-review-entry.png": {
+      "path": "docs/verification/r180-native/r24c-sheet-review-entry.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "299cafca894b0ced2f062753bd98bf0ea9eabb70466373d712776b527dbd37cc"
+    }
+  },
+  "actual_target_observations": {
+    "r24c-notes-search-entry.json": {
+      "schema": 1,
+      "origin": "android-instrumentation",
+      "api": 34,
+      "density": 2.625,
+      "font_scale": 1,
+      "required_targets": [
+        {
+          "tag": "notes-search-open",
+          "width_dp": 179.80952,
+          "height_dp": 48,
+          "visible_width_dp": 179.80952,
+          "visible_height_dp": 48
+        }
+      ],
+      "native_image_width": 1080,
+      "native_image_height": 2400,
+      "preview_width": 360,
+      "preview_height": 800,
+      "preview_filter": "bilinear downsample; full original PNG retained in CI artifact",
+      "capture_api": "PixelCopy(Window) after renderer frame commit; application surface, not whole-display capture"
+    },
+    "r24c-sheet-review-entry.json": {
+      "schema": 1,
+      "origin": "android-instrumentation",
+      "api": 34,
+      "density": 2.625,
+      "font_scale": 1,
+      "required_targets": [
+        {
+          "tag": "sheet-review-open",
+          "width_dp": 387.0476,
+          "height_dp": 48,
+          "visible_width_dp": 387.0476,
+          "visible_height_dp": 48
+        }
+      ],
+      "native_image_width": 1080,
+      "native_image_height": 2400,
+      "preview_width": 360,
+      "preview_height": 800,
+      "preview_filter": "bilinear downsample; full original PNG retained in CI artifact",
+      "capture_api": "PixelCopy(Window) after renderer frame commit; application surface, not whole-display capture"
+    }
+  },
+  "capture_index": [
+    {
+      "name": "r24c-notes-search-entry.png",
+      "bytes": 38704,
+      "chunks": 14,
+      "artifact_only": false
+    },
+    {
+      "name": "r24c-sheet-review-entry.png",
+      "bytes": 46380,
+      "chunks": 17,
+      "artifact_only": false
+    }
+  ],
+  "incomplete_not_displayed": {},
+  "scope": "Actual finite native frames only. A screenshot from a failed workflow is not a workflow pass.",
+  "transport_complete": true,
+  "visual_review": {
+    "reviewed": true,
+    "scope": "Both actual a1a4477 API34 entry-frame PNGs were opened; successful focused workflow, complete transport, not protected-dialog images.",
+    "notes": [
+      "Search saved notes entry fully visible after intentional horizontal toolbar scroll; native measured target 179.80952 x48dp, not relaxed to40dp.",
+      "Unsaved protected draft remains visibly intact, note name empty, plaintext-not-encrypted and unsaved-draft disclosures visible.",
+      "Other toolbar and shelf items partly outside horizontal viewport; body disclosure extends below vertical viewport. No all-controls-at-once claim.",
+      "No obvious overlap between new search entry and checkpoint/draft fields at this font scale."
+    ],
+    "sheet": [
+      "Applied formula =1/0 and displayed #DIV/0!; review entry, explicit Formula mode and Apply visible.",
+      "Export/range/copy controls retained; top disclosure partly outside scrolled viewport.",
+      "Local-first/no-telemetry disclosure remains visible."
+    ],
+    "limits": "Single emulator API34, density2.625/font_scale1, 360x800 downsampled frames. Not all pages, dialog pixels, AX, themes, physical Rabbit1 or full privacy/process-death acceptance."
+  }
+}

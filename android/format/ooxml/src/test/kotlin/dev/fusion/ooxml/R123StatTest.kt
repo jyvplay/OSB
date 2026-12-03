@@ -7,12 +7,12 @@ import org.junit.Test
 
 /**
  * R123: `CHISQ.TEST` / `F.TEST` / `Z.TEST` / `T.TEST` / `SKEW.P` — statistical test functions.
- * Before this round all five names returned `#NAME?` from a formula.
+ * R180 repairs public reachability, independent sample shapes and statistical definitions.
  *
  * Two independent things are asserted. First, the corpus in `/r123/stat_test_corpus.tsv`,
  * whose expected column is produced here from the documented definitions (chi-square test of
  * independence, two-sample F test, one-sample Z test, Student's t test, population skewness)
- * and independently recomputed in `tools/check_r123_stat_test.py` from the same source
+ * and reproducibly recomputed in `tools/check_r123_stat_test.py` from the same source
  * generator -- agreement to [TOL] relative measures the Kotlin dispatch against the generator
  * rather than against itself. Second, the behaviour the definitions do not pin down by
  * themselves: the default sigma for `Z.TEST`, the tails/type parameters for `T.TEST`, the
@@ -114,7 +114,7 @@ class R123StatTest {
         // T.TEST same array -> t = 0, p = 1
         assertTrue(abs(number("=T.TEST({1,2,3},{1,2,3},2,2)") - 1.0) <= TOL)
         // Paired test with identical arrays
-        assertTrue(abs(number("=T.TEST({1,2,3},{1,2,3},2,1)") - 1.0) <= TOL)
+        assertEquals("#DIV/0!", shown("=T.TEST({1,2,3},{1,2,3},2,1)"))
     }
 
     @Test fun skewPPopulationSkewness() {
@@ -128,8 +128,8 @@ class R123StatTest {
     }
 
     @Test fun zTestDefaultsSigma() {
-        // Z.TEST with one argument omits sigma, uses population SD
-        assertEquals(number("=Z.TEST({1,2,3,4,5},3)"), number("=Z.TEST({1,2,3,4,5},3,null)"))
+        // Z.TEST with two arguments omits sigma, uses sample SD
+        assertEquals(number("=Z.TEST({1,2,3,4,5},3)"), number("=Z.TEST({1,2,3,4,5},3,)"), 0.0)
     }
 
     @Test fun domainRefusals() {
@@ -147,15 +147,15 @@ class R123StatTest {
 
     @Test fun numericalRefusals() {
         // Zero expected -> #NUM!.
-        assertEquals("#NUM!", shown("=CHISQ.TEST({0,0;0,0},{0,0;0,0})"))
+        assertEquals("#DIV/0!", shown("=CHISQ.TEST({0,0;0,0},{0,0;0,0})"))
         // Zero variance -> #NUM!.
-        assertEquals("#NUM!", shown("=F.TEST({1,1},{1,1})"))
+        assertEquals("#DIV/0!", shown("=F.TEST({1,1},{1,1})"))
         // sigma <= 0 -> #NUM!.
         assertEquals("#NUM!", shown("=Z.TEST({1,2,3},2,0)"))
         // n < 3 -> #NUM!.
-        assertEquals("#NUM!", shown("=SKEW.P(1,2)"))
+        assertEquals("#DIV/0!", shown("=SKEW.P(1,2)"))
         // sigma = 0 -> #NUM!.
-        assertEquals("#NUM!", shown("=SKEW.P(5,5,5)"))
+        assertEquals("#DIV/0!", shown("=SKEW.P(5,5,5)"))
     }
 
     @Test fun unknownNameIsRefused() {
@@ -173,7 +173,7 @@ class R123StatTest {
         val b1 = sheet.values["B1"] as FormulaEval.CellValue.Num
         val b2 = sheet.values["B2"] as FormulaEval.CellValue.Num
         assertTrue(abs(b1.value - 0.5) <= TOL)
-        assertEquals(0.0, b2.value)
+        assertEquals(0.0, b2.value, TOL)
     }
 
     companion object {

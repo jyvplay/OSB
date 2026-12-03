@@ -1,0 +1,25 @@
+test_actual_saved_note_search_files_locks_fulltext_and_maximum_pages (test_r180_system.R180Execution.test_actual_saved_note_search_files_locks_fulltext_and_maximum_pages) ... ok
+test_applied_review_types_errors_order_readonly_and_recovery (test_r180_system.R180Execution.test_applied_review_types_errors_order_readonly_and_recovery) ... ok
+test_precise_rounding_independent_decimal_and_array_mode_shape (test_r180_system.R180Execution.test_precise_rounding_independent_decimal_and_array_mode_shape) ... ok
+test_statistical_public_api_against_70_digit_independent_oracle (test_r180_system.R180Execution.test_statistical_public_api_against_70_digit_independent_oracle) ... ok
+test_types_domain_errors_and_unequal_sample_patch_attacks (test_r180_system.R180Execution.test_types_domain_errors_and_unequal_sample_patch_attacks) ... ok
+test_full_array_mode_is_a_dynamic_route_and_keeps_error_propagation (test_r180_integrity.R180Integrity.test_full_array_mode_is_a_dynamic_route_and_keeps_error_propagation) ... ok
+test_historical_numeric_assertions_use_real_tolerances (test_r180_integrity.R180Integrity.test_historical_numeric_assertions_use_real_tolerances) ... ok
+test_new_device_methods_do_not_chain_unit_actions_or_expand_fixed_office_suite (test_r180_integrity.R180Integrity.test_new_device_methods_do_not_chain_unit_actions_or_expand_fixed_office_suite) ... ok
+test_public_stats_guard_detects_modal_private_helper_shortcut (test_r180_integrity.R180Integrity.test_public_stats_guard_detects_modal_private_helper_shortcut) ... ok
+test_real_search_has_one_explicit_snapshot_no_index_or_error_empty_fallback (test_r180_integrity.R180Integrity.test_real_search_has_one_explicit_snapshot_no_index_or_error_empty_fallback) ... ok
+test_review_mutations_detected_and_applied_only (test_r180_integrity.R180Integrity.test_review_mutations_detected_and_applied_only) ... ok
+test_search_owner_refuses_late_publication_and_has_independent_single_flight (test_r180_integrity.R180Integrity.test_search_owner_refuses_late_publication_and_has_independent_single_flight) ... ok
+test_ui_protects_pending_edits_for_both_navigation_paths (test_r180_integrity.R180Integrity.test_ui_protects_pending_edits_for_both_navigation_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 58.919s
+
+OK
+R180_CLOSURE_OK production_sources=110 compiler_warnings=0 host_only=true
+R180_NOTES_OK assertions=23 full_content=true real_files=true real_lock=true android=false
+R180_REVIEW_OK assertions=16 no_revision_change=true recovery=true actual_xlsx=true android=false independent_reader=openpyxl
+R180_ROUNDING_MODE_OK decimal_cases=549 full_array_cases=103 no_scalar_only_shortcut=true
+R180_STATS_OK cases=813 mp_digits=70 max_absolute_error=1.4699352846037073e-13 public_API=true
+R180_DOMAIN_OK errors=19 optional_and_truncation_pairs=2
+{"accepted": true, "android": false, "errors": 0, "failures": 0, "host_only": true, "round": "R180", "skipped": 0, "total": 13}

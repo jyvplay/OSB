@@ -1,0 +1,14 @@
+----------------------------------------------------------------------
+Ran 3608 tests in 465.896s
+
+OK (skipped=442)
+R72 core-reader fixtures: 13 XLSX archives; host-only, not Android
+R72 Office ZIP fixtures: 40 actual archives; not Android or full-import acceptance
+R72 Ooxml fixtures: 30 actual archives; not Android or provider evidence
+R73 oracle cases: 371 formulas, independent expected values; host-only
+R73 oracle cases: 371 formulas, independent expected values; host-only
+R73 essentials: 371 formulas matched the independent oracle; host-only
+MISMATCH roundup-2.675-2: got n:999.0 grid=n:999.0 want N:2.68
+1 mismatches out of 371 cases
+
+R73 printed 999.0 mismatch is an intentional tampered-output negative control in a passing test. Skipped cases are not passed cases.

@@ -4299,19 +4299,19 @@
       "path": "feature/notes/src/main/java/dev/fusion/notes/NotesScreen.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "765c043b21f558c85f1a305773c1d56e2cadea1c92fe7d4432ff68021ea547b3"
+      "sha256": "d65c56c2422b62fddfa4dae746dbdc502b47a510257aa3973f5b47fbff98c105"
     },
     {
       "path": "feature/notes/src/main/java/dev/fusion/notes/NotesStore.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "2aeec0ad93497fcce7111915b7b6f24e824d4f552570ed223c30662fce1c266e"
+      "sha256": "fdbea671921d256b5174ec63b4fac73e1478b3cc6401d528074365dd9a7948a2"
     },
     {
       "path": "feature/notes/src/main/java/dev/fusion/notes/NotesViewModel.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "41d9dd9b77d3c3bc3ec12d5b809d98b6335faec226e05aa753070501914b3589"
+      "sha256": "c8a041e5971f23bda49211011e46fc1db23f77dad5b00cd83b0306e19172f80a"
     },
     {
       "path": "feature/notes/src/main/java/dev/fusion/notes/OutlineParse.kt",
@@ -4384,6 +4384,12 @@
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
       "sha256": "57db938f2e37741ecd15f33d2143963dffd034b7a319d5cea65306f1559e7d1f"
+    },
+    {
+      "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt",
+      "module": ":feature:notes",
+      "package": "dev.fusion.notes",
+      "sha256": "6a3e421b4ebc75f0e99aac8336dc95dddd19530b79e764f0f9574e44ef000352"
     },
     {
       "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteTagHierarchy.kt",
@@ -4497,7 +4503,7 @@
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetScreen.kt",
       "module": ":feature:calc",
       "package": "dev.fusion.calc",
-      "sha256": "6b37a588ef8a1a747f7fdf3fdc41a1bf2d0bcc97c30650dc56ecfa20269cfd91"
+      "sha256": "03f61d996bfb905cc9e1fbd4cebd77a759c47e33879590998a522d9cfd15baad"
     },
     {
       "path": "feature/calc/src/main/java/dev/fusion/calc/SheetViewModel.kt",
@@ -7077,7 +7083,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "530faf5fa39a5353e2b806bb3ec4ff8a28e16d01807f575efd81da33eee1ffe1"
+      "sha256": "58351f99e70830b816c07f750532a096f0122c7871c724d10bac8a0780ca1848"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",
@@ -7144,6 +7150,12 @@
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
       "sha256": "e2ea51e427d85c2cbf05a4c58e2a409722de45be402886b74575e6fcb1a426bf"
+    },
+    {
+      "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetReview.kt",
+      "module": ":format:ooxml",
+      "package": "dev.fusion.ooxml",
+      "sha256": "18a1cd8644892a65af913da47308da0fda2afe6b5e80d60c65b236aa0a7f0114"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetTextGrid.kt",

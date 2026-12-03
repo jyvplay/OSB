@@ -24,6 +24,7 @@ data class NotesState(
     val names: List<String> = emptyList(), val name: String = "", val text: String = "",
     val savedText: String = "", val revision: NoteRevision? = null, val busy: Boolean = true,
     val status: String = "Loading local notes…", val pending: NoteAction? = null,
+    val search: NoteSearch.Report? = null, val searchBusy: Boolean = false, val searchStatus: String = "",
     val links: NoteLinkGraph? = null, val trash: List<TrashedNote>? = null,
     val recoveryBlocked: Boolean = false, val recoveryStatus: String = "Loading local draft recovery…"
 ) {
@@ -108,6 +109,32 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
             finally { mutable.value=mutable.value.copy(busy=false) }
         }
     }
+    private var searchGeneration = 0L
+    private var searchInFlight = false
+    // Search metadata/snippets are transient. Forget also invalidates late IO publication.
+    fun forgetSearch() {
+        searchGeneration++
+        mutable.value = mutable.value.copy(search = null, searchStatus = "")
+    }
+    fun searchSaved(query: String, caseSensitive: Boolean) {
+        val s = mutable.value
+        if (!ready() || s.busy || s.pending != null || searchInFlight) return
+        if (query.isBlank() || query.length > NoteSearch.MAX_QUERY) return
+        searchInFlight = true
+        val generation = ++searchGeneration
+        mutable.value = s.copy(search = null, searchBusy = true, searchStatus = "Reading one locked saved-note snapshot…")
+        viewModelScope.launch {
+            try {
+                val report = withContext(Dispatchers.IO) { store.search(query, caseSensitive) }
+                if (generation == searchGeneration) mutable.value = mutable.value.copy(search = report,
+                    searchStatus = "${report.total} matching notes in ${report.scanned} saved notes. Point-in-time results; scan again after edits.")
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                if (generation == searchGeneration) mutable.value = mutable.value.copy(search = null,
+                    searchStatus = "Search refused: saved notes could not be read as one bounded snapshot. No empty inventory substituted.")
+            } finally { searchInFlight = false; mutable.value = mutable.value.copy(searchBusy = false) }
+        }
+    }
     fun refreshLinks() {
         val s=mutable.value
         if(!ready() || s.busy || s.pending!=null) return
@@ -142,6 +169,7 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
     fun cancel() { mutable.value=mutable.value.copy(pending=null) }
     fun confirm() { val action=mutable.value.pending ?: return; cancel(); execute(action) }
     private fun execute(action: NoteAction) {
+        forgetSearch()
         if(action == NoteAction.New) { mutable.value=NotesState(names=mutable.value.names,busy=false,status="New draft; choose a unique name and save explicitly."); checkpoint(); return }
         val s=mutable.value
         if(action is NoteAction.Delete && (action.name!=s.name || action.revision!=s.revision)) return
@@ -178,7 +206,8 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
     fun save() {
         val s=mutable.value
         if(!ready() || s.busy || s.pending!=null) return
-        mutable.value=s.copy(busy=true,links=null)
+        forgetSearch()
+        mutable.value=mutable.value.copy(busy=true,links=null)
         viewModelScope.launch {
             try {
                 val note=withContext(Dispatchers.IO) { store.save(s.name,s.text,s.revision) }

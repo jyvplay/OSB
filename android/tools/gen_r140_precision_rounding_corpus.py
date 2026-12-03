@@ -44,7 +44,7 @@ ROWS.append(("ISO.CEILING", "0", "0"))
 ROWS.append(("MODE.MULT", "1, 2, 2, 3", "2"))
 ROWS.append(("MODE.MULT", "1, 1, 2, 2, 3", "1"))
 ROWS.append(("MODE.MULT", "5, 5, 5, 3, 3, 1", "5"))
-ROWS.append(("MODE.MULT", "1", "1"))
+ROWS.append(("MODE.MULT", "1", "#N/A"))
 ROWS.append(("MODE.MULT", "1, 2, 3", "#N/A"))
 ROWS.append(("MODE.MULT", "", "#N/A"))
 ROWS.append(("MODE.MULT", "1, 1, 2", "1"))
@@ -62,9 +62,9 @@ ROWS.append(("ISO.CEILING", "", "#VALUE!"))
 ROWS.append(("MODE.MULT", "", "#N/A"))
 
 # ---- Significance zero ----
-ROWS.append(("CEILING.PRECISE", "4.3, 0", "#DIV/0!"))
-ROWS.append(("FLOOR.PRECISE", "4.3, 0", "#DIV/0!"))
-ROWS.append(("ISO.CEILING", "4.3, 0", "#DIV/0!"))
+ROWS.append(("CEILING.PRECISE", "4.3, 0", "0"))
+ROWS.append(("FLOOR.PRECISE", "4.3, 0", "0"))
+ROWS.append(("ISO.CEILING", "4.3, 0", "0"))
 
 OUT = ["FUNCTION\tARGS\tEXPECTED"]
 for fn, args, expected in ROWS:
