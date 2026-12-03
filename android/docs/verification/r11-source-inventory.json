@@ -4389,7 +4389,7 @@
       "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt",
       "module": ":feature:notes",
       "package": "dev.fusion.notes",
-      "sha256": "47e3a1671647d723441000467421861d4eac4093b1077290cb7a943a7a6a0765"
+      "sha256": "6a3e421b4ebc75f0e99aac8336dc95dddd19530b79e764f0f9574e44ef000352"
     },
     {
       "path": "feature/notes/src/main/kotlin/dev/fusion/notes/NoteTagHierarchy.kt",
@@ -7083,7 +7083,7 @@
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt",
       "module": ":format:ooxml",
       "package": "dev.fusion.ooxml",
-      "sha256": "b4a1a20ff1a55824c947c3e8aa99b3e00c31271f116bfd965e3340f1bb1dd382"
+      "sha256": "58351f99e70830b816c07f750532a096f0122c7871c724d10bac8a0780ca1848"
     },
     {
       "path": "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt",

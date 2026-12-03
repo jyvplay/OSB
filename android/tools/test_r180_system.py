@@ -122,7 +122,7 @@ class R180Execution(unittest.TestCase):
 
     def test_actual_saved_note_search_files_locks_fulltext_and_maximum_pages(self):
         p = subprocess.run(self.java+['notes',str(self.work/'notes')], env=self.env,capture_output=True,text=True,timeout=60,check=True)
-        self.assertIn('R180_NOTES_OK assertions=22',p.stdout)
+        self.assertIn('R180_NOTES_OK assertions=23',p.stdout)
         print(p.stdout.strip())
 
     def test_applied_review_types_errors_order_readonly_and_recovery(self):
@@ -206,6 +206,10 @@ class R180Execution(unittest.TestCase):
             ('=CHISQ.TEST({-1,2},{1,2})','#NUM!'),
         ]
         self.assertEqual(['E:'+w for _,w in cases],self.formula([f for f,_ in cases]))
+        extremes = [('=F.TEST({1e200,2e200,4e200},{1e-200,2e-200,4e-200})','N:0.0'),
+                    ('=F.TEST({1e-200,2e-200,4e-200},{1e200,2e200,4e200})','N:0.0'),
+                    ('=T.TEST({1,2,4},{4,5,7},2,1)','E:#DIV/0!')]
+        self.assertEqual([w for _,w in extremes],self.formula([f for f,_ in extremes]))
         same=[('=Z.TEST({1,2,3},2,)','=Z.TEST({1,2,3},2)'),
               ('=T.TEST({1,2,4},{2,4,7},2.9,2.9)','=T.TEST({1,2,4},{2,4,7},2,2)')]
         for a,b in same:

@@ -6426,19 +6426,24 @@ object FormulaEval {
     // F.TEST(array1, array2) — two-sample F test for equal variances.
     // F = larger_variance / smaller_variance, p = 2 * F.DIST.RT(F, n1−1, n2−1).
     private fun fTest(xs: List<Double>, ys: List<Double>): Double {
-        val scale = (xs + ys).maxOf { abs(it) }
-        fun variance(values: List<Double>): Double {
+        fun logVariance(values: List<Double>): Double {
+            val scale = values.maxOf { abs(it) }
             val centered = values.map { statDifference(it, values.first(), scale) }
             val mean = centered.average()
-            return centered.sumOf { (it - mean) * (it - mean) } / (values.size - 1)
+            val variance = centered.sumOf { (it - mean) * (it - mean) } / (values.size - 1)
+            return 2.0 * ln(scale) + ln(variance)
         }
-        val vx = variance(xs); val vy = variance(ys)
-        if (vx <= 0.0 || vy <= 0.0) return Double.NaN
+        val vx = logVariance(xs); val vy = logVariance(ys)
+        if (!vx.isFinite() || !vy.isFinite()) return Double.NaN
         val dx = (xs.size - 1).toDouble(); val dy = (ys.size - 1).toDouble()
-        // Compute both tails with symmetry; unequal degrees can put F=1 away from the median.
-        val denominator = dx * vx + dy * vy
-        val lower = incompleteBetaContinuedFraction(dx / 2.0, dy / 2.0, dx * vx / denominator)
-        val upper = incompleteBetaContinuedFraction(dy / 2.0, dx / 2.0, dy * vy / denominator)
+        // Separate sample scales and log ratios preserve finite/extreme variance contrasts.
+        val logRatio = ln(dx) + vx - ln(dy) - vy
+        val small = exp(-abs(logRatio))
+        val lowerX = if (logRatio >= 0.0) 1.0 / (1.0 + small) else small / (1.0 + small)
+        val upperX = if (logRatio >= 0.0) small / (1.0 + small) else 1.0 / (1.0 + small)
+        // Compute both tails directly: unequal degrees can put F=1 away from the median.
+        val lower = incompleteBetaContinuedFraction(dx / 2.0, dy / 2.0, lowerX)
+        val upper = incompleteBetaContinuedFraction(dy / 2.0, dx / 2.0, upperX)
         return (2.0 * minOf(lower, upper)).coerceIn(0.0, 1.0)
     }
 
@@ -6506,11 +6511,10 @@ object FormulaEval {
         if (type == 1.0) {
             // Paired
             if (nx != ny) return Double.NaN
-            var sd = 0.0
-            for (i in xs.indices) sd += (xs[i] - ys[i])
-            val md = sd / nx
+            val differences = rawX.indices.map { statDifference(rawX[it], rawY[it], scale) }
+            val md = differences.average()
             var ss = 0.0
-            for (i in xs.indices) ss += (xs[i] - ys[i] - md) * (xs[i] - ys[i] - md)
+            for (difference in differences) ss += (difference - md) * (difference - md)
             val sdDiff = sqrt(ss / (nx - 1))
             if (sdDiff == 0.0) return Double.NaN
             t = md / (sdDiff / sqrt(nx.toDouble()))

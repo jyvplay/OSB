@@ -224,9 +224,9 @@
     "app/src/androidTest/java/dev/fusion/shell/R179BackupComparisonDeviceTest.kt": "0d5ab2ef855cdd1d02b788562bb0fdcda498ad54e189e89ffbe0be8622f96429",
     "app/src/androidTest/java/dev/fusion/shell/R179SheetFunctionGuideDeviceTest.kt": "5b223c493bd05819d86b98fb5a9122ae530882407519839b465d9a94f9389474",
     "tools/test_r179_integrity.py": "60a2a98a01d2134d226e7202761c219792ff5a1576603f871aeb274cb213fb3a",
-    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "611e4fa005da5409a109f608604d3950585766310f6244364361f2d520b3cbd6",
     "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
-    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/test_r180_system.py": "b51e0882878824705b8f0cee5c76157a4aeb14f43718ae2b94f2a0602e41eda0",
     "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
@@ -3481,10 +3481,10 @@
     "testing/src/r177/kotlin/dev/fusion/testing/R177BackupChecks.kt": "125d17c3fe4c481cd47ac6391edff952ac6cb61a8e2d86d2fca1f80e50d3f730",
     "tools/r177_compile_surface.json": "ba8f2180105a5c16b1c4b2ea21df98d1ef89d31cb87582aa442d58c71efae577",
     "testing/src/r177/kotlin/dev/fusion/testing/R177RepairChecks.kt": "e560c63f0d26752b4e2b7d1757bc0a408750db549cc11de7099c16371d581b70",
-    "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt": "47e3a1671647d723441000467421861d4eac4093b1077290cb7a943a7a6a0765",
-    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "feature/notes/src/main/kotlin/dev/fusion/notes/NoteSearch.kt": "6a3e421b4ebc75f0e99aac8336dc95dddd19530b79e764f0f9574e44ef000352",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "611e4fa005da5409a109f608604d3950585766310f6244364361f2d520b3cbd6",
     "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
-    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/test_r180_system.py": "b51e0882878824705b8f0cee5c76157a4aeb14f43718ae2b94f2a0602e41eda0",
     "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
@@ -3706,9 +3706,9 @@
     "testing/src/r179/kotlin/dev/fusion/testing/R179Checks.kt": "bcaa06244a8b2e4b26fca643824b88b5ff05537216e91d6496fb800c0a200944",
     "tools/test_r179_system.py": "df64131ed22d67751c8600dc530f818c47f249c9cc70800b847cf45fbe35b3b7",
     "tools/run_r179_checks.py": "f7ca87698aa02f2be10d69911106f2b005fd4e2738dd21e565810bccb0a1992e",
-    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "611e4fa005da5409a109f608604d3950585766310f6244364361f2d520b3cbd6",
     "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
-    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/test_r180_system.py": "b51e0882878824705b8f0cee5c76157a4aeb14f43718ae2b94f2a0602e41eda0",
     "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },
@@ -6293,7 +6293,7 @@
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/DocxRichDocument.kt": "f523d1aac843037a8a756774b75ff917110d8a7c97343de14e46495da341ff5c",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/DocxTableLayoutGridEngine.kt": "dd22cdc0bd7481c15d046766d8572f3e1f2879a1c07d6e2e8e5651c3f548d6ac",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/DrawingMlChartBuilder.kt": "37638447cd628134d2f7eb7c339b100795e5cc25f2b6ed14e53a1969250cf226",
-    "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt": "b4a1a20ff1a55824c947c3e8aa99b3e00c31271f116bfd965e3340f1bb1dd382",
+    "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaEval.kt": "58351f99e70830b816c07f750532a096f0122c7871c724d10bac8a0780ca1848",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/FormulaXlsx.kt": "242e0efda46ce59db2f9ef355fa1ca1bf0686e262efcf73d4e0ae97402b5588d",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/LiteralWorkbook.kt": "2697f3230eb6b73b5b9e982711dcc3f69758282b9d745502baff6d8161f0041f",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/LiteralXlsxImport.kt": "599669619d26bb4137362fc121be3c932e6d56a7ae0d771252889ae1c5ed77e3",
@@ -6775,9 +6775,9 @@
     "tools/test_r179_system.py": "df64131ed22d67751c8600dc530f818c47f249c9cc70800b847cf45fbe35b3b7",
     "tools/run_r179_checks.py": "f7ca87698aa02f2be10d69911106f2b005fd4e2738dd21e565810bccb0a1992e",
     "format/ooxml/src/main/kotlin/dev/fusion/ooxml/OfficeSheetReview.kt": "18a1cd8644892a65af913da47308da0fda2afe6b5e80d60c65b236aa0a7f0114",
-    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "f75e9fcdc5c7f9b15e7c969ddadcf5cd95bfbe35daa348c4cb4f09ec58ba8a46",
+    "testing/src/r180/kotlin/dev/fusion/testing/R180Checks.kt": "611e4fa005da5409a109f608604d3950585766310f6244364361f2d520b3cbd6",
     "tools/test_r180_integrity.py": "05cb75bd68e3c3e0984273b942385155b7ae89df631c2834a8dd68f60e8ea973",
-    "tools/test_r180_system.py": "0b195dd1ae80feb14507439476646e577b60975dbc49bb80ef16ef4031c3cab3",
+    "tools/test_r180_system.py": "b51e0882878824705b8f0cee5c76157a4aeb14f43718ae2b94f2a0602e41eda0",
     "tools/run_r180_checks.py": "7a99eea23035865b8a4fbb8f237ed495fd328760e6ecd19cd47f33e0638b4a41"
    }
   },

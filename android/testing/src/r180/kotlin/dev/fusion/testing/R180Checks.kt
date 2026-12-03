@@ -58,6 +58,10 @@ object R180Checks {
         mutable.clear(); yes(found.total == 3 && found.page().size == 3)
         refuses { NoteSearch.scan(files, " ") }; refuses { NoteSearch.scan(files, "x".repeat(129)) }
         refuses { found.page(-1) }; refuses { found.page(0, 33) }
+        val boundaryText = "x".repeat(150) + "q".repeat(128) + "🦊"
+        files.save("boundary", boundaryText, null)
+        val boundary = NoteSearch.scan(files, "q".repeat(128)).page().single()
+        yes(boundary.snippet.contains("q".repeat(128)) && boundary.snippet.length <= 160)
         val old = files.load("alpha")!!
         files.save("alpha", "replaced", old.revision)
         yes(found.total == 3 && NoteSearch.scan(files, "Needle").total == 2)

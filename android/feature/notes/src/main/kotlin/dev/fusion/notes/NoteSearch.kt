@@ -27,12 +27,10 @@ object NoteSearch {
                 val start = if (at < 0) 0 else text.lastIndexOf('\n', (at - 1).coerceAtLeast(0)).let {
                     if (at == 0) 0 else it + 1
                 }
-                var end = minOf(text.length, start + MAX_SNIPPET)
-                if (end > start && end < text.length && text[end - 1].isHighSurrogate() && text[end].isLowSurrogate()) end--
-                // A very long line must show the actual match, not only the line prefix.
-                var from = if (at >= end) at else start
+                // Keep up to 16 units of context while fitting the complete <=128-unit query.
+                var from = if (at < 0) 0 else maxOf(start, at - 16)
                 if (from > 0 && from < text.length && text[from].isLowSurrogate() && text[from - 1].isHighSurrogate()) from--
-                end = minOf(text.length, from + MAX_SNIPPET)
+                var end = minOf(text.length, from + MAX_SNIPPET)
                 if (end > from && end < text.length && text[end - 1].isHighSurrogate() && text[end].isLowSurrogate()) end--
                 val line = if (at < 0) null else 1 + text.take(at).count { it == '\n' }
                 Hit(name, named, line, text.substring(from, end))
